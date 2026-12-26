@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "output": "PREFETCH cycles=808 completed=3 compute_starts=3 overlap_cycles=68\nRESULT PREFETCH_SCHEDULER_PASS",
+  "cycles": 808,
+  "completed_batches": 3,
+  "compute_starts": 3,
+  "overlap_cycles": 68
+}

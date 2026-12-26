@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "mem_dir": "generated/stream_layer",
+  "output": "STREAM_LAYER cycles=1401 groups=2 pages=2 batches=4 completed=4 overlap=128 writes=2\nRESULT STREAM_LAYER_PASS",
+  "cycles": 1401,
+  "groups": 2,
+  "pages": 2,
+  "batches": 4,
+  "completed_batches": 4,
+  "overlap_cycles": 128,
+  "output_writes": 2
+}

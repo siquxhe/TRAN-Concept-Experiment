@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "mem_dir": "generated/stream_multipage",
+  "output": "RELEASE cycles=5378 in=2880 out=16 bridge=1152 stall=0/0\nRESULT RELEASE_CLOSED_LOOP_PASS",
+  "cycles": 5378,
+  "bytes_in": 2880,
+  "bytes_out": 16,
+  "bridge_bytes": 1152,
+  "max_stall_l1": 0,
+  "max_stall_l2": 0
+}

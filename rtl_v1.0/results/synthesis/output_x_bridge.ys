@@ -1,0 +1,12 @@
+# Auto-generated bounded generic synthesis script
+read_verilog -sv C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v
+chparam -set VALID_X 40 t_ran_output_to_x_bridge
+chparam -set PAGE_SIZE 32 t_ran_output_to_x_bridge
+chparam -set PAGE_COUNT 2 t_ran_output_to_x_bridge
+chparam -set W_BYTES 256 t_ran_output_to_x_bridge
+chparam -set BATCH_COUNT 4 t_ran_output_to_x_bridge
+chparam -set ADDR_W 10 t_ran_output_to_x_bridge
+chparam -set COUNT_W 16 t_ran_output_to_x_bridge
+chparam -set READ_LATENCY 1 t_ran_output_to_x_bridge
+synth -top t_ran_output_to_x_bridge -run coarse
+stat

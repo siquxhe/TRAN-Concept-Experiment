@@ -1,0 +1,583 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\results\synthesis\output_x_bridge.ys' --
+
+1. Executing Verilog-2005 frontend: C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v
+Parsing SystemVerilog input from `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v' to AST representation.
+Generating RTLIL representation for module `\t_ran_output_to_x_bridge'.
+Successfully finished Verilog frontend.
+Parameter \VALID_X = 40
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_output_to_x_bridge'.
+Parameter \VALID_X = 40
+Generating RTLIL representation for module `$paramod\t_ran_output_to_x_bridge\VALID_X=s32'00000000000000000000000000101000'.
+Parameter \PAGE_SIZE = 32
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_output_to_x_bridge'.
+Parameter \PAGE_SIZE = 32
+Generating RTLIL representation for module `$paramod\t_ran_output_to_x_bridge\PAGE_SIZE=s32'00000000000000000000000000100000'.
+Parameter \PAGE_COUNT = 2
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_output_to_x_bridge'.
+Parameter \PAGE_COUNT = 2
+Generating RTLIL representation for module `$paramod\t_ran_output_to_x_bridge\PAGE_COUNT=s32'00000000000000000000000000000010'.
+Parameter \W_BYTES = 256
+
+5. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_output_to_x_bridge'.
+Parameter \W_BYTES = 256
+Generating RTLIL representation for module `$paramod\t_ran_output_to_x_bridge\W_BYTES=s32'00000000000000000000000100000000'.
+Parameter \BATCH_COUNT = 4
+
+6. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_output_to_x_bridge'.
+Parameter \BATCH_COUNT = 4
+Generating RTLIL representation for module `$paramod\t_ran_output_to_x_bridge\BATCH_COUNT=s32'00000000000000000000000000000100'.
+Parameter \ADDR_W = 10
+
+7. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_output_to_x_bridge'.
+Parameter \ADDR_W = 10
+Generating RTLIL representation for module `$paramod\t_ran_output_to_x_bridge\ADDR_W=s32'00000000000000000000000000001010'.
+Parameter \COUNT_W = 16
+
+8. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_output_to_x_bridge'.
+Parameter \COUNT_W = 16
+Generating RTLIL representation for module `$paramod\t_ran_output_to_x_bridge\COUNT_W=s32'00000000000000000000000000010000'.
+Parameter \READ_LATENCY = 1
+
+9. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_output_to_x_bridge'.
+Parameter \READ_LATENCY = 1
+Generating RTLIL representation for module `$paramod\t_ran_output_to_x_bridge\READ_LATENCY=s32'00000000000000000000000000000001'.
+
+10. Executing SYNTH pass.
+
+10.1. Executing PROC pass (convert processes to netlists).
+
+10.1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 9 switch rules as full_case in process $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266 in module t_ran_output_to_x_bridge.
+Removed a total of 0 dead cases.
+
+10.1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 0 assignments to connections.
+
+10.1.4. Executing PROC_INIT pass (extract init attributes).
+
+10.1.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+
+10.1.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~11 debug messages>
+
+10.1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+     1/10: $0\done_r[0:0]
+     2/10: $0\first_valid_seen[0:0]
+     3/10: $0\first_byte_count[15:0]
+     4/10: $0\wait_count[15:0]
+     5/10: $0\sent_count[15:0]
+     6/10: $0\batch_idx[15:0]
+     7/10: $0\w_idx[15:0]
+     8/10: $0\x_page[15:0]
+     9/10: $0\x_idx[15:0]
+    10/10: $0\state[2:0]
+
+10.1.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+10.1.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\t_ran_output_to_x_bridge.\state' using process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+  created $adff cell `$procdff$436' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_output_to_x_bridge.\x_idx' using process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+  created $adff cell `$procdff$441' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_output_to_x_bridge.\x_page' using process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+  created $adff cell `$procdff$446' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_output_to_x_bridge.\w_idx' using process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+  created $adff cell `$procdff$451' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_output_to_x_bridge.\batch_idx' using process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+  created $adff cell `$procdff$456' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_output_to_x_bridge.\sent_count' using process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+  created $adff cell `$procdff$461' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_output_to_x_bridge.\wait_count' using process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+  created $adff cell `$procdff$466' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_output_to_x_bridge.\first_byte_count' using process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+  created $adff cell `$procdff$471' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_output_to_x_bridge.\first_valid_seen' using process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+  created $adff cell `$procdff$476' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_output_to_x_bridge.\done_r' using process `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+  created $adff cell `$procdff$481' with positive edge clock and positive level reset.
+
+10.1.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+10.1.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 11 empty switches in `\t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+Removing empty process `t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:89$proc$266'.
+Cleaned up 11 empty switches.
+
+10.1.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+<suppressed ~26 debug messages>
+
+10.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+<suppressed ~2 debug messages>
+
+10.3. Executing CHECK pass (checking for obvious problems).
+Checking module t_ran_output_to_x_bridge...
+Found and reported 0 problems.
+
+10.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+Removed 12 unused cells and 86 unused wires.
+<suppressed ~13 debug messages>
+
+10.5. Executing OPT pass (performing simple optimizations).
+
+10.5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+
+10.5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 105 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Computing hashes of 87 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+<suppressed ~54 debug messages>
+Removed a total of 18 cells.
+
+10.5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_output_to_x_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$297: \first_valid_seen -> 1'1
+      Replacing known input bits on port A of cell $procmux$295: \first_valid_seen -> 1'0
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+10.5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_output_to_x_bridge.
+Performed a total of 0 changes.
+
+10.5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 87 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Computing hashes of 85 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+10.5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+Removed 0 unused cells and 20 unused wires.
+<suppressed ~1 debug messages>
+
+10.5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+
+10.5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_output_to_x_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~70 debug messages>
+
+10.5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_output_to_x_bridge.
+    New ctrl vector for $pmux cell $procmux$340: $auto$opt_reduce.cc:137:opt_pmux$483
+    New ctrl vector for $pmux cell $procmux$319: { $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:78$eq$260_Y $auto$opt_reduce.cc:137:opt_pmux$485 $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:78$eq$259_Y }
+  Optimizing cells in module \t_ran_output_to_x_bridge.
+Performed a total of 2 changes.
+
+10.5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 87 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Removed a total of 0 cells.
+
+10.5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+
+10.5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+
+10.5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_output_to_x_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+10.5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_output_to_x_bridge.
+Performed a total of 0 changes.
+
+10.5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 87 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Removed a total of 0 cells.
+
+10.5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+
+10.5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+
+10.5.23. Finished fast OPT passes. (There is nothing left to do.)
+
+10.6. Executing FSM pass (extract and optimize FSM).
+
+10.6.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking t_ran_output_to_x_bridge.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+10.6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+10.6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+
+10.6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+10.6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+10.6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+10.7. Executing OPT pass (performing simple optimizations).
+
+10.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+
+10.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 87 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Removed a total of 0 cells.
+
+10.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_output_to_x_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+10.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_output_to_x_bridge.
+Performed a total of 0 changes.
+
+10.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 87 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Removed a total of 0 cells.
+
+10.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$471 ($adff) from module t_ran_output_to_x_bridge (D = $0\first_byte_count[15:0], Q = \first_byte_count).
+Adding EN signal on $procdff$461 ($adff) from module t_ran_output_to_x_bridge (D = $0\sent_count[15:0], Q = \sent_count).
+Adding EN signal on $procdff$446 ($adff) from module t_ran_output_to_x_bridge (D = $0\x_page[15:0], Q = \x_page).
+Adding EN signal on $procdff$436 ($adff) from module t_ran_output_to_x_bridge (D = $0\state[2:0], Q = \state).
+Adding EN signal on $procdff$451 ($adff) from module t_ran_output_to_x_bridge (D = $0\w_idx[15:0], Q = \w_idx).
+Adding EN signal on $procdff$466 ($adff) from module t_ran_output_to_x_bridge (D = $0\wait_count[15:0], Q = \wait_count).
+Adding EN signal on $procdff$441 ($adff) from module t_ran_output_to_x_bridge (D = $0\x_idx[15:0], Q = \x_idx).
+Adding EN signal on $procdff$456 ($adff) from module t_ran_output_to_x_bridge (D = $0\batch_idx[15:0], Q = \batch_idx).
+
+10.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+
+10.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+<suppressed ~12 debug messages>
+
+10.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_output_to_x_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+10.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_output_to_x_bridge.
+Performed a total of 0 changes.
+
+10.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 123 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Computing hashes of 111 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Computing hashes of 110 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+10.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~1 debug messages>
+
+10.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+
+10.7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_output_to_x_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+10.7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_output_to_x_bridge.
+Performed a total of 0 changes.
+
+10.7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 110 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Removed a total of 0 cells.
+
+10.7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+
+10.7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+
+10.7.23. Finished fast OPT passes. (There is nothing left to do.)
+
+10.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell t_ran_output_to_x_bridge.$auto$simple.cc:214:make_patterns_logic$488 ($ne).
+Removed top 1 bits (of 2) from port B of cell t_ran_output_to_x_bridge.$auto$simple.cc:214:make_patterns_logic$490 ($ne).
+Removed top 1 bits (of 4) from port B of cell t_ran_output_to_x_bridge.$auto$simple.cc:214:make_patterns_logic$535 ($ne).
+Removed top 1 bits (of 3) from port B of cell t_ran_output_to_x_bridge.$auto$simple.cc:214:make_patterns_logic$542 ($ne).
+Removed top 1 bits (of 3) from port B of cell t_ran_output_to_x_bridge.$auto$simple.cc:214:make_patterns_logic$544 ($ne).
+Removed top 1 bits (of 3) from port B of cell t_ran_output_to_x_bridge.$auto$simple.cc:214:make_patterns_logic$546 ($ne).
+Removed top 1 bits (of 3) from port B of cell t_ran_output_to_x_bridge.$auto$simple.cc:214:make_patterns_logic$548 ($ne).
+Removed top 1 bits (of 3) from port B of cell t_ran_output_to_x_bridge.$auto$simple.cc:214:make_patterns_logic$550 ($ne).
+Removed top 1 bits (of 2) from port B of cell t_ran_output_to_x_bridge.$auto$simple.cc:214:make_patterns_logic$561 ($ne).
+Removed top 11 bits (of 32) from port A of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:63$add$250 ($add).
+Removed top 16 bits (of 32) from port Y of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:63$add$250 ($add).
+Removed top 5 bits (of 21) from port A of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:63$add$250 ($add).
+Removed top 11 bits (of 16) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:64$eq$251 ($eq).
+Removed top 26 bits (of 32) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:65$lt$252 ($lt).
+Removed top 14 bits (of 16) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:70$eq$254 ($eq).
+Removed top 15 bits (of 16) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:71$add$255 ($add).
+Removed top 15 bits (of 16) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:73$eq$256 ($eq).
+Removed top 15 bits (of 16) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:73$add$257 ($add).
+Removed top 15 bits (of 16) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:119$add$271 ($add).
+Removed top 15 bits (of 16) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:139$add$275 ($add).
+Removed top 15 bits (of 16) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:151$add$277 ($add).
+Removed top 15 bits (of 16) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:157$add$278 ($add).
+Removed top 15 bits (of 16) from port B of cell t_ran_output_to_x_bridge.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:169$add$279 ($add).
+Removed top 2 bits (of 3) from mux cell t_ran_output_to_x_bridge.$procmux$407 ($mux).
+Removed top 1 bits (of 3) from mux cell t_ran_output_to_x_bridge.$procmux$409 ($mux).
+Removed top 1 bits (of 3) from port B of cell t_ran_output_to_x_bridge.$procmux$418_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell t_ran_output_to_x_bridge.$procmux$420 ($mux).
+Removed top 1 bits (of 3) from port B of cell t_ran_output_to_x_bridge.$procmux$424_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell t_ran_output_to_x_bridge.$procmux$428_CMP0 ($eq).
+Removed top 1 bits (of 3) from wire t_ran_output_to_x_bridge.$procmux$420_Y.
+Removed top 2 bits (of 3) from wire t_ran_output_to_x_bridge.$procmux$407_Y.
+Removed top 1 bits (of 3) from wire t_ran_output_to_x_bridge.$procmux$409_Y.
+
+10.9. Executing PEEPOPT pass (run peephole optimizers).
+
+10.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+10.11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module t_ran_output_to_x_bridge:
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:169$add$279 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:157$add$278 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:151$add$277 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:139$add$275 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:119$add$271 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:73$add$257 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:71$add$255 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:63$add$250 ($add).
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:63$add$250.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:71$add$255.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:73$add$257.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:119$add$271.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:139$add$275.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:151$add$277.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:157$add$278.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:169$add$279.
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:65$lt$252 ($lt): new $alu
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:65$lt$252: $auto$alumacc.cc:578:replace_alu$570
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:169$add$279: $auto$alumacc.cc:578:replace_alu$575
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:157$add$278: $auto$alumacc.cc:578:replace_alu$578
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:151$add$277: $auto$alumacc.cc:578:replace_alu$581
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:139$add$275: $auto$alumacc.cc:578:replace_alu$584
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:119$add$271: $auto$alumacc.cc:578:replace_alu$587
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:73$add$257: $auto$alumacc.cc:578:replace_alu$590
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:71$add$255: $auto$alumacc.cc:578:replace_alu$593
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_output_to_x_bridge.v:63$add$250: $auto$alumacc.cc:578:replace_alu$596
+  created 9 $alu and 0 $macc cells.
+
+10.12. Executing SHARE pass (SAT-based resource sharing).
+
+10.13. Executing OPT pass (performing simple optimizations).
+
+10.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+<suppressed ~1 debug messages>
+
+10.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 111 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Removed a total of 0 cells.
+
+10.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_output_to_x_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+10.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_output_to_x_bridge.
+Performed a total of 0 changes.
+
+10.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 111 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Removed a total of 0 cells.
+
+10.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+Removed 1 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+10.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+
+10.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_output_to_x_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+10.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_output_to_x_bridge.
+Performed a total of 0 changes.
+
+10.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_output_to_x_bridge'.
+Computing hashes of 110 cells of `\t_ran_output_to_x_bridge'.
+Finding duplicate cells in `\t_ran_output_to_x_bridge'.
+Removed a total of 0 cells.
+
+10.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+
+10.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_output_to_x_bridge.
+
+10.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+10.14. Executing MEMORY pass.
+
+10.14.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+10.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+10.14.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+10.14.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+10.14.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+10.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+
+10.14.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+10.14.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+10.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+
+10.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+10.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_output_to_x_bridge..
+
+11. Printing statistics.
+
+=== t_ran_output_to_x_bridge ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      139 wires
+     1240 wire bits
+       30 public wires
+      251 public wire bits
+       14 ports
+       83 port bits
+      110 cells
+        2   $adff
+        8   $adffe
+        9   $alu
+        8   $eq
+        1   $logic_and
+        2   $logic_not
+        1   $logic_or
+       49   $mux
+       11   $ne
+        3   $pmux
+        7   $reduce_and
+        7   $reduce_bool
+        2   $reduce_or
+
+End of script. Logfile hash: 9bf57ea2dd
+Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 2% 14x opt_clean (0 sec), 2% 13x opt_expr (0 sec), ...

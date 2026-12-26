@@ -1,0 +1,58 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\results\synthesis\stream_page_engine.ys' --
+
+1. Executing Verilog-2005 frontend: C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_prefetch_scheduler.v
+Parsing SystemVerilog input from `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_prefetch_scheduler.v' to AST representation.
+Generating RTLIL representation for module `\t_ran_prefetch_scheduler'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_mac_core.v
+Parsing SystemVerilog input from `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_mac_core.v' to AST representation.
+Generating RTLIL representation for module `\t_ran_mac_core'.
+Warning: Replacing memory \overflow_r with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_mac_core.v:75
+Warning: Replacing memory \acc_r with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_mac_core.v:74
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v
+Parsing SystemVerilog input from `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v' to AST representation.
+Generating RTLIL representation for module `\t_ran_stream_page_engine'.
+Warning: Replacing memory \w_mem with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v:131
+Warning: Replacing memory \x_mem with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v:129
+Successfully finished Verilog frontend.
+Parameter \IN_DIM = 32
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_stream_page_engine'.
+Parameter \IN_DIM = 32
+Generating RTLIL representation for module `$paramod\t_ran_stream_page_engine\IN_DIM=s32'00000000000000000000000000100000'.
+Warning: Replacing memory \w_mem with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v:131
+Warning: Replacing memory \x_mem with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v:129
+Parameter \OUT_DIM = 8
+
+5. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_stream_page_engine'.
+Parameter \OUT_DIM = 8
+Generating RTLIL representation for module `$paramod\t_ran_stream_page_engine\OUT_DIM=s32'00000000000000000000000000001000'.
+Warning: Replacing memory \w_mem with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v:131
+Warning: Replacing memory \x_mem with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v:129
+Parameter \ACC_W = 24
+
+6. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_stream_page_engine'.
+Parameter \ACC_W = 24
+Generating RTLIL representation for module `$paramod\t_ran_stream_page_engine\ACC_W=s32'00000000000000000000000000011000'.
+Warning: Replacing memory \w_mem with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v:131
+Warning: Replacing memory \x_mem with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v:129
+Parameter \ARCH = 1
+
+7. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_stream_page_engine'.
+Parameter \ARCH = 1
+Generating RTLIL representation for module `$paramod\t_ran_stream_page_engine\ARCH=s32'00000000000000000000000000000001'.
+Warning: Replacing memory \w_mem with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v:131
+Warning: Replacing memory \x_mem with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v:129
+
+TIMEOUT_180S

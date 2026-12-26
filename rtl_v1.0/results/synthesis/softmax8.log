@@ -1,0 +1,1232 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\results\synthesis\softmax8.ys' --
+
+1. Executing Verilog-2005 frontend: C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v
+Parsing SystemVerilog input from `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v' to AST representation.
+Generating RTLIL representation for module `\t_ran_softmax8'.
+Warning: Replacing memory \exp_lut with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:83
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing PROC pass (convert processes to netlists).
+
+2.1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 4 dead cases from process $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13 in module t_ran_softmax8.
+Marked 104 switch rules as full_case in process $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13 in module t_ran_softmax8.
+Removed a total of 4 dead cases.
+
+2.1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 33 assignments to connections.
+
+2.1.4. Executing PROC_INIT pass (extract init attributes).
+
+2.1.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+
+2.1.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~104 debug messages>
+
+2.1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$492'.
+Creating decoders for process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$491'.
+Creating decoders for process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$490'.
+Creating decoders for process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$489'.
+Creating decoders for process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$488'.
+Creating decoders for process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$487'.
+Creating decoders for process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$486'.
+Creating decoders for process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$485'.
+Creating decoders for process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+     1/164: $3$mem2reg_rd$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$11_DATA[15:0]$470
+     2/164: $34\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$463
+     3/164: $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$459
+     4/164: $32\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$455
+     5/164: $31\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$451
+     6/164: $30\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$447
+     7/164: $29\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$443
+     8/164: $28\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$439
+     9/164: $27\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$435
+    10/164: $26\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$431
+    11/164: $25\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$427
+    12/164: $24\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$423
+    13/164: $23\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$419
+    14/164: $22\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$415
+    15/164: $21\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$411
+    16/164: $20\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$407
+    17/164: $19\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$403
+    18/164: $18\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$399
+    19/164: $17\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$395
+    20/164: $16\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$391
+    21/164: $15\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$387
+    22/164: $14\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$383
+    23/164: $13\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$379
+    24/164: $12\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$375
+    25/164: $11\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$371
+    26/164: $10\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$367
+    27/164: $9\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$363
+    28/164: $8\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$359
+    29/164: $7\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$355
+    30/164: $6\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$351
+    31/164: $5\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$347
+    32/164: $4\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$343
+    33/164: $3\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.k[31:0]$341
+    34/164: $3\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$339
+    35/164: $3\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.d[4:0]$340
+    36/164: $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$334
+    37/164: $32\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$330
+    38/164: $31\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$326
+    39/164: $30\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$322
+    40/164: $29\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$318
+    41/164: $28\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$314
+    42/164: $27\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$310
+    43/164: $26\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$306
+    44/164: $25\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$302
+    45/164: $24\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$298
+    46/164: $23\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$294
+    47/164: $22\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$290
+    48/164: $21\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$286
+    49/164: $20\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$282
+    50/164: $19\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$278
+    51/164: $18\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$274
+    52/164: $17\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$270
+    53/164: $16\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$266
+    54/164: $15\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$262
+    55/164: $14\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$258
+    56/164: $13\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$254
+    57/164: $12\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$250
+    58/164: $11\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$246
+    59/164: $10\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$242
+    60/164: $9\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$238
+    61/164: $8\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$234
+    62/164: $7\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$230
+    63/164: $6\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$226
+    64/164: $5\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$222
+    65/164: $4\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$218
+    66/164: $3\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$214
+    67/164: $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$210
+    68/164: $32\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$206
+    69/164: $31\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$202
+    70/164: $30\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$198
+    71/164: $29\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$194
+    72/164: $28\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$190
+    73/164: $27\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$186
+    74/164: $26\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$182
+    75/164: $25\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$178
+    76/164: $24\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$174
+    77/164: $23\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$170
+    78/164: $22\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$166
+    79/164: $21\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$162
+    80/164: $20\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$158
+    81/164: $19\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$154
+    82/164: $18\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$150
+    83/164: $17\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$146
+    84/164: $16\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$142
+    85/164: $15\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$138
+    86/164: $14\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$134
+    87/164: $13\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$130
+    88/164: $12\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$126
+    89/164: $11\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$122
+    90/164: $10\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$118
+    91/164: $9\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$114
+    92/164: $8\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$110
+    93/164: $7\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$106
+    94/164: $6\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$102
+    95/164: $5\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$98
+    96/164: $4\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$94
+    97/164: $3\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$90
+    98/164: $3$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:110$9_DATA[15:0]$85
+    99/164: $4$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:98$8_DATA[15:0]$82
+   100/164: $3$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:98$8_DATA[15:0]$81
+   101/164: $3$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:98$8_ADDR[2:0]$80
+   102/164: $3$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:97$7_DATA[15:0]$78
+   103/164: $2$lookahead\y_flat$12[63:0]$77
+   104/164: $2$mem2reg_rd$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$11_DATA[15:0]$76
+   105/164: $2$mem2reg_rd$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$11_ADDR[2:0]$75
+   106/164: $2$mem2reg_wr$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$10_DATA[15:0]$74
+   107/164: $2$mem2reg_wr$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$10_ADDR[2:0]$73
+   108/164: $2$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:110$9_DATA[15:0]$72
+   109/164: $2$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:110$9_ADDR[2:0]$71
+   110/164: $2$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:98$8_DATA[15:0]$70
+   111/164: $2$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:98$8_ADDR[2:0]$69
+   112/164: $2$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:97$7_DATA[15:0]$68
+   113/164: $2$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:97$7_ADDR[2:0]$67
+   114/164: $2$bitselwrite$pos$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:129$6[31:0]$66
+   115/164: $2\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.k[31:0]$65
+   116/164: $2\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.d[4:0]$64
+   117/164: $2\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$63
+   118/164: $2\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.k[31:0]$62
+   119/164: $2\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.d[4:0]$61
+   120/164: $2\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$60
+   121/164: $2\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.k[31:0]$59
+   122/164: $2\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.d[4:0]$58
+   123/164: $2\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$57
+   124/164: $2\clamped[4:0]
+   125/164: $2\diff[15:0]
+   126/164: $1$lookahead\y_flat$12[63:0]$56
+   127/164: $1$mem2reg_rd$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$11_DATA[15:0]$55
+   128/164: $1$mem2reg_rd$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$11_ADDR[2:0]$54
+   129/164: $1$mem2reg_wr$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$10_DATA[15:0]$53
+   130/164: $1$mem2reg_wr$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$10_ADDR[2:0]$52
+   131/164: $1$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:110$9_DATA[15:0]$51
+   132/164: $1$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:110$9_ADDR[2:0]$50
+   133/164: $1$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:98$8_DATA[15:0]$49
+   134/164: $1$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:98$8_ADDR[2:0]$48
+   135/164: $1$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:97$7_DATA[15:0]$47
+   136/164: $1$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:97$7_ADDR[2:0]$46
+   137/164: $1$bitselwrite$pos$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:129$6[31:0]$45
+   138/164: $1\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.k[31:0]$44
+   139/164: $1\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.d[4:0]$43
+   140/164: $1\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result[15:0]$42
+   141/164: $1\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.k[31:0]$41
+   142/164: $1\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.d[4:0]$40
+   143/164: $1\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result[15:0]$39
+   144/164: $1\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.k[31:0]$38
+   145/164: $1\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.d[4:0]$37
+   146/164: $1\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$36
+   147/164: $1\clamped[4:0]
+   148/164: $1\diff[15:0]
+   149/164: $1\i[31:0]
+   150/164: $0\exp_lut[7][15:0]
+   151/164: $0\exp_lut[6][15:0]
+   152/164: $0\exp_lut[5][15:0]
+   153/164: $0\exp_lut[4][15:0]
+   154/164: $0\exp_lut[3][15:0]
+   155/164: $0\exp_lut[2][15:0]
+   156/164: $0\exp_lut[1][15:0]
+   157/164: $0\exp_lut[0][15:0]
+   158/164: $0\sumv[31:0]
+   159/164: $0\maxv[15:0]
+   160/164: $0\idx[2:0]
+   161/164: $0\state[3:0]
+   162/164: $0\exp_sum[31:0]
+   163/164: $0\max_logit[15:0]
+   164/164: $0\done[0:0]
+
+2.1.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\t_ran_softmax8.\x_lane[7]' from process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$492'.
+No latch inferred for signal `\t_ran_softmax8.\x_lane[6]' from process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$491'.
+No latch inferred for signal `\t_ran_softmax8.\x_lane[5]' from process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$490'.
+No latch inferred for signal `\t_ran_softmax8.\x_lane[4]' from process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$489'.
+No latch inferred for signal `\t_ran_softmax8.\x_lane[3]' from process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$488'.
+No latch inferred for signal `\t_ran_softmax8.\x_lane[2]' from process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$487'.
+No latch inferred for signal `\t_ran_softmax8.\x_lane[1]' from process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$486'.
+No latch inferred for signal `\t_ran_softmax8.\x_lane[0]' from process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$485'.
+
+2.1.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\t_ran_softmax8.\i' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1711' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\y_flat' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1716' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\done' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1721' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\max_logit' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1726' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_sum' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1731' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\state' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1736' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\idx' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1741' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\maxv' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1746' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\diff' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $dff cell `$procdff$1753' with positive edge clock.
+Creating register for signal `\t_ran_softmax8.\clamped' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $dff cell `$procdff$1760' with positive edge clock.
+Creating register for signal `\t_ran_softmax8.\sumv' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1765' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1770' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.d' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1775' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.k' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1780' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.$result' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1785' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.d' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1790' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$4.k' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1795' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.$result' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1800' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.d' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1805' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$5.k' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1810' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$bitselwrite$pos$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:129$6' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1815' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_lut[0]' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1820' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_lut[1]' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1825' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_lut[2]' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1830' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_lut[3]' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1835' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_lut[4]' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1840' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_lut[5]' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1845' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_lut[6]' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1850' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.\exp_lut[7]' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1855' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:97$7_ADDR' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1860' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:97$7_DATA' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1865' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:98$8_ADDR' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1870' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:98$8_DATA' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1875' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:110$9_ADDR' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1880' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$mem2reg_rd$\x_lane$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:110$9_DATA' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1885' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$mem2reg_wr$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$10_ADDR' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1890' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$mem2reg_wr$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$10_DATA' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1895' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$mem2reg_rd$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$11_ADDR' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1900' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$mem2reg_rd$\exp_lut$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$11_DATA' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1905' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_softmax8.$lookahead\y_flat$12' using process `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+  created $adff cell `$procdff$1910' with positive edge clock and positive level reset.
+
+2.1.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.1.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$492'.
+Removing empty process `t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$491'.
+Removing empty process `t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$490'.
+Removing empty process `t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$489'.
+Removing empty process `t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$488'.
+Removing empty process `t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$487'.
+Removing empty process `t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$486'.
+Removing empty process `t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:68$proc$485'.
+Found and cleaned up 104 empty switches in `\t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+Removing empty process `t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:72$proc$13'.
+Cleaned up 104 empty switches.
+
+2.1.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+<suppressed ~188 debug messages>
+
+2.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+<suppressed ~3 debug messages>
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module t_ran_softmax8...
+Found and reported 0 problems.
+
+2.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+Removed 126 unused cells and 605 unused wires.
+<suppressed ~137 debug messages>
+
+2.5. Executing OPT pass (performing simple optimizations).
+
+2.5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+
+2.5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 647 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 430 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+<suppressed ~651 debug messages>
+Removed a total of 217 cells.
+
+2.5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_softmax8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1125.
+    dead port 2/2 on $mux $procmux$1397.
+    dead port 2/2 on $mux $procmux$1395.
+Removed 3 multiplexer ports.
+<suppressed ~395 debug messages>
+
+2.5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_softmax8.
+Performed a total of 0 changes.
+
+2.5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 427 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 422 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 421 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 420 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 419 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 418 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 417 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 416 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 415 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 414 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 413 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 412 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 411 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 410 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 409 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 408 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 407 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 406 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 405 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 404 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 403 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 402 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 401 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 400 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 399 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 398 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 397 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 396 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 395 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 394 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 393 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 392 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 391 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 390 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 389 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 388 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 387 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 386 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 385 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 384 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 383 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 382 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 381 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 380 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 379 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 378 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 377 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 376 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 375 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 374 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 373 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 372 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 371 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 370 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 369 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 368 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 367 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 366 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 365 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 364 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 363 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 362 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 361 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 360 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 359 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 358 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 357 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 356 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 355 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 354 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 353 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 352 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 351 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 350 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 349 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 348 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 347 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 346 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 345 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 344 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 343 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 342 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 341 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 340 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 339 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 338 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 337 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 336 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 335 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 334 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 333 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 332 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+<suppressed ~285 debug messages>
+Removed a total of 95 cells.
+
+2.5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+Removed 0 unused cells and 315 unused wires.
+<suppressed ~1 debug messages>
+
+2.5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+
+2.5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_softmax8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~300 debug messages>
+
+2.5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_softmax8.
+    New ctrl vector for $pmux cell $procmux$1656: { $procmux$1435_CMP $auto$opt_reduce.cc:137:opt_pmux$1912 $procmux$1638_CMP }
+  Optimizing cells in module \t_ran_softmax8.
+Performed a total of 1 changes.
+
+2.5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 333 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Removed a total of 0 cells.
+
+2.5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+
+2.5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+
+2.5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_softmax8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~297 debug messages>
+
+2.5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_softmax8.
+Performed a total of 0 changes.
+
+2.5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 333 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Removed a total of 0 cells.
+
+2.5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+
+2.5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+
+2.5.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.6. Executing FSM pass (extract and optimize FSM).
+
+2.6.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking t_ran_softmax8.state as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+2.6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+
+2.6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 333 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Removed a total of 0 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_softmax8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~297 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_softmax8.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 333 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1855 ($adff) from module t_ran_softmax8 (D = $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$210, Q = \exp_lut[7]).
+Adding EN signal on $procdff$1850 ($adff) from module t_ran_softmax8 (D = $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$210, Q = \exp_lut[6]).
+Adding EN signal on $procdff$1845 ($adff) from module t_ran_softmax8 (D = $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$210, Q = \exp_lut[5]).
+Adding EN signal on $procdff$1840 ($adff) from module t_ran_softmax8 (D = $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$210, Q = \exp_lut[4]).
+Adding EN signal on $procdff$1835 ($adff) from module t_ran_softmax8 (D = $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$210, Q = \exp_lut[3]).
+Adding EN signal on $procdff$1830 ($adff) from module t_ran_softmax8 (D = $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$210, Q = \exp_lut[2]).
+Adding EN signal on $procdff$1825 ($adff) from module t_ran_softmax8 (D = $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$210, Q = \exp_lut[1]).
+Adding EN signal on $procdff$1820 ($adff) from module t_ran_softmax8 (D = $33\exp_neg_quarter_q8$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:112$3.$result[15:0]$210, Q = \exp_lut[0]).
+Adding EN signal on $procdff$1746 ($adff) from module t_ran_softmax8 (D = $0\maxv[15:0], Q = \maxv).
+Adding EN signal on $procdff$1716 ($adff) from module t_ran_softmax8 (D = $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:129$or$482_Y, Q = \y_flat).
+Adding EN signal on $procdff$1736 ($adff) from module t_ran_softmax8 (D = $0\state[3:0], Q = \state).
+Adding EN signal on $procdff$1721 ($adff) from module t_ran_softmax8 (D = $0\done[0:0], Q = \done).
+Adding EN signal on $procdff$1726 ($adff) from module t_ran_softmax8 (D = \maxv, Q = \max_logit).
+Adding EN signal on $procdff$1741 ($adff) from module t_ran_softmax8 (D = $0\idx[2:0], Q = \idx).
+Adding EN signal on $procdff$1765 ($adff) from module t_ran_softmax8 (D = $0\sumv[31:0], Q = \sumv).
+Adding EN signal on $procdff$1731 ($adff) from module t_ran_softmax8 (D = $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$add$466_Y, Q = \exp_sum).
+
+2.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+Removed 21 unused cells and 21 unused wires.
+<suppressed ~22 debug messages>
+
+2.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+<suppressed ~4 debug messages>
+
+2.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_softmax8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~256 debug messages>
+
+2.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_softmax8.
+Performed a total of 0 changes.
+
+2.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 339 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Computing hashes of 334 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+2.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+
+2.7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_softmax8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~256 debug messages>
+
+2.7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_softmax8.
+Performed a total of 0 changes.
+
+2.7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 334 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Removed a total of 0 cells.
+
+2.7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+
+2.7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+
+2.7.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 11 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:111$gt$87 ($gt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$219 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$223 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$227 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$231 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$235 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$239 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$243 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$247 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$251 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$255 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$259 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$263 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$267 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$271 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$275 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$279 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$283 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$287 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$291 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$295 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$299 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$303 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$307 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$311 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$315 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$319 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$323 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$327 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$331 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$335 ($mul).
+Removed top 31 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$342 ($lt).
+Removed top 31 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$346 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$348 ($mul).
+Removed top 30 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$350 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$352 ($mul).
+Removed top 30 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$354 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$356 ($mul).
+Removed top 29 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$358 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$360 ($mul).
+Removed top 29 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$362 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$364 ($mul).
+Removed top 29 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$366 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$368 ($mul).
+Removed top 29 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$370 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$372 ($mul).
+Removed top 28 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$374 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$376 ($mul).
+Removed top 28 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$378 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$380 ($mul).
+Removed top 28 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$382 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$384 ($mul).
+Removed top 28 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$386 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$388 ($mul).
+Removed top 28 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$390 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$392 ($mul).
+Removed top 28 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$394 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$396 ($mul).
+Removed top 28 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$398 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$400 ($mul).
+Removed top 28 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$402 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$404 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$406 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$408 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$410 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$412 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$414 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$416 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$418 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$420 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$422 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$424 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$426 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$428 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$430 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$432 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$434 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$436 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$438 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$440 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$442 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$444 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$446 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$448 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$450 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$452 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$454 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$456 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$458 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$460 ($mul).
+Removed top 27 bits (of 32) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$462 ($lt).
+Removed top 8 bits (of 16) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$464 ($mul).
+Removed top 24 bits (of 32) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$mul$476 ($mul).
+Removed top 8 bits (of 32) from port Y of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$mul$476 ($mul).
+Removed top 24 bits (of 32) from mux cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:130$ternary$479 ($mux).
+Removed top 26 bits (of 33) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:129$neg$480 ($neg).
+Converting cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:129$neg$480 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:129$neg$480 ($neg).
+Removed top 2 bits (of 3) from port B of cell t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:136$add$484 ($add).
+Removed top 7 bits (of 16) from mux cell t_ran_softmax8.$procmux$1115 ($mux).
+Removed top 1 bits (of 3) from port B of cell t_ran_softmax8.$procmux$1375_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell t_ran_softmax8.$procmux$1376_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell t_ran_softmax8.$procmux$1377_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell t_ran_softmax8.$procmux$1380_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell t_ran_softmax8.$procmux$1657_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell t_ran_softmax8.$procmux$1665_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell t_ran_softmax8.$procmux$1705_CMP0 ($eq).
+Removed top 8 bits (of 32) from wire t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$mul$476_Y.
+Removed top 24 bits (of 32) from wire t_ran_softmax8.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:130$ternary$479_Y.
+Removed top 7 bits (of 16) from wire t_ran_softmax8.$procmux$1115_Y.
+
+2.9. Executing PEEPOPT pass (run peephole optimizers).
+
+2.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+2.11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module t_ran_softmax8:
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:136$add$484 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:129$neg$480 ($neg).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$mul$476 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$add$466 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$464 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$460 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$456 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$452 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$448 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$444 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$440 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$436 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$432 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$428 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$424 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$420 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$416 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$412 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$408 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$404 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$400 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$396 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$392 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$388 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$384 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$380 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$376 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$372 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$368 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$364 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$360 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$356 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$352 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$348 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$add$337 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$335 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$331 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$327 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$323 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$319 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$315 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$311 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$307 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$303 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$299 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$295 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$291 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$287 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$283 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$279 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$275 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$271 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$267 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$263 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$259 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$255 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$251 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$247 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$243 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$239 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$235 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$231 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$227 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$223 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$219 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:110$sub$86 ($sub).
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:110$sub$86.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$add$337.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$add$466.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:129$neg$480.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:136$add$484.
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$235: $auto$alumacc.cc:427:replace_macc$1986
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$239: $auto$alumacc.cc:427:replace_macc$1987
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$243: $auto$alumacc.cc:427:replace_macc$1988
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$247: $auto$alumacc.cc:427:replace_macc$1989
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$251: $auto$alumacc.cc:427:replace_macc$1990
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$255: $auto$alumacc.cc:427:replace_macc$1991
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$259: $auto$alumacc.cc:427:replace_macc$1992
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$263: $auto$alumacc.cc:427:replace_macc$1993
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$267: $auto$alumacc.cc:427:replace_macc$1994
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$271: $auto$alumacc.cc:427:replace_macc$1995
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$275: $auto$alumacc.cc:427:replace_macc$1996
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$279: $auto$alumacc.cc:427:replace_macc$1997
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$283: $auto$alumacc.cc:427:replace_macc$1998
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$287: $auto$alumacc.cc:427:replace_macc$1999
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$291: $auto$alumacc.cc:427:replace_macc$2000
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$295: $auto$alumacc.cc:427:replace_macc$2001
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$299: $auto$alumacc.cc:427:replace_macc$2002
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$303: $auto$alumacc.cc:427:replace_macc$2003
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$307: $auto$alumacc.cc:427:replace_macc$2004
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$311: $auto$alumacc.cc:427:replace_macc$2005
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$315: $auto$alumacc.cc:427:replace_macc$2006
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$319: $auto$alumacc.cc:427:replace_macc$2007
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$323: $auto$alumacc.cc:427:replace_macc$2008
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$327: $auto$alumacc.cc:427:replace_macc$2009
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$331: $auto$alumacc.cc:427:replace_macc$2010
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$335: $auto$alumacc.cc:427:replace_macc$2011
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$227: $auto$alumacc.cc:427:replace_macc$2012
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$348: $auto$alumacc.cc:427:replace_macc$2013
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$352: $auto$alumacc.cc:427:replace_macc$2014
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$356: $auto$alumacc.cc:427:replace_macc$2015
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$360: $auto$alumacc.cc:427:replace_macc$2016
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$364: $auto$alumacc.cc:427:replace_macc$2017
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$368: $auto$alumacc.cc:427:replace_macc$2018
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$372: $auto$alumacc.cc:427:replace_macc$2019
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$376: $auto$alumacc.cc:427:replace_macc$2020
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$380: $auto$alumacc.cc:427:replace_macc$2021
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$384: $auto$alumacc.cc:427:replace_macc$2022
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$388: $auto$alumacc.cc:427:replace_macc$2023
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$392: $auto$alumacc.cc:427:replace_macc$2024
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$396: $auto$alumacc.cc:427:replace_macc$2025
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$400: $auto$alumacc.cc:427:replace_macc$2026
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$404: $auto$alumacc.cc:427:replace_macc$2027
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$408: $auto$alumacc.cc:427:replace_macc$2028
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$412: $auto$alumacc.cc:427:replace_macc$2029
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$416: $auto$alumacc.cc:427:replace_macc$2030
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$420: $auto$alumacc.cc:427:replace_macc$2031
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$424: $auto$alumacc.cc:427:replace_macc$2032
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$428: $auto$alumacc.cc:427:replace_macc$2033
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$432: $auto$alumacc.cc:427:replace_macc$2034
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$436: $auto$alumacc.cc:427:replace_macc$2035
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$440: $auto$alumacc.cc:427:replace_macc$2036
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$444: $auto$alumacc.cc:427:replace_macc$2037
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$448: $auto$alumacc.cc:427:replace_macc$2038
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$452: $auto$alumacc.cc:427:replace_macc$2039
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$456: $auto$alumacc.cc:427:replace_macc$2040
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$460: $auto$alumacc.cc:427:replace_macc$2041
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$464: $auto$alumacc.cc:427:replace_macc$2042
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$223: $auto$alumacc.cc:427:replace_macc$2043
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:131$mul$476: $auto$alumacc.cc:427:replace_macc$2044
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$219: $auto$alumacc.cc:427:replace_macc$2045
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:59$mul$231: $auto$alumacc.cc:427:replace_macc$2046
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$462 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$458 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$454 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$450 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$446 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$442 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$438 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$434 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$430 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$426 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$422 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$418 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$414 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$410 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$406 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$402 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$398 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$394 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$390 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$386 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$382 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$378 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$374 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$370 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$366 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$362 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$358 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$354 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$350 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$346 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$342 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:111$gt$87 ($gt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:97$gt$79 ($gt): new $alu
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:97$gt$79: $auto$alumacc.cc:578:replace_alu$2080
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:111$gt$87: $auto$alumacc.cc:578:replace_alu$2093
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$342: $auto$alumacc.cc:578:replace_alu$2104
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$346: $auto$alumacc.cc:578:replace_alu$2109
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$350: $auto$alumacc.cc:578:replace_alu$2114
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$354: $auto$alumacc.cc:578:replace_alu$2119
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$358: $auto$alumacc.cc:578:replace_alu$2124
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$362: $auto$alumacc.cc:578:replace_alu$2129
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$366: $auto$alumacc.cc:578:replace_alu$2134
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$370: $auto$alumacc.cc:578:replace_alu$2139
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$374: $auto$alumacc.cc:578:replace_alu$2144
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$378: $auto$alumacc.cc:578:replace_alu$2149
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$382: $auto$alumacc.cc:578:replace_alu$2154
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$386: $auto$alumacc.cc:578:replace_alu$2159
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$390: $auto$alumacc.cc:578:replace_alu$2164
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$394: $auto$alumacc.cc:578:replace_alu$2169
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$398: $auto$alumacc.cc:578:replace_alu$2174
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$402: $auto$alumacc.cc:578:replace_alu$2179
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$406: $auto$alumacc.cc:578:replace_alu$2184
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$410: $auto$alumacc.cc:578:replace_alu$2189
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$414: $auto$alumacc.cc:578:replace_alu$2194
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$418: $auto$alumacc.cc:578:replace_alu$2199
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$422: $auto$alumacc.cc:578:replace_alu$2204
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$426: $auto$alumacc.cc:578:replace_alu$2209
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$430: $auto$alumacc.cc:578:replace_alu$2214
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$434: $auto$alumacc.cc:578:replace_alu$2219
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$438: $auto$alumacc.cc:578:replace_alu$2224
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$442: $auto$alumacc.cc:578:replace_alu$2229
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$446: $auto$alumacc.cc:578:replace_alu$2234
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$450: $auto$alumacc.cc:578:replace_alu$2239
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$454: $auto$alumacc.cc:578:replace_alu$2244
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$458: $auto$alumacc.cc:578:replace_alu$2249
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:57$lt$462: $auto$alumacc.cc:578:replace_alu$2254
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:136$add$484: $auto$alumacc.cc:578:replace_alu$2259
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:129$neg$480: $auto$alumacc.cc:578:replace_alu$2262
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:119$add$466: $auto$alumacc.cc:578:replace_alu$2265
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:113$add$337: $auto$alumacc.cc:578:replace_alu$2268
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_softmax8.v:110$sub$86: $auto$alumacc.cc:578:replace_alu$2271
+  created 38 $alu and 61 $macc cells.
+
+2.12. Executing SHARE pass (SAT-based resource sharing).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+<suppressed ~63 debug messages>
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 374 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_softmax8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~256 debug messages>
+
+2.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_softmax8.
+Performed a total of 0 changes.
+
+2.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 374 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Removed a total of 0 cells.
+
+2.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+Removed 32 unused cells and 65 unused wires.
+<suppressed ~33 debug messages>
+
+2.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+
+2.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_softmax8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~256 debug messages>
+
+2.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_softmax8.
+Performed a total of 0 changes.
+
+2.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_softmax8'.
+Computing hashes of 342 cells of `\t_ran_softmax8'.
+Finding duplicate cells in `\t_ran_softmax8'.
+Removed a total of 0 cells.
+
+2.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+
+2.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_softmax8.
+
+2.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.14. Executing MEMORY pass.
+
+2.14.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.14.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.14.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.14.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+
+2.14.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.14.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+
+2.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_softmax8..
+
+3. Printing statistics.
+
+=== t_ran_softmax8 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      430 wires
+     5547 wire bits
+       28 public wires
+      555 public wire bits
+        9 ports
+      248 port bits
+      342 cells
+       16   $adffe
+       38   $alu
+        1   $and
+        1   $div
+       11   $eq
+        3   $logic_not
+       61   $macc_v2
+      169   $mux
+        6   $ne
+        3   $not
+        3   $or
+        7   $pmux
+       14   $reduce_and
+        4   $reduce_bool
+        1   $reduce_or
+        2   $shift
+        2   $xor
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 810860b7a1
+Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 2% 14x opt_clean (0 sec), 2% 13x opt_expr (0 sec), ...

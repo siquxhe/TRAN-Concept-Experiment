@@ -1,0 +1,5 @@
+# Auto-generated bounded generic synthesis script
+read_verilog -sv C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_prefetch_scheduler.v
+chparam -set BATCH_W 16 t_ran_prefetch_scheduler
+synth -top t_ran_prefetch_scheduler -run coarse
+stat

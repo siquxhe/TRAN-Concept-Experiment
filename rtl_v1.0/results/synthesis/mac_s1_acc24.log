@@ -1,0 +1,670 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\results\synthesis\mac_s1_acc24.ys' --
+
+1. Executing Verilog-2005 frontend: C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v
+Parsing SystemVerilog input from `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v' to AST representation.
+Generating RTLIL representation for module `\t_ran_mac_core'.
+Warning: Replacing memory \overflow_r with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:75
+Warning: Replacing memory \acc_r with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:74
+Successfully finished Verilog frontend.
+Parameter \ARCH = 2
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_mac_core'.
+Parameter \ARCH = 2
+Generating RTLIL representation for module `$paramod\t_ran_mac_core\ARCH=s32'00000000000000000000000000000010'.
+Warning: Replacing memory \overflow_r with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:75
+Warning: Replacing memory \acc_r with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:74
+Parameter \ACC_W = 24
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_mac_core'.
+Parameter \ACC_W = 24
+Generating RTLIL representation for module `$paramod\t_ran_mac_core\ACC_W=s32'00000000000000000000000000011000'.
+Warning: Replacing memory \overflow_r with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:75
+Warning: Replacing memory \acc_r with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:74
+Parameter \SATURATE = 1
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_mac_core'.
+Parameter \SATURATE = 1
+Generating RTLIL representation for module `$paramod\t_ran_mac_core\SATURATE=s32'00000000000000000000000000000001'.
+Warning: Replacing memory \overflow_r with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:75
+Warning: Replacing memory \acc_r with list of registers. See C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:74
+
+5. Executing SYNTH pass.
+
+5.1. Executing PROC pass (convert processes to netlists).
+
+5.1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+Cleaned up 2 empty switches.
+
+5.1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855 in module t_ran_mac_core.
+Marked 11 switch rules as full_case in process $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855 in module t_ran_mac_core.
+Removed a total of 1 dead cases.
+
+5.1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 14 assignments to connections.
+
+5.1.4. Executing PROC_INIT pass (extract init attributes).
+
+5.1.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+
+5.1.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~10 debug messages>
+
+5.1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+     1/102: $8\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.$result[23:0]$933
+     2/102: $7\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.$result[23:0]$931
+     3/102: $7$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_ADDR[2:0]$928
+     4/102: $7$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_DATA[0:0]$929
+     5/102: $6$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_ADDR[2:0]$923
+     6/102: $6$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_DATA[23:0]$924
+     7/102: $6\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.$result[23:0]$919
+     8/102: $6\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.value[23:0]$920
+     9/102: $6$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_DATA[0:0]$922
+    10/102: $6$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_ADDR[2:0]$921
+    11/102: $6$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_DATA[23:0]$917
+    12/102: $5$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_DATA[23:0]$905
+    13/102: $5$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_ADDR[2:0]$904
+    14/102: $5$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_DATA[0:0]$903
+    15/102: $5$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_ADDR[2:0]$902
+    16/102: $5\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.value[23:0]$899
+    17/102: $5\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.$result[23:0]$898
+    18/102: $5\sum[23:0]
+    19/102: $5$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_DATA[23:0]$901
+    20/102: $5$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_ADDR[2:0]$900
+    21/102: $5\prod[15:0]
+    22/102: $5\wb[7:0]
+    23/102: $5\xb[7:0]
+    24/102: $5\k[31:0]
+    25/102: $5\j[31:0]
+    26/102: $4$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_DATA[23:0]$897
+    27/102: $4$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_ADDR[2:0]$896
+    28/102: $4$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_DATA[0:0]$895
+    29/102: $4$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_ADDR[2:0]$894
+    30/102: $4$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_DATA[23:0]$893
+    31/102: $4$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_ADDR[2:0]$892
+    32/102: $4\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.value[23:0]$891
+    33/102: $4\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.$result[23:0]$890
+    34/102: $4\sum[23:0]
+    35/102: $4\prod[15:0]
+    36/102: $4\wb[7:0]
+    37/102: $4\xb[7:0]
+    38/102: $4\j[31:0]
+    39/102: $4\k[31:0]
+    40/102: $3$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_DATA[23:0]$888
+    41/102: $3$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_ADDR[2:0]$887
+    42/102: $3$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_DATA[0:0]$886
+    43/102: $3$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_ADDR[2:0]$885
+    44/102: $3$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_DATA[23:0]$884
+    45/102: $3$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_ADDR[2:0]$883
+    46/102: $3\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.value[23:0]$882
+    47/102: $3\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.$result[23:0]$881
+    48/102: $3\sum[23:0]
+    49/102: $3\prod[15:0]
+    50/102: $3\wb[7:0]
+    51/102: $3\xb[7:0]
+    52/102: $3\j[31:0]
+    53/102: $3\k[31:0]
+    54/102: $2\k[31:0]
+    55/102: $2$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_DATA[23:0]$880
+    56/102: $2$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_ADDR[2:0]$879
+    57/102: $2$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_DATA[0:0]$878
+    58/102: $2$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_ADDR[2:0]$877
+    59/102: $2$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_DATA[23:0]$876
+    60/102: $2$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_ADDR[2:0]$875
+    61/102: $2\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.value[23:0]$874
+    62/102: $2\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.$result[23:0]$873
+    63/102: $2\sum[23:0]
+    64/102: $2\prod[15:0]
+    65/102: $2\wb[7:0]
+    66/102: $2\xb[7:0]
+    67/102: $2\j[31:0]
+    68/102: $1$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_DATA[23:0]$872
+    69/102: $1$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_ADDR[2:0]$871
+    70/102: $1$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_DATA[0:0]$870
+    71/102: $1$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_ADDR[2:0]$869
+    72/102: $1$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_DATA[23:0]$868
+    73/102: $1$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_ADDR[2:0]$867
+    74/102: $1\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.value[23:0]$866
+    75/102: $1\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.$result[23:0]$865
+    76/102: $1\sum[23:0]
+    77/102: $1\prod[15:0]
+    78/102: $1\wb[7:0]
+    79/102: $1\xb[7:0]
+    80/102: $1\j[31:0]
+    81/102: $1\k[31:0]
+    82/102: $0\overflow_r[7][0:0]
+    83/102: $0\overflow_r[6][0:0]
+    84/102: $0\overflow_r[5][0:0]
+    85/102: $0\overflow_r[4][0:0]
+    86/102: $0\overflow_r[3][0:0]
+    87/102: $0\overflow_r[2][0:0]
+    88/102: $0\overflow_r[1][0:0]
+    89/102: $0\overflow_r[0][0:0]
+    90/102: $0\acc_r[7][23:0]
+    91/102: $0\acc_r[6][23:0]
+    92/102: $0\acc_r[5][23:0]
+    93/102: $0\acc_r[4][23:0]
+    94/102: $0\acc_r[3][23:0]
+    95/102: $0\acc_r[2][23:0]
+    96/102: $0\acc_r[1][23:0]
+    97/102: $0\acc_r[0][23:0]
+    98/102: $0\j_cnt[15:0]
+    99/102: $0\idx[15:0]
+   100/102: $0\running[0:0]
+   101/102: $0\cycle_count[15:0]
+   102/102: $0\done[0:0]
+
+5.1.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.1.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\t_ran_mac_core.\done' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1594' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\cycle_count' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1599' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\running' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1604' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\idx' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1609' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\j_cnt' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1614' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\k' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1619' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\j' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $dff cell `$procdff$1626' with positive edge clock.
+Creating register for signal `\t_ran_mac_core.\xb' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $dff cell `$procdff$1633' with positive edge clock.
+Creating register for signal `\t_ran_mac_core.\wb' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $dff cell `$procdff$1640' with positive edge clock.
+Creating register for signal `\t_ran_mac_core.\prod' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $dff cell `$procdff$1647' with positive edge clock.
+Creating register for signal `\t_ran_mac_core.\sum' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $dff cell `$procdff$1654' with positive edge clock.
+Creating register for signal `\t_ran_mac_core.\acc_r[0]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1659' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\acc_r[1]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1664' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\acc_r[2]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1669' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\acc_r[3]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1674' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\acc_r[4]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1679' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\acc_r[5]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1684' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\acc_r[6]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1689' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\acc_r[7]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1694' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\overflow_r[0]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1699' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\overflow_r[1]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1704' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\overflow_r[2]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1709' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\overflow_r[3]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1714' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\overflow_r[4]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1719' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\overflow_r[5]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1724' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\overflow_r[6]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1729' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\overflow_r[7]' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1734' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.$result' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1739' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.\clamp_acc$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$851.value' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1744' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_ADDR' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1749' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.$mem2reg_rd$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$852_DATA' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1754' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_ADDR' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1759' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.$mem2reg_wr$\overflow_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:149$853_DATA' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1764' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_ADDR' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1769' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_mac_core.$mem2reg_wr$\acc_r$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:150$854_DATA' using process `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+  created $adff cell `$procdff$1774' with positive edge clock and positive level reset.
+
+5.1.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.1.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 10 empty switches in `\t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+Removing empty process `t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:66$proc$855'.
+Cleaned up 10 empty switches.
+
+5.1.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+<suppressed ~73 debug messages>
+
+5.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+<suppressed ~12 debug messages>
+
+5.3. Executing CHECK pass (checking for obvious problems).
+Checking module t_ran_mac_core...
+Found and reported 0 problems.
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+Removed 173 unused cells and 508 unused wires.
+<suppressed ~184 debug messages>
+
+5.5. Executing OPT pass (performing simple optimizations).
+
+5.5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+
+5.5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_mac_core'.
+Computing hashes of 134 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+Computing hashes of 116 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+<suppressed ~54 debug messages>
+Removed a total of 18 cells.
+
+5.5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_mac_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$1570: \running -> 1'0
+      Replacing known input bits on port A of cell $procmux$1568: \running -> 1'1
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$957.
+    dead port 2/2 on $mux $procmux$954.
+    dead port 1/2 on $mux $procmux$947.
+    dead port 2/2 on $mux $procmux$944.
+    dead port 1/2 on $mux $procmux$941.
+Removed 5 multiplexer ports.
+<suppressed ~155 debug messages>
+
+5.5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_mac_core.
+Performed a total of 0 changes.
+
+5.5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_mac_core'.
+Computing hashes of 111 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+Removed a total of 0 cells.
+
+5.5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+Removed 0 unused cells and 23 unused wires.
+<suppressed ~1 debug messages>
+
+5.5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+
+5.5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_mac_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+5.5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_mac_core.
+Performed a total of 0 changes.
+
+5.5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_mac_core'.
+Computing hashes of 111 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+Removed a total of 0 cells.
+
+5.5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+
+5.5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+
+5.5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.6. Executing FSM pass (extract and optimize FSM).
+
+5.6.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+
+5.6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+5.7. Executing OPT pass (performing simple optimizations).
+
+5.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+
+5.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_mac_core'.
+Computing hashes of 111 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+Removed a total of 0 cells.
+
+5.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_mac_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+5.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_mac_core.
+Performed a total of 0 changes.
+
+5.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_mac_core'.
+Computing hashes of 111 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+Removed a total of 0 cells.
+
+5.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1704 ($adff) from module t_ran_mac_core (D = $0\overflow_r[1][0:0], Q = \overflow_r[1]).
+Adding EN signal on $procdff$1714 ($adff) from module t_ran_mac_core (D = $0\overflow_r[3][0:0], Q = \overflow_r[3]).
+Adding EN signal on $procdff$1729 ($adff) from module t_ran_mac_core (D = $0\overflow_r[6][0:0], Q = \overflow_r[6]).
+Adding EN signal on $procdff$1709 ($adff) from module t_ran_mac_core (D = $0\overflow_r[2][0:0], Q = \overflow_r[2]).
+Adding EN signal on $procdff$1699 ($adff) from module t_ran_mac_core (D = $0\overflow_r[0][0:0], Q = \overflow_r[0]).
+Adding EN signal on $procdff$1694 ($adff) from module t_ran_mac_core (D = $0\acc_r[7][23:0], Q = \acc_r[7]).
+Adding EN signal on $procdff$1689 ($adff) from module t_ran_mac_core (D = $0\acc_r[6][23:0], Q = \acc_r[6]).
+Adding EN signal on $procdff$1684 ($adff) from module t_ran_mac_core (D = $0\acc_r[5][23:0], Q = \acc_r[5]).
+Adding EN signal on $procdff$1679 ($adff) from module t_ran_mac_core (D = $0\acc_r[4][23:0], Q = \acc_r[4]).
+Adding EN signal on $procdff$1674 ($adff) from module t_ran_mac_core (D = $0\acc_r[3][23:0], Q = \acc_r[3]).
+Adding EN signal on $procdff$1669 ($adff) from module t_ran_mac_core (D = $0\acc_r[2][23:0], Q = \acc_r[2]).
+Adding EN signal on $procdff$1724 ($adff) from module t_ran_mac_core (D = $0\overflow_r[5][0:0], Q = \overflow_r[5]).
+Adding EN signal on $procdff$1664 ($adff) from module t_ran_mac_core (D = $0\acc_r[1][23:0], Q = \acc_r[1]).
+Adding EN signal on $procdff$1659 ($adff) from module t_ran_mac_core (D = $0\acc_r[0][23:0], Q = \acc_r[0]).
+Adding EN signal on $procdff$1734 ($adff) from module t_ran_mac_core (D = $0\overflow_r[7][0:0], Q = \overflow_r[7]).
+Adding EN signal on $procdff$1719 ($adff) from module t_ran_mac_core (D = $0\overflow_r[4][0:0], Q = \overflow_r[4]).
+Adding EN signal on $procdff$1609 ($adff) from module t_ran_mac_core (D = $0\idx[15:0], Q = \idx).
+Adding EN signal on $procdff$1599 ($adff) from module t_ran_mac_core (D = $0\cycle_count[15:0], Q = \cycle_count).
+Adding EN signal on $procdff$1594 ($adff) from module t_ran_mac_core (D = $0\done[0:0], Q = \done).
+
+5.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+
+5.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+<suppressed ~44 debug messages>
+
+5.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_mac_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+5.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_mac_core.
+Performed a total of 0 changes.
+
+5.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_mac_core'.
+Computing hashes of 174 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+Computing hashes of 141 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+<suppressed ~99 debug messages>
+Removed a total of 33 cells.
+
+5.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+Removed 0 unused cells and 33 unused wires.
+<suppressed ~1 debug messages>
+
+5.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+
+5.7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_mac_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+5.7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_mac_core.
+Performed a total of 0 changes.
+
+5.7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_mac_core'.
+Computing hashes of 141 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+Removed a total of 0 cells.
+
+5.7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+
+5.7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+
+5.7.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 15 bits (of 16) from port B of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:88$add$889 ($add).
+Removed top 15 bits (of 32) from port B of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:142$shiftx$910 ($shiftx).
+Removed top 23 bits (of 32) from port A of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912 ($add).
+Removed top 18 bits (of 32) from port B of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912 ($add).
+Converting cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912 ($add) from signed to unsigned.
+Removed top 17 bits (of 32) from port Y of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912 ($add).
+Removed top 1 bits (of 9) from port A of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912 ($add).
+Removed top 1 bits (of 14) from port B of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912 ($add).
+Removed top 1 bits (of 15) from port Y of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912 ($add).
+Removed top 14 bits (of 32) from port B of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$shiftx$915 ($shiftx).
+Converting cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:144$mul$916 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:144$mul$916 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:144$mul$916 ($mul).
+Removed top 8 bits (of 16) from port B of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:157$eq$934 ($eq).
+Removed top 15 bits (of 16) from port B of cell t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:161$add$935 ($add).
+Removed top 1 bits (of 3) from port B of cell t_ran_mac_core.$procmux$1502_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell t_ran_mac_core.$procmux$1516_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell t_ran_mac_core.$procmux$1531_CMP0 ($eq).
+Removed top 18 bits (of 32) from wire t_ran_mac_core.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912_Y.
+
+5.9. Executing PEEPOPT pass (run peephole optimizers).
+
+5.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module t_ran_mac_core:
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:161$add$935 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$add$918 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:144$mul$916 ($mul).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:88$add$889 ($add).
+  merging $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:144$mul$916 into $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$add$918.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:88$add$889.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:161$add$935.
+  creating $macc cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:145$add$918: $auto$alumacc.cc:427:replace_macc$1921
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:59$lt$932 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:57$gt$930 ($gt): new $alu
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:57$gt$930: $auto$alumacc.cc:578:replace_alu$1924
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:59$lt$932: $auto$alumacc.cc:578:replace_alu$1937
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:161$add$935: $auto$alumacc.cc:578:replace_alu$1944
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:88$add$889: $auto$alumacc.cc:578:replace_alu$1947
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v:143$add$912: $auto$alumacc.cc:578:replace_alu$1950
+  created 5 $alu and 1 $macc cells.
+
+5.12. Executing SHARE pass (SAT-based resource sharing).
+
+5.13. Executing OPT pass (performing simple optimizations).
+
+5.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+<suppressed ~1 debug messages>
+
+5.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_mac_core'.
+Computing hashes of 148 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+Removed a total of 0 cells.
+
+5.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_mac_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+5.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_mac_core.
+Performed a total of 0 changes.
+
+5.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_mac_core'.
+Computing hashes of 148 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+Removed a total of 0 cells.
+
+5.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+Removed 1 unused cells and 3 unused wires.
+<suppressed ~2 debug messages>
+
+5.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+
+5.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_mac_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+5.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_mac_core.
+Performed a total of 0 changes.
+
+5.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_mac_core'.
+Computing hashes of 147 cells of `\t_ran_mac_core'.
+Finding duplicate cells in `\t_ran_mac_core'.
+Removed a total of 0 cells.
+
+5.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+
+5.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_mac_core.
+
+5.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.14. Executing MEMORY pass.
+
+5.14.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.14.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.14.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.14.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+
+5.14.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.14.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+
+5.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_mac_core..
+
+6. Printing statistics.
+
+=== t_ran_mac_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      164 wires
+     3924 wire bits
+       27 public wires
+     2741 public wire bits
+        9 ports
+     2524 port bits
+      147 cells
+        1   $adff
+       19   $adffe
+        5   $alu
+        8   $eq
+        1   $logic_not
+        1   $logic_or
+        1   $macc_v2
+       71   $mux
+        1   $ne
+        1   $not
+        1   $or
+        1   $pmux
+       19   $reduce_and
+       11   $reduce_bool
+        2   $shiftx
+        4   $xor
+
+Warnings: 2 unique messages, 8 total
+End of script. Logfile hash: bb30f893bc
+Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 2% 13x opt_clean (0 sec), 2% 12x opt_expr (0 sec), ...

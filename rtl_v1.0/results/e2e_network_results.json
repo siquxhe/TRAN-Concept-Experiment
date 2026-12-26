@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "mem_dir": "generated/e2e",
+  "output": "E2E LAYER DONE in=4 out=4 cycles=340\nE2E LAYER DONE in=4 out=2 cycles=340\nRESULT E2E_NETWORK_PASS"
+}

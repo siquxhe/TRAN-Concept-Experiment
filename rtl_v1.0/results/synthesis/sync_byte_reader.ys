@@ -1,0 +1,5 @@
+# Auto-generated bounded generic synthesis script
+read_verilog -sv C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_sync_byte_reader.v
+chparam -set DATA_W 8 t_ran_sync_byte_reader
+synth -top t_ran_sync_byte_reader -run coarse
+stat

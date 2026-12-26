@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "layers": [
+    {
+      "in_dim": 8,
+      "out_dim": 8,
+      "groups": 1,
+      "pages": 1,
+      "cycles": 340
+    },
+    {
+      "in_dim": 8,
+      "out_dim": 2,
+      "groups": 1,
+      "pages": 1,
+      "cycles": 340
+    },
+    {
+      "in_dim": 33,
+      "out_dim": 8,
+      "groups": 1,
+      "pages": 2,
+      "cycles": 663
+    },
+    {
+      "in_dim": 8,
+      "out_dim": 16,
+      "groups": 2,
+      "pages": 1,
+      "cycles": 680
+    },
+    {
+      "in_dim": 4,
+      "out_dim": 4,
+      "groups": 1,
+      "pages": 1,
+      "cycles": 340
+    },
+    {
+      "in_dim": 40,
+      "out_dim": 16,
+      "groups": 2,
+      "pages": 2,
+      "cycles": 1326
+    }
+  ],
+  "output": "LAYER DONE in=8 out=8 groups=1 pages=1 cycles=340\nLAYER DONE in=8 out=2 groups=1 pages=1 cycles=340\nLAYER DONE in=33 out=8 groups=1 pages=2 cycles=663\nLAYER DONE in=8 out=16 groups=2 pages=1 cycles=680\nLAYER DONE in=4 out=4 groups=1 pages=1 cycles=340\nLAYER DONE in=40 out=16 groups=2 pages=2 cycles=1326\nRESULT LAYER_FSM_PASS cycles_reported=1"
+}

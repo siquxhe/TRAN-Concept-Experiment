@@ -1,0 +1,41 @@
+[
+  {
+    "arch": "P256",
+    "compute_cycles_per_page": 1,
+    "weight_bus_bytes_per_cycle": 256,
+    "weight_load_cycles_per_page": 1,
+    "overlap_page_cycles": 1,
+    "sequential_page_cycles": 2,
+    "multipliers": 256,
+    "accumulator_flipflops_24bit": 192,
+    "full_3layer_compute_cycles": 3072,
+    "full_3layer_overlap_load_cycles": 3072,
+    "full_3layer_sequential_load_cycles": 6144
+  },
+  {
+    "arch": "S8",
+    "compute_cycles_per_page": 32,
+    "weight_bus_bytes_per_cycle": 8,
+    "weight_load_cycles_per_page": 32,
+    "overlap_page_cycles": 32,
+    "sequential_page_cycles": 64,
+    "multipliers": 8,
+    "accumulator_flipflops_24bit": 192,
+    "full_3layer_compute_cycles": 98304,
+    "full_3layer_overlap_load_cycles": 98304,
+    "full_3layer_sequential_load_cycles": 196608
+  },
+  {
+    "arch": "S1",
+    "compute_cycles_per_page": 256,
+    "weight_bus_bytes_per_cycle": 1,
+    "weight_load_cycles_per_page": 256,
+    "overlap_page_cycles": 256,
+    "sequential_page_cycles": 512,
+    "multipliers": 1,
+    "accumulator_flipflops_24bit": 192,
+    "full_3layer_compute_cycles": 786432,
+    "full_3layer_overlap_load_cycles": 786432,
+    "full_3layer_sequential_load_cycles": 1572864
+  }
+]

@@ -1,0 +1,9 @@
+# Auto-generated bounded generic synthesis script
+read_verilog -sv C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_prac_eval.v
+chparam -set TERMS 2 t_ran_prac_eval
+chparam -set COEF_W 32 t_ran_prac_eval
+chparam -set X_W 32 t_ran_prac_eval
+chparam -set ACC_W 64 t_ran_prac_eval
+chparam -set OUT_W 32 t_ran_prac_eval
+synth -top t_ran_prac_eval -run coarse
+stat

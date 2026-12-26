@@ -1,0 +1,115 @@
+{
+  "note": "Generic Yosys synthesis only; no target library, timing, frequency, or redstone-element count is inferred.",
+  "jobs": [
+    {
+      "name": "requant",
+      "top": "t_ran_requant",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\requant.log",
+      "cells": 25,
+      "wire_bits": 1078,
+      "public_wire_bits": 257,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "softmax8",
+      "top": "t_ran_softmax8",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\softmax8.log",
+      "cells": 342,
+      "wire_bits": 5547,
+      "public_wire_bits": 555,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "prac_eval",
+      "top": "t_ran_prac_eval",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\prac_eval.log",
+      "cells": 59,
+      "wire_bits": 1422,
+      "public_wire_bits": 306,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "mac_s1_acc24",
+      "top": "t_ran_mac_core",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\mac_s1_acc24.log",
+      "cells": 147,
+      "wire_bits": 3924,
+      "public_wire_bits": 2741,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "prefetch_scheduler",
+      "top": "t_ran_prefetch_scheduler",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\prefetch_scheduler.log",
+      "cells": 158,
+      "wire_bits": 1069,
+      "public_wire_bits": 137,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "output_x_bridge",
+      "top": "t_ran_output_to_x_bridge",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\output_x_bridge.log",
+      "cells": 110,
+      "wire_bits": 1240,
+      "public_wire_bits": 251,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "sync_byte_reader",
+      "top": "t_ran_sync_byte_reader",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\sync_byte_reader.log",
+      "cells": 1,
+      "wire_bits": 18,
+      "public_wire_bits": 18,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "sync_byte_rom",
+      "top": "t_ran_sync_byte_rom",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\sync_byte_rom.log",
+      "cells": 1,
+      "wire_bits": 19,
+      "public_wire_bits": 19,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "valid_ready_watchdog",
+      "top": "t_ran_valid_ready_watchdog",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\valid_ready_watchdog.log",
+      "cells": 33,
+      "wire_bits": 282,
+      "public_wire_bits": 39,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "output_streamer",
+      "top": "t_ran_output_streamer",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\output_streamer.log",
+      "cells": 34,
+      "wire_bits": 379,
+      "public_wire_bits": 83,
+      "memories": null,
+      "memory_bits": null
+    }
+  ]
+}

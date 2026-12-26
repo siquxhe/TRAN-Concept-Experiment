@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "mem_dir": "generated/stream",
+  "output": "STREAM cycles=1141 completed=3 received=3 overlap=68\nRESULT STREAM_PIPELINE_PASS",
+  "cycles": 1141,
+  "completed_batches": 3,
+  "received_batches": 3,
+  "overlap_cycles": 68
+}

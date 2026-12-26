@@ -1,0 +1,19 @@
+﻿arch,arch_name,acc_width,overflow,pass_,measured_cycles,expected_cycles,compile_returncode,sim_returncode,output
+0,P256,16,saturate,True,1,1,0,0,RESULT PASS arch=0 accw=16 sat=1 cycles=1 cases=2
+0,P256,16,wrap,True,1,1,0,0,RESULT PASS arch=0 accw=16 sat=0 cycles=1 cases=2
+0,P256,20,saturate,True,1,1,0,0,RESULT PASS arch=0 accw=20 sat=1 cycles=1 cases=2
+0,P256,20,wrap,True,1,1,0,0,RESULT PASS arch=0 accw=20 sat=0 cycles=1 cases=2
+0,P256,24,saturate,True,1,1,0,0,RESULT PASS arch=0 accw=24 sat=1 cycles=1 cases=2
+0,P256,24,wrap,True,1,1,0,0,RESULT PASS arch=0 accw=24 sat=0 cycles=1 cases=2
+1,S8,16,saturate,True,32,32,0,0,RESULT PASS arch=1 accw=16 sat=1 cycles=32 cases=2
+1,S8,16,wrap,True,32,32,0,0,RESULT PASS arch=1 accw=16 sat=0 cycles=32 cases=2
+1,S8,20,saturate,True,32,32,0,0,RESULT PASS arch=1 accw=20 sat=1 cycles=32 cases=2
+1,S8,20,wrap,True,32,32,0,0,RESULT PASS arch=1 accw=20 sat=0 cycles=32 cases=2
+1,S8,24,saturate,True,32,32,0,0,RESULT PASS arch=1 accw=24 sat=1 cycles=32 cases=2
+1,S8,24,wrap,True,32,32,0,0,RESULT PASS arch=1 accw=24 sat=0 cycles=32 cases=2
+2,S1,16,saturate,True,256,256,0,0,RESULT PASS arch=2 accw=16 sat=1 cycles=256 cases=2
+2,S1,16,wrap,True,256,256,0,0,RESULT PASS arch=2 accw=16 sat=0 cycles=256 cases=2
+2,S1,20,saturate,True,256,256,0,0,RESULT PASS arch=2 accw=20 sat=1 cycles=256 cases=2
+2,S1,20,wrap,True,256,256,0,0,RESULT PASS arch=2 accw=20 sat=0 cycles=256 cases=2
+2,S1,24,saturate,True,256,256,0,0,RESULT PASS arch=2 accw=24 sat=1 cycles=256 cases=2
+2,S1,24,wrap,True,256,256,0,0,RESULT PASS arch=2 accw=24 sat=0 cycles=256 cases=2

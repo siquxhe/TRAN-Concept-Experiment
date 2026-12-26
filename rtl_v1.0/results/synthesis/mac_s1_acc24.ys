@@ -1,0 +1,7 @@
+# Auto-generated bounded generic synthesis script
+read_verilog -sv C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_mac_core.v
+chparam -set ARCH 2 t_ran_mac_core
+chparam -set ACC_W 24 t_ran_mac_core
+chparam -set SATURATE 1 t_ran_mac_core
+synth -top t_ran_mac_core -run coarse
+stat

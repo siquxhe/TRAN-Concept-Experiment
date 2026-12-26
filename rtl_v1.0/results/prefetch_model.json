@@ -1,0 +1,36 @@
+{
+  "assumptions": {
+    "X_bytes_per_page": 32,
+    "W_bytes_per_group_page": 256,
+    "S8_mac_cycles": 32,
+    "fixed_fsm_overhead_cycles": 20,
+    "note": "Calibrated to small v0.2 regressions; not a full-network or Minecraft-tick measurement. Weight bandwidth remains the dominant bound unless weights are reused, widened, or cached across pages/groups."
+  },
+  "rows": [
+    {
+      "workload": "single_page",
+      "batches": 1,
+      "serial_cycles": 340,
+      "parallel_input_weight_cycles": 308,
+      "parallel_improvement_pct": 9.41,
+      "double_buffer_total_cycles": 360,
+      "double_buffer_steady_per_batch": 256,
+      "double_buffer_improvement_pct": -5.88
+    },
+    {
+      "workload": "full_512_layer",
+      "batches": 1024,
+      "serial_cycles": 348160,
+      "parallel_input_weight_cycles": 315392,
+      "parallel_improvement_pct": 9.41,
+      "double_buffer_total_cycles": 262248,
+      "double_buffer_steady_per_batch": 256,
+      "double_buffer_improvement_pct": 24.68
+    }
+  ],
+  "three_full_layers": {
+    "serial_three_layers": 1044480,
+    "parallel_xw_three_layers": 946176,
+    "double_buffer_three_layers": 786744
+  }
+}

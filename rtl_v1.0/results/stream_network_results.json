@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "mem_dir": "generated/stream_network",
+  "output": "STREAM_NETWORK L1 cycles=1401 batches=4 overlap=128 writes=2\nSTREAM_NETWORK L2 cycles=1214 batches=2 overlap=60 writes=2 bridge_bytes=576\nRESULT STREAM_NETWORK_PASS",
+  "layer1": {
+    "cycles": 1401,
+    "batches": 4,
+    "overlap_cycles": 128,
+    "output_writes": 2
+  },
+  "layer2": {
+    "cycles": 1214,
+    "batches": 2,
+    "overlap_cycles": 60,
+    "output_writes": 2,
+    "bridge_bytes": 576
+  }
+}

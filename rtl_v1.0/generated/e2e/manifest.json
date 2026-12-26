@@ -1,0 +1,108 @@
+{
+  "seed": 20261226,
+  "layers": [
+    {
+      "name": "layer1",
+      "in_dim": 4,
+      "out_dim": 4,
+      "weight_offset": 0,
+      "bias_offset": 0,
+      "input_bank": 0,
+      "output_bank": 1,
+      "activation": "relu",
+      "weights": [
+        [
+          -1,
+          1,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1,
+          1
+        ]
+      ],
+      "bias": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "quant_scale": 128,
+      "quant_shift": 8,
+      "zero_point": 0,
+      "output": [
+        0,
+        4,
+        0,
+        2
+      ]
+    },
+    {
+      "name": "layer2",
+      "in_dim": 4,
+      "out_dim": 2,
+      "weight_offset": 16,
+      "bias_offset": 16,
+      "input_bank": 1,
+      "output_bank": 0,
+      "activation": "relu",
+      "weights": [
+        [
+          -1,
+          0,
+          1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "bias": [
+        -1,
+        0
+      ],
+      "quant_scale": 128,
+      "quant_shift": 8,
+      "zero_point": 0,
+      "output": [
+        1,
+        0
+      ]
+    }
+  ],
+  "initial_input": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "expected_output": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "note": "Layer 1 output bank B becomes layer 2 input bank B; layer 2 writes bank A, exercising ping-pong without a copy."
+}

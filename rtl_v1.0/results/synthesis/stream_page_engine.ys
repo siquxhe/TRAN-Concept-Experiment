@@ -1,0 +1,11 @@
+# Auto-generated bounded generic synthesis script
+read_verilog -sv C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_prefetch_scheduler.v
+read_verilog -sv C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_mac_core.v
+read_verilog -sv C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat\t_ran_rtl\rtl\t_ran_stream_page_engine.v
+chparam -set IN_DIM 32 t_ran_stream_page_engine
+chparam -set OUT_DIM 8 t_ran_stream_page_engine
+chparam -set ACC_W 24 t_ran_stream_page_engine
+chparam -set ARCH 1 t_ran_stream_page_engine
+chparam -set SATURATE 1 t_ran_stream_page_engine
+synth -top t_ran_stream_page_engine -run coarse
+stat
