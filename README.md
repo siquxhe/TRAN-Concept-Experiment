@@ -4,6 +4,14 @@
 
 本仓库不是作者原始红石工程、MCHPRS 存档、真实权重或逐位复现。默认周期、位宽、系数、PRAC 分段和硬件结构均属于推断或待校准内容。
 
+## 来源与署名
+
+- **T-RAN 系统架构、时分复用、分组分页、参数存储与调度思路，以及 PRAC 的命名和作者给出的算法/硬件映射，均来自原作者 Chenyi Qiu 的论文与公开讲解。**
+- 论文：Chenyi Qiu, *T-RAN: A Time-Multiplexed Reconfigurable Array for Neural Networks in Minecraft*, Zenodo, 2026-12-19。DOI：<https://doi.org/10.5281/zenodo.25416174>。
+- 本仓库是第三方独立审计、功能级推断建模、测试向量生成和 RTL 实验；不是作者官方代码、原始红石工程、MCHPRS 存档，也不包含作者未公开的真实权重、PRAC 系数或完整定点规则。
+- 本仓库不主张 T-RAN 架构、PRAC 命名或作者提出的系统调度设计的发明权。仓库中的 Python 模型、RTL 模块、测试台、生成向量、回归脚本、报告和文档，是本实验自行整理与实现的部分。
+- 数学上的有理和、部分分式、分段有理逼近等基础方法并非首次出现；论文工作的创新性应放在 Minecraft/红石约束下的工程化、参数复用、时分调度、系统集成和可运行演示等层面。具体学术结论以原论文及作者后续公开材料为准。
+
 ## 目录
 
 - `t_ran_arch/`：Python 功能级仿真、模块规格书、架构路线图和示例输出。
@@ -43,6 +51,7 @@ ALL_V10_CHECKS_PASS
 - [`t_ran_arch/T-RAN_架构优化路线图_v1.0.md`](t_ran_arch/T-RAN_架构优化路线图_v1.0.md)
 - [`verification/REVIEW.md`](verification/REVIEW.md)
 - [`rtl_v1.0/T-RAN_RTL实验报告_v1.0.md`](rtl_v1.0/T-RAN_RTL实验报告_v1.0.md)
+- [`ATTRIBUTION.md`](ATTRIBUTION.md)
 
 ## 边界
 
