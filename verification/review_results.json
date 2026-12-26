@@ -1,0 +1,279 @@
+{
+  "full_512x3": {
+    "per_layer": [
+      {
+        "in_dim": 512,
+        "out_dim": 512,
+        "groups": 64,
+        "pages": 16,
+        "batches": 1024,
+        "multiplications": 262144
+      },
+      {
+        "in_dim": 512,
+        "out_dim": 512,
+        "groups": 64,
+        "pages": 16,
+        "batches": 1024,
+        "multiplications": 262144
+      },
+      {
+        "in_dim": 512,
+        "out_dim": 512,
+        "groups": 64,
+        "pages": 16,
+        "batches": 1024,
+        "multiplications": 262144
+      }
+    ],
+    "total_batches": 3072,
+    "total_multiplications": 786432,
+    "expected_batches": 3072,
+    "expected_multiplications": 786432,
+    "pass": true
+  },
+  "parameters": {
+    "weights": 786432,
+    "biases": 1536,
+    "total": 787968,
+    "video_reported_total": 787968,
+    "pass": true
+  },
+  "table1_masking": {
+    "schedules": [
+      {
+        "in_dim": 512,
+        "out_dim": 10,
+        "groups": 2,
+        "pages": 16,
+        "batches": 32,
+        "multiplications": 5120
+      },
+      {
+        "in_dim": 10,
+        "out_dim": 3,
+        "groups": 1,
+        "pages": 1,
+        "batches": 1,
+        "multiplications": 30
+      },
+      {
+        "in_dim": 3,
+        "out_dim": 2,
+        "groups": 1,
+        "pages": 1,
+        "batches": 1,
+        "multiplications": 6
+      }
+    ],
+    "expected_valid_group_counts": [
+      [
+        8,
+        2
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "actual_valid_group_counts": [
+      [
+        8,
+        2
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "pass": true
+  },
+  "table4_group_counts": {
+    "digit": {
+      "total_output_groups": 20,
+      "layers": [
+        {
+          "in_dim": 64,
+          "out_dim": 48,
+          "groups": 6,
+          "pages": 2,
+          "batches": 12,
+          "multiplications": 3072
+        },
+        {
+          "in_dim": 48,
+          "out_dim": 32,
+          "groups": 4,
+          "pages": 2,
+          "batches": 8,
+          "multiplications": 1536
+        },
+        {
+          "in_dim": 32,
+          "out_dim": 74,
+          "groups": 10,
+          "pages": 1,
+          "batches": 10,
+          "multiplications": 2368
+        }
+      ]
+    },
+    "go_player": {
+      "total_output_groups": 139,
+      "layers": [
+        {
+          "in_dim": 512,
+          "out_dim": 512,
+          "groups": 64,
+          "pages": 16,
+          "batches": 1024,
+          "multiplications": 262144
+        },
+        {
+          "in_dim": 512,
+          "out_dim": 512,
+          "groups": 64,
+          "pages": 16,
+          "batches": 1024,
+          "multiplications": 262144
+        },
+        {
+          "in_dim": 512,
+          "out_dim": 84,
+          "groups": 11,
+          "pages": 16,
+          "batches": 176,
+          "multiplications": 43008
+        }
+      ]
+    },
+    "go_referee_active": {
+      "total_output_groups": 32,
+      "layers": [
+        {
+          "in_dim": 162,
+          "out_dim": 162,
+          "groups": 21,
+          "pages": 6,
+          "batches": 126,
+          "multiplications": 26244
+        },
+        {
+          "in_dim": 162,
+          "out_dim": 81,
+          "groups": 11,
+          "pages": 6,
+          "batches": 66,
+          "multiplications": 13122
+        }
+      ]
+    },
+    "go_referee_padded": {
+      "total_output_groups": 53,
+      "layers": [
+        {
+          "in_dim": 162,
+          "out_dim": 168,
+          "groups": 21,
+          "pages": 6,
+          "batches": 126,
+          "multiplications": 27216
+        },
+        {
+          "in_dim": 168,
+          "out_dim": 168,
+          "groups": 21,
+          "pages": 6,
+          "batches": 126,
+          "multiplications": 28224
+        },
+        {
+          "in_dim": 168,
+          "out_dim": 81,
+          "groups": 11,
+          "pages": 6,
+          "batches": 66,
+          "multiplications": 13608
+        }
+      ]
+    },
+    "fluid_visible_widths": {
+      "total_output_groups": 44,
+      "layers": [
+        {
+          "in_dim": 176,
+          "out_dim": 256,
+          "groups": 32,
+          "pages": 6,
+          "batches": 192,
+          "multiplications": 45056
+        },
+        {
+          "in_dim": 256,
+          "out_dim": 96,
+          "groups": 12,
+          "pages": 8,
+          "batches": 96,
+          "multiplications": 24576
+        }
+      ]
+    }
+  },
+  "table4_known_claims": {
+    "digit_expected_20": true,
+    "go_player_expected_139": true,
+    "go_referee_padded_expected_53": true,
+    "go_referee_active_only_groups": 32,
+    "fluid_from_visible_output_widths": 44,
+    "fluid_table4_visually_read_as_53": "needs exact Table 4 definition/source text; 176->256->96 has 32+12=44 output groups under the simple rule, so 53 likely uses another pass/group accounting convention or a different width"
+  },
+  "int8_mac": {
+    "trials": 10000,
+    "max_exact_accumulator_abs": 124988,
+    "low8_wrap_consistent": true,
+    "note": "32 products of int8 values require more than 16 bits in general; the exact accumulator width/scale must be checked against the RTL."
+  },
+  "softmax": {
+    "trials": 10000,
+    "argmax_failures": 0,
+    "largest_shifted_magnitude": 3999147.0,
+    "note": "Max subtraction preserves argmax and prevents exp overflow; integer exp implementation still needs separate verification."
+  },
+  "prac_log2_fit": {
+    "terms": 7,
+    "B": [
+      1.6285892140143612,
+      1.3620969888069965,
+      0.11992106495520358,
+      11.779371273250774,
+      2.4274827956189693,
+      1.3594329499067295,
+      9.223863903531448
+    ],
+    "C_A": [
+      6.213772571970702,
+      -46.30530947199555,
+      4058.0520066679414,
+      -0.4762677200777006,
+      -115.13326954559561,
+      -5.942914107744937,
+      -4013.9378460854214,
+      59.437275811602035
+    ],
+    "dense_max_abs_error": 4.9757531428440416e-11,
+    "pass_synthetic_fit": true,
+    "limitation": "This is a separately fitted synthetic approximation, not the authors' published coefficients; no coefficients were released."
+  },
+  "not_verifiable_without_release": [
+    "actual trained weights and quantization scales",
+    "digit/Go/fluid/dialogue/image/music task inputs and labels",
+    "exact PRAC segment boundaries, B/A/C tables and fixed-point rounding",
+    "MCHPRS/vanilla-Minecraft tick counts, block counts and timing",
+    "1365 Go recommendations, 240 digit samples, 200 fluid steps and other end-to-end claims",
+    "multi-network switching and external peripheral behavior"
+  ]
+}
