@@ -45,6 +45,8 @@ ALL_V10_CHECKS_PASS
 
 当前 RTL 是编译期固定的 `40→40→16` 两层流式量化 MLP 功能验证工程，不代表 FPGA 上板、ASIC 流片、真实红石时序或 PRAC 性能结论。
 
+`*.vvp` 等 Icarus 编译产物和波形文件不纳入版本库；运行回归会重新生成。`results/` 下的 JSON、CSV、日志和综合记录仍作为证据保留。
+
 ## 主要文档
 
 - [`t_ran_arch/T-RAN_模块级规格书_v0.1.md`](t_ran_arch/T-RAN_模块级规格书_v0.1.md)

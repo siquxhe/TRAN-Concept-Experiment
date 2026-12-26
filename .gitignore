@@ -1,5 +1,24 @@
+# Local tooling and Python caches
 .tmp-tool-results/
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Icarus Verilog compiled simulators and waveforms.
+# Regression JSON/CSV/log evidence is intentionally tracked.
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.gtkw
