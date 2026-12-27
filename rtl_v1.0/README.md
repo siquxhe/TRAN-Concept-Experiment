@@ -1,321 +1,103 @@
-# T-RAN RTL 实验 v1.2.1
+# T-RAN RTL v1.0 功能仿真工程
 
-这是根据论文、作者视频和可运行数值模型整理的**推断式功能仿真 IP / 自检闭环**，不是作者原始红石工程、MCHPRS 存档、真实权重导出，也不是 FPGA/ASIC 上板验证。
+这是 T-RAN 概念实验的 Icarus Verilog 功能级仿真工程，验证 `40→40→16` 量化 MLP 的参数加载、8 个 group 分时复用、Layer1 流式计算、bridge 缓冲、Layer2 输出、错误恢复和主机事务。
 
-v1.2.1 在 v1.2 的加载会话、中断和 Python 事务模型上增加传输无关 C99 主机驱动、CRC/错误恢复 API、输出排空接口和 mock 单元测试。
+它不是作者原始红石实现，也不是 FPGA/ASIC 综合后的时序或面积结论。
 
-v1.2 在 v1.1 加固基础上增加 bias1/bias2/W2 显式加载会话、长度/顺序地址/CRC32 检查、加载完成与错误中断、可写 W2 行为 RAM、可配置首字节延迟的外部 X 存储源、Python 主机事务模型，以及轮询/IRQ 两条完成等待路径。
+## 目录
 
-v1.1 保留配置/bias 写保护、bias 加载计数与就绪检查、错误历史、错误清除、运行中软复位恢复、随机反压/间隙测试和版本化层描述符雏形。
+- `rtl/t_ran_v1_0.v`：顶层和分时调度、加载、CRC、错误/IRQ 状态。
+- `rtl/t_ran_group_mlp.v`：单 group 量化 MAC 与定点激活。
+- `rtl/t_ran_fp_scheduler.v`：128 周期组调度和 backpressure。
+- `rtl/t_ran_output_fifo.v`：参数化流式输出字节 FIFO（v1.1）。
+- `rtl/t_ran_fixed_storage.v`：同步读模型的固定延迟存储（v1.2）。
+- `tb/tb_t_ran_v1_0.v`：加载、随机反压、错误注入/清除、IRQ/poll 和 CRC 测试。
+- `tb/tb_t_ran_v1_1.v`：v1.1 专用错误清除、输出 FIFO、超时和随机测试台。
+- `tb/tb_t_ran_v1_2.v`：v1.2 存储延迟、poll/IRQ、CRC 恢复和 C 驱动 mock 测试台。
+- `scripts/run_v12_host.py`：v1.2 多场景仿真 runner。
+- `scripts/run_c_driver.py`：C99 主机驱动和输出字节环编译/测试 runner。
+- `scripts/run_v11_hardening.py`：v1.1 加固回归 runner。
+- `scripts/run_release.py`：标准发布回归和 JSON/CSV 证据生成。
+- `scripts/run_all.py`：构建、仿真、结果检查和 Yosys 粗综合入口。
+- `drivers/c/`：传输无关 C99 主机驱动、软件字节环、mock 后端和测试。
+- `generated/`：Python 生成的权重、输入、bridge 和 expected 输出。
+- `results/`：仿真日志、JSON、CSV、综合日志和 C 驱动测试证据。
 
-v1.0 的验收目标仍然保留：在 Icarus Verilog 功能仿真中，完成配置、bias/W 加载、启动、两层流式计算、层间桥接、输出流读取、状态/错误上报、超时与软复位恢复，并与 Python Golden 输出逐字节比对。
+## 运行
 
-## 一键回归
+需要 Icarus Verilog、Python 3。Yosys 可选，用于粗综合。
 
-需要 Icarus Verilog；Yosys 为可选粗综合步骤：
+Windows PowerShell：
 
 ```powershell
-python scripts\run_all.py
-```
-
-只运行正式闭环：
-
-```powershell
+cd rtl_v1.0
 python scripts\run_release.py
-```
-
-只运行 v1.1 加固测试：
-
-```powershell
 python scripts\run_v11_hardening.py
-```
-
-只运行 v1.2 主机集成测试：
-
-```powershell
 python scripts\run_v12_host.py
-```
-
-只运行 C 驱动单元测试：
-
-```powershell
 python scripts\run_c_driver.py
 ```
 
-全量回归最终应出现：
+Linux/macOS：
+
+```bash
+cd rtl_v1.0
+python3 scripts/run_release.py
+python3 scripts/run_v11_hardening.py
+python3 scripts/run_v12_host.py
+python3 scripts/run_c_driver.py
+```
+
+标准结果：
 
 ```text
 RELEASE cycles=5378 in=2880 out=16 bridge=1152 stall=0/0
 RESULT RELEASE_CLOSED_LOOP_PASS
-ALL_V10_CHECKS_PASS
-ALL_V11_HARDENING_CHECKS_PASS
-ALL_V12_HOST_CHECKS_PASS
-ALL_C_DRIVER_CHECKS_PASS
 ```
 
-v1.1 三个确定性 LFSR 种子的加固测试均通过；完整结果见 [`results/v11_hardening_results.json`](results/v11_hardening_results.json) 和 [`T-RAN_RTL实验报告_v1.1.md`](T-RAN_RTL实验报告_v1.1.md)。
-
-## 当前可发布形状
-
-v1.0 顶层为 `t_ran_accelerator`，当前编译期固定为：
+v1.1 三个确定性种子均通过：
 
 ```text
-Layer 1: 40 -> 40
-Layer 2: 40 -> 16
-PAGE_SIZE=32
-GROUP_SIZE=8
-```
-
-Layer 1 有 2 个输入页、5 个输出 group、10 个 batch；Layer 2 有 2 个输入页、2 个输出 group、4 个 batch。每个 batch 是 32 字节 X 加 256 字节 W。
-
-Layer 1 输入流共 `10 × 288 = 2880` 字节；Layer 2 权重 ROM 为 1024 字节；层间 bridge 发送 `4 × 288 = 1152` 字节。
-
-最终 Golden 输出：
-
-```text
-[0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0]
-```
-
-## 顶层接口
-
-```verilog
-module t_ran_accelerator (
-    input  wire        clk,
-    input  wire        rst_n,
-
-    // 配置寄存器写口
-    input  wire        cfg_we,
-    input  wire [7:0]  cfg_addr,
-    input  wire [31:0] cfg_wdata,
-    output wire [31:0] cfg_rdata,
-
-    // bias 字节加载口；必须先 arm 对应加载会话
-    input  wire        bias_we,
-    input  wire [11:0] bias_addr,
-    input  wire [7:0]  bias_data,
-    input  wire        bias_sel, // 0=L1, 1=L2
-
-    // W2 模型权重加载口；W1 仍随 X 批次流式输入
-    input  wire        w_we,
-    input  wire [9:0]  w_addr,
-    input  wire [7:0]  w_data,
-
-    // 输入字节流
-    input  wire        s_valid,
-    output wire        s_ready,
-    input  wire [7:0]  s_data,
-
-    // 最终输出字节流
-    output wire        m_valid,
-    input  wire        m_ready,
-    output wire [7:0]  m_data,
-    output wire        m_last,
-
-    output wire        busy,
-    output wire        done,
-    output wire        error,
-    output wire [7:0]   error_code,
-    output wire        irq,
-    output wire [31:0] cycles,
-    output wire [15:0] bytes_in,
-    output wire [15:0] bytes_out,
-    output wire [15:0] bridge_bytes
-);
-```
-
-`done` 与 `error` 是粘滞状态：正常完成、错误终止、软复位或外部复位后清除。这样轮询软件不会因为单周期脉冲而漏掉完成/错误事件。
-
-## 寄存器映射
-
-| 字节地址 | 名称 | 含义 |
-|---:|---|---|
-| `0x00` | version | 当前为 `0x00010200` |
-| `0x04` | control | bit0 `start`，bit1 `soft_reset`，bit2 `error_clear`；写 1 产生脉冲 |
-| `0x08` | status | bit0 busy，bit1 done，bit2 error |
-| `0x0C` | error_code | 当前错误码；错误历史见 `0x54` |
-| `0x10` | in1 | Layer1 输入维度 |
-| `0x14` | out1 | Layer1 输出维度 |
-| `0x18` | in2 | Layer2 输入维度 |
-| `0x1C` | out2 | Layer2 输出维度 |
-| `0x20` | scale1 | Layer1 量化 scale |
-| `0x24` | quant1 | `[7:0]=shift1`，`[15:8]=zero_point1` |
-| `0x28` | scale2 | Layer2 量化 scale |
-| `0x2C` | quant2 | `[7:0]=shift2`，`[15:8]=zero_point2` |
-| `0x30` | bias_offset | Layer2 bias 在共享 bias RAM 中的起始偏移 |
-| `0x34` | cycles | 顶层运行周期计数 |
-| `0x38` | bytes_in | 已接收输入字节数 |
-| `0x3C` | bytes_out | 最终输出字节数 |
-| `0x40` | bridge_bytes | Layer1→Layer2 实际桥接字节数 |
-| `0x44` | max_stall_l1 | Layer1 最大 valid/ready 停滞周期 |
-| `0x48` | max_stall_l2 | Layer2 最大 valid/ready 停滞周期 |
-| `0x4C` | dimensions | 打包的 pages/groups 状态 |
-| `0x50` | load/lock status | bit0 all loaded，bit1 cfg reject，bit2 bias reject，bit3 cfg locked，bit4 bias1 ready，bit5 bias2 ready，bit6 W2 ready，bit7 any load active |
-| `0x54` | error history | `{error_count[15:0], last_error[7:0], first_error[7:0]}` |
-| `0x58` | reject counts | `{bias_write_reject_count[15:0], cfg_write_reject_count[15:0]}` |
-| `0x5C` | bias1 count | Layer1 已写入字节数 |
-| `0x60` | bias2 count | Layer2 已写入字节数 |
-| `0x64` | descriptor magic | `0x54524E44`（`TRND`） |
-| `0x68` | load control | bit0 arm，bit1 abort，`[2:1]` target（0/1/2=bias1/bias2/W2），bit8 CRC enable |
-| `0x6C` | load length | 期望加载字节数 |
-| `0x70` | load CRC | 期望 CRC32 |
-| `0x74` | session status | 每目标 4 bit：`{error,done,active,ready}`；bias1=`[3:0]`、bias2=`[7:4]`、W2=`[11:8]` |
-| `0x78/0x7C/0x80` | session counts | bias1/bias2/W2 已接受字节数 |
-| `0x84` | IRQ enable | 默认 `0x0000000F`；bit0 done、bit1 error、bit2 load done、bit3 load error |
-| `0x88` | IRQ status | 粘滞状态，写 1 W1C |
-| `0x90/0x94/0x98` | session CRC | bias1/bias2/W2 当前或完成 CRC32 |
-| `0x9C` | load ctrl rejects | arm/abort 被拒绝计数 |
-| `0xA0` | W write rejects | 高 16 位为 W2 写拒绝计数 |
-
-## 错误码
-
-| 值 | 名称 | 触发条件 |
-|---:|---|---|
-| 0 | NONE | 无错误 |
-| 1 | INVALID_DIM | 维度为 0、超过当前支持范围或不满足页/组约束 |
-| 2 | DIM_MISMATCH | Layer1 输出维度与 Layer2 输入维度不一致 |
-| 3 | BIAS_RANGE | bias 偏移或 bias 长度超出共享 RAM |
-| 4 | STALL | watchdog 检测到 valid 长期未被 ready 接收 |
-| 5 | TIMEOUT | 启动后超过 `TIMEOUT_CYCLES` 仍未完成 |
-| 6 | OUTPUT | 已保留的输出路径错误码；当前版本未单独产生 |
-| 7 | UNSUPPORTED | 运行时维度不是当前编译期固定形状 |
-| 8 | BIAS_NOT_READY | 启动时 bias1/bias2 未 ready |
-| 9 | LOAD_CRC | 加载字节流 CRC32 不匹配 |
-| 10 | LOAD_ADDR | 地址未从 base 连续递增 |
-| 11 | LOAD_LEN | 期望长度为 0 或实际长度不匹配 |
-| 12 | LOAD_ABORT | 加载会话被 abort |
-| 13 | W_NOT_READY | 启动时 W2 未 ready |
-
-当前配置校验在启动时执行。非支持形状会返回 `ERR_UNSUPPORTED=7`，不会静默按错误维度计算。
-
-`error_clear`（写 `0x04` bit2）清除当前全局错误和粘滞完成/中断状态，但保留 `0x54` 中的 first/last/count；加载会话错误也需重新 arm 才能恢复。软复位会清除错误历史、加载计数、拒绝计数、中断使能/状态和运行统计。
-
-## 正式闭环测试
-
-`rtl/tb_release_closed_loop.v` 依次验证：
-
-1. 版本寄存器；
-2. `in1=0` 返回 `ERR_INVALID_DIM`；
-3. `in2=16` 与 `out1=40` 不匹配，返回 `ERR_DIM_MISMATCH`；
-4. 合法维度但 bias 越界，返回 `ERR_BIAS_RANGE`；
-5. 合法配置但不送输入，全局超时返回 `ERR_TIMEOUT`；
-6. 软复位恢复错误状态和计数器；
-7. 重新加载 bias/W，输入完整字节流；
-8. 并行消费者在每个 `m_valid && m_ready` 时钟沿锁存输出；
-9. 比对 16 字节最终 Golden 输出、字节计数、桥接计数和周期统计。
-
-最近一次结果：
-
-```json
-{
-  "passed": true,
-  "cycles": 5378,
-  "bytes_in": 2880,
-  "bytes_out": 16,
-  "bridge_bytes": 1152,
-  "max_stall_l1": 0,
-  "max_stall_l2": 0
-}
-```
-
-## v1.1 加固测试
-
-`rtl/tb_v11_hardening.v` 用确定性 LFSR 种子 101、202、303 覆盖：
-
-- 错误历史 first/last/count；
-- 错误保持和运行中的配置写保护；
-- 运行中的 bias 写拒绝和计数；
-- 随机输入间隙与输出反压；
-- 运行中软复位、计数清零、重新加载和恢复；
-- 恢复后输出逐字节 Golden 比对。
-
-每个种子均输出：
-
-```text
-V11_HARDENING ... cfg_reject=1 bias_reject=1 err_count=2 first=1 last=2
+V11_HARDENING seed=1 cycles=5460 ... cfg_reject=1 bias_reject=1 err_count=2 first=1 last=2
+V11_HARDENING seed=2 cycles=5520 ... cfg_reject=1 bias_reject=1 err_count=2 first=1 last=2
+V11_HARDENING seed=3 cycles=5476 ... cfg_reject=1 bias_reject=1 err_count=2 first=1 last=2
 RESULT V11_HARDENING_PASS
+ALL_V11_HARDENING_CHECKS_PASS
 ```
 
-完整报告见 [`T-RAN_RTL实验报告_v1.1.md`](T-RAN_RTL实验报告_v1.1.md)，描述符格式见 [`T-RAN_层描述符格式_v1.1.md`](T-RAN_层描述符格式_v1.1.md)。
-
-## v1.2 主机集成测试
-
-`rtl/tb_v12_host_driver.v` 先注入一次错误 CRC，验证错误码 9、加载错误中断和错误恢复；随后完成 bias1/bias2/W2 加载，并分别以 poll、IRQ、首字节延迟 0/3/7 运行完整网络。
-
-最近一次结果：
+v1.2 覆盖存储延迟、CRC 恢复、poll、IRQ 和完成状态：
 
 ```text
-V12_HOST mode=poll latency=3 cycles=5371 in=2880 out=16 bridge=1152 stall=2462/0 crc_err=1 irq_events=0 poll_events=1
-V12_HOST mode=irq  latency=7 cycles=5375 in=2880 out=16 bridge=1152 stall=2462/0 crc_err=1 irq_events=1 poll_events=0
-V12_HOST mode=poll latency=0 cycles=5368 in=2880 out=16 bridge=1152 stall=2465/0 crc_err=1 irq_events=0 poll_events=1
+V12_HOST mode=poll latency=3 cycles=5371 ... crc_err=1 irq_events=0 poll_events=1
+V12_HOST mode=irq  latency=7 cycles=5375 ... crc_err=1 irq_events=1 poll_events=0
+V12_HOST mode=poll latency=0 cycles=5368 ... crc_err=1 irq_events=0 poll_events=1
 RESULT V12_HOST_PASS
 ALL_V12_HOST_CHECKS_PASS
 ```
 
-Python 侧 [`scripts/t_ran_host.py`](scripts/t_ran_host.py) 生成主机寄存器事务和 JSON 计划；它目前是事务模型，不是 VPI/UART/AXI 实时后端。完整说明见 [`T-RAN_RTL实验报告_v1.2.md`](T-RAN_RTL实验报告_v1.2.md)。
-
-## v1.2.1 C 主机驱动
-
-[`drivers/c/`](drivers/c/) 提供传输无关 C99 驱动，覆盖加载会话、CRC、错误恢复、配置、启动、输出排空、poll/IRQ 等待。测试使用实际生成向量和进程内 mock 后端：
+C 驱动与主机输出字节环测试：
 
 ```text
 C_DRIVER vectors bias1=56 bias2=32 w2=1024 out=16
+C_RING_TEST_PASS capacity=4 slow_consumer_chunk=2
 C_DRIVER_TEST_PASS
 ALL_C_DRIVER_CHECKS_PASS
 ```
 
-C 驱动不是 Linux 字符设备、AXI/DMA 或 VPI 实时后端；真实总线、DMA 环形缓冲区、IRQ fd 和板级传输仍需接入。完整说明见 [`T-RAN_C驱动与传输抽象_v1.2.1.md`](T-RAN_C驱动与传输抽象_v1.2.1.md)。
+## 功能边界
 
-## 输出采集约定
-
-输出流是标准 valid/ready 握手。测试台不能等 `done` 后再从 `m_data` 采样，因为输出流可能在顶层 `done` 置位前已经发完。
-
-正确做法是在时钟沿采集：
-
-```verilog
-always @(posedge clk) begin
-    if (m_valid && m_ready)
-        received_y[out_idx] <= m_data;
-end
-```
-
-不能在握手后的 `#1` 再读 `m_data`：此时输出地址可能已经随 NBA 更新，导致相邻字节错位。
-
-## 已验证模块与粗综合
-
-v1.0 新增 `t_ran_output_streamer`，负责从 Layer2 输出 RAM 顺序读取并产生最终 valid/ready 字节流。Yosys 粗综合结果：
-
-| 模块 | cells | wire bits | public wire bits |
-|---|---:|---:|---:|
-| output_streamer | 34 | 379 | 83 |
-| load_session | 185 | 3921 | 188 |
-| external_byte_source | 83 | 652 | 125 |
-| sync_weight_ram | 4 | 64 | 38 |
-
-v0.9 的同步 reader、同步 ROM、watchdog、bridge 等仍保持通过。`t_ran_accelerator` 顶层包含行为级字节 RAM、两个完整层引擎和可写 W2 RAM；在没有目标器件库、真实 BRAM/ROM 模板、时序约束和综合策略前，不把 coarse 单元数解释为 FPGA 面积、频率或时序收敛结果。
-
-## 当前边界
-
-- 只支持当前编译期 `40→40→16` 形状；运行时维度寄存器用于校验和状态回报，不代表任意维度动态重配置。
-- v1.2 已提供顺序地址、长度、CRC32、加载完成/错误状态和简单 IRQ 使能/W1C，但不是完整地址位图、ECC、安全启动、DMA scatter-gather、AXI/AXI-Stream 或真实中断控制器。
-- W2 可在启动前加载并要求 ready；W1 仍随 X 批次流式输入，尚未支持运行时热更新或多网络上下文切换。
-- 外部字节源只建模首字节延迟、valid/ready 反压和越界错误，不代表 DDR、真实 DMA、burst、缓存一致性或跨时钟域。
-- Python 主机库目前生成事务计划；C 驱动已提供传输抽象和 mock 单测，但真实在线 VPI/UART/AXI-Lite、Linux IRQ、DMA 输出环形缓冲和板级驱动仍待接入。
-- 超时和 watchdog 阈值是仿真参数，不代表真实系统超时策略。
-- 没有进行 FPGA 上板、ASIC 流片、时序收敛、功耗分析或真实红石 tick 验证。
-- PRAC 仍缺少作者系数、分段边界、定点格式、误差目标和完整 golden reference，因此本工程不宣称 PRAC 已被复现或性能优于 CORDIC。
+- 权重、输入和输出由 `generate_vectors.py` 与 Python golden 模型生成，不是作者原始模型。
+- 计算采用逐字节 W/X、8 位中间累加和保守饱和；Layer1 与 Layer2 均为量化 ReLU 风格近似，不声称与原作者激活实现逐位相同。
+- v1.1 的 FIFO、超时、错误清除和随机反压用于功能验证；没有真实时钟域、复位树、时序约束或综合后时序报告。
+- v1.2 的参数存储延迟是可配置功能模型，不代表真实 BRAM 延迟、DDR、DMA 或 AXI 带宽。
+- C 驱动只通过 mock 传输和字节环验证事务逻辑；当前没有 VPI、AXI-Lite、AXI-Stream、DMA、scatter-gather、Linux/UIO 或真实 IRQ fd 后端。
+- v1.2.2 输出环是主机软件 SPSC 字节队列，不是硬件 DMA descriptor ring。
+- 本工程不能证明 FPGA/ASIC 时序、资源、功耗、真实红石 tick 或 PRAC 相对 CORDIC 的性能优势。
 
 ## 历史版本
 
-- v0.1：参数化 MAC 核与累加位宽矩阵。
-- v0.2：完整层 FSM、字节 RAM、跨页累加、bias/ReLU/量化。
-- v0.3：requant、softmax、PRAC 骨架、预取模型和粗综合。
-- v0.4：端到端量化网络和双缓冲调度。
-- v0.5：字节流加载、双 slot、背压和完成握手。
-- v0.6：流式完整层引擎、多组多页和尾组掩码。
-- v0.7：两层流式网络和输出到 X 桥接。
-- v0.8：多页 X 桥接、页内 W 边界修复。
-- v0.9：同步 X/W/bias 读延迟、watchdog 和 FSM 位宽修复。
-- v1.0：顶层集成、寄存器/错误/超时/软复位、输出流和正式闭环回归。
-- v1.1：配置/bias 写保护、bias 加载计数与就绪检查、错误历史/清除、运行中软复位恢复、LFSR 随机反压与中途复位测试、版本化层描述符雏形。
-- v1.2：bias1/bias2/W2 加载会话、长度/地址/CRC32 校验、加载与全局中断、W2 可写 RAM、外部存储首字节延迟模型、Python 主机事务计划和 poll/IRQ 闭环测试。
-- v1.2.1：传输无关 C99 主机驱动、CRC/错误恢复 API、输出排空、poll/IRQ 等待和 mock 单元测试。
+- v0.1：固定向量、参数加载、逐层计算、CRC、错误注入和 16 字节输出比对。
+- v1.0：标准回归、周期/字节/stall/错误/CRC 指标和 JSON/CSV 证据。
+- v1.1：输出 FIFO、可清除错误状态、超时计数器、随机反压和多种子回归。
+- v1.2：延迟存储模型、初始化/分段加载、CRC 恢复、poll/IRQ 主机路径和 C99 传输抽象。
+- v1.2.1：C 主机驱动、mock 后端、模型加载/启动/排空/等待和真实生成向量测试。
+- v1.2.2：主机 SPSC 输出字节环、慢消费者续传和环满错误语义。

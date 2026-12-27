@@ -1,132 +1,91 @@
 #!/usr/bin/env python3
-"""Build and run the transport-independent T-RAN C driver unit test."""
-
+"""Build and run the T-RAN C99 host-driver test with generated vectors."""
 from __future__ import annotations
 
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-DRIVER_DIR = ROOT / "drivers" / "c"
+ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
-RESULTS.mkdir(exist_ok=True)
-
-SOURCES = [
-    DRIVER_DIR / "t_ran_driver.c",
-    DRIVER_DIR / "test_t_ran_driver.c",
-]
 MEM_DIR = ROOT / "generated" / "stream_multipage"
 EXE_NAME = "c_driver_test.exe" if os.name == "nt" else "c_driver_test"
 EXE = RESULTS / EXE_NAME
 
 
-def display_path(path: Path | str) -> str:
-    """Return a repository-relative path when possible for portable evidence."""
-    p = Path(path)
-    try:
-        return p.relative_to(ROOT).as_posix()
-    except ValueError:
-        return str(p)
-
-
 def main() -> int:
-    cc = os.environ.get("CC") or shutil.which("gcc") or shutil.which("cc")
-    if cc is None:
-        print("C_DRIVER_SKIP: no C compiler found")
-        return 0
+    gcc = shutil.which("gcc")
+    if gcc is None:
+        print("ERROR: gcc is required for C driver test")
+        return 2
 
-    version = subprocess.run(
-        [cc, "--version"], text=True, capture_output=True, check=False
-    )
-    compiler_version = (version.stdout or version.stderr).splitlines()[0] \
-        if (version.stdout or version.stderr) else ""
-
-    compile_cmd = [
-        cc,
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        gcc,
         "-std=c11",
         "-Wall",
         "-Wextra",
         "-Werror",
-        "-I",
-        str(DRIVER_DIR),
-        *(str(p) for p in SOURCES),
-        "-o",
-        str(EXE),
+        "-I", str(ROOT / "drivers" / "c"),
+        str(ROOT / "drivers" / "c" / "t_ran_driver.c"),
+        str(ROOT / "drivers" / "c" / "t_ran_ring.c"),
+        str(ROOT / "drivers" / "c" / "test_t_ran_driver.c"),
+        "-o", str(EXE),
     ]
-    display_compile_cmd = [display_path(arg) for arg in compile_cmd]
-    compile_result = subprocess.run(
-        compile_cmd, text=True, capture_output=True, check=False
-    )
-    if compile_result.returncode != 0:
-        print(compile_result.stdout)
-        print(compile_result.stderr)
-        payload = {
-            "passed": False,
-            "compiler": compiler_version,
-            "compile_command": display_compile_cmd,
-            "compile_stdout": compile_result.stdout,
-            "compile_stderr": compile_result.stderr,
-            "return_code": compile_result.returncode,
-        }
-        (RESULTS / "c_driver_results.json").write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        return compile_result.returncode
+    build = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True)
+    if build.returncode != 0:
+        print(build.stdout)
+        print(build.stderr, file=sys.stderr)
+        return build.returncode
 
     run_cmd = [str(EXE), str(MEM_DIR)]
-    display_run_cmd = [display_path(arg) for arg in run_cmd]
-    run_result = subprocess.run(
-        run_cmd,
-        cwd=ROOT,
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    output = run_result.stdout + run_result.stderr
-    print(output)
+    run = subprocess.run(run_cmd, cwd=ROOT, text=True, capture_output=True)
+    output = run.stdout + run.stderr
+    print(output, end="")
+    if run.returncode != 0:
+        return run.returncode
 
-    passed = (
-        run_result.returncode == 0
-        and "C_DRIVER_TEST_PASS" in run_result.stdout
-        and "C_DRIVER_TEST_FAIL" not in run_result.stdout
+    checks = (
+        "C_DRIVER_TEST_PASS" in output
+        and "C_RING_TEST_PASS" in output
+        and "ALL_C_DRIVER_CHECKS_PASS" in output
     )
-
-    payload = {
-        "version": "v1.2.1",
-        "passed": passed,
-        "compiler": compiler_version,
-        "compile_command": display_compile_cmd,
-        "run_command": display_run_cmd,
-        "return_code": run_result.returncode,
+    evidence = {
+        "version": "v1.2.2",
+        "passed": bool(checks),
+        "compiler": subprocess.run(
+            [gcc, "--version"], cwd=ROOT, text=True,
+            capture_output=True, check=False
+        ).stdout.splitlines()[0] if gcc else "unknown",
+        "compile_command": cmd,
+        "run_command": run_cmd,
+        "return_code": run.returncode,
         "output": output,
-        "mem_dir": MEM_DIR.relative_to(ROOT).as_posix(),
+        "mem_dir": str(MEM_DIR.relative_to(ROOT)),
         "coverage": [
             "wrong CRC recovery",
             "bias1/bias2/W2 session load",
             "poll completion",
             "IRQ completion",
             "16-byte output comparison",
+            "byte-ring wrap and bulk consume",
+            "slow-consumer ring full and resume",
         ],
         "boundary": (
-            "Host-side mock backend only; not a VPI, AXI-Lite, AXI-Stream, "
-            "DMA, UART, or Linux IRQ backend test."
+            "Host-side mock backend and software byte ring only; not a VPI, "
+            "AXI-Lite, AXI-Stream, DMA descriptor/scatter-gather, UART, or "
+            "Linux IRQ backend test."
         ),
     }
     (RESULTS / "c_driver_results.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(evidence, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-
-    if passed:
-        print("ALL_C_DRIVER_CHECKS_PASS")
-        return 0
-    print("C_DRIVER_TEST_FAILED")
-    return 1
+    return 0 if checks else 1
 
 
 if __name__ == "__main__":
