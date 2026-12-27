@@ -1,0 +1,69 @@
+{
+  "version": "v1.1",
+  "passed": true,
+  "descriptor": {
+    "path": "generated\\descriptor\\t_ran_layer_descriptor_v1_1.bin",
+    "bytes": 320,
+    "layers": 2,
+    "crc": "0x4196033c"
+  },
+  "seeds": [
+    {
+      "seed": 101,
+      "passed": true,
+      "failure_lines": [],
+      "cycles": 5374,
+      "bytes_in": 2880,
+      "bytes_out": 16,
+      "bridge_bytes": 1152,
+      "max_stall_l1": 1,
+      "max_stall_l2": 0,
+      "cfg_rejected": 1,
+      "bias_rejected": 1,
+      "error_count": 2,
+      "first_error": 1,
+      "last_error": 2,
+      "return_code": 0
+    },
+    {
+      "seed": 202,
+      "passed": true,
+      "failure_lines": [],
+      "cycles": 5374,
+      "bytes_in": 2880,
+      "bytes_out": 16,
+      "bridge_bytes": 1152,
+      "max_stall_l1": 1,
+      "max_stall_l2": 0,
+      "cfg_rejected": 1,
+      "bias_rejected": 1,
+      "error_count": 2,
+      "first_error": 1,
+      "last_error": 2,
+      "return_code": 0
+    },
+    {
+      "seed": 303,
+      "passed": true,
+      "failure_lines": [],
+      "cycles": 5374,
+      "bytes_in": 2880,
+      "bytes_out": 16,
+      "bridge_bytes": 1152,
+      "max_stall_l1": 1,
+      "max_stall_l2": 0,
+      "cfg_rejected": 1,
+      "bias_rejected": 1,
+      "error_count": 2,
+      "first_error": 1,
+      "last_error": 2,
+      "return_code": 0
+    }
+  ],
+  "errors_injected": 2,
+  "error_clears": 1,
+  "soft_resets": 2,
+  "random_backpressure": true,
+  "mid_run_reset_recovery": true,
+  "golden_mismatches": 0
+}

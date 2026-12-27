@@ -1,36 +1,39 @@
-// T-RAN v1.0 closed-loop two-layer accelerator top.
+// T-RAN v1.1 hardened two-layer accelerator top.
 //
-// This is a release-candidate functional simulation integration.  It exposes:
-//   - one byte-stream input (X/W pages for layer 1),
-//   - one byte-stream output (quantized layer-2 outputs),
-//   - a simple 32-bit config/status register interface,
-//   - separate bias loading for both layers,
-//   - start/done/error/timeout/backpressure status,
-//   - soft reset and error recovery.
+// This is a functional-simulation integration for the fixed 40->40->16
+// streamed MLP.  v1.1 adds:
+//   - configuration write lock while a run is active or in error hold;
+//   - blocked config/bias write counters and sticky status;
+//   - per-layer bias write counts and explicit ready status;
+//   - first/last error code history and error-count register;
+//   - error-clear recovery without losing history;
+//   - soft-reset engine reset and full software-state cleanup.
 //
 // It is not an AXI/AXI-Lite implementation and is not a target-FPGA timing
 // closure.  All memory models are behavioral synchronous/asynchronous RAMs.
 
 `timescale 1ns/1ps
 
+`include "t_ran_generated_config.vh"
+
 module t_ran_accelerator #(
-    parameter integer PAGE_SIZE      = 32,
-    parameter integer GROUP_SIZE     = 8,
-    parameter integer DATA_W         = 8,
-    parameter integer ACC_W          = 24,
-    parameter integer RAM_W         = 512,
-    parameter integer RAM_ADDR_W    = 10,
-    parameter integer BIAS_W        = 4096,
-    parameter integer B_ADDR_W      = 12,
-    parameter integer QUANT_EN      = 1,
-    parameter integer TIMEOUT_CYCLES = 20000,
-    parameter integer W_ROM_WORDS    = 1024,
-    parameter integer SUPPORT_IN1   = 40,
-    parameter integer SUPPORT_OUT1  = 40,
-    parameter integer SUPPORT_IN2   = 40,
-    parameter integer SUPPORT_OUT2  = 16,
-    parameter integer SUPPORT_PAGES2 = 2,
-    parameter integer SUPPORT_BATCHES2 = 4
+    parameter integer PAGE_SIZE      = `T_RAN_PAGE_SIZE,
+    parameter integer GROUP_SIZE     = `T_RAN_GROUP_SIZE,
+    parameter integer DATA_W         = `T_RAN_DATA_W,
+    parameter integer ACC_W          = `T_RAN_ACC_W,
+    parameter integer RAM_W         = `T_RAN_RAM_W,
+    parameter integer RAM_ADDR_W    = `T_RAN_RAM_ADDR_W,
+    parameter integer BIAS_W        = `T_RAN_BIAS_W,
+    parameter integer B_ADDR_W      = `T_RAN_B_ADDR_W,
+    parameter integer QUANT_EN      = `T_RAN_QUANT_EN,
+    parameter integer TIMEOUT_CYCLES = `T_RAN_TIMEOUT_CYCLES,
+    parameter integer W_ROM_WORDS    = `T_RAN_W_ROM_WORDS,
+    parameter integer SUPPORT_IN1   = `T_RAN_IN1,
+    parameter integer SUPPORT_OUT1  = `T_RAN_OUT1,
+    parameter integer SUPPORT_IN2   = `T_RAN_IN2,
+    parameter integer SUPPORT_OUT2  = `T_RAN_OUT2,
+    parameter integer SUPPORT_PAGES2 = `T_RAN_PAGES2,
+    parameter integer SUPPORT_BATCHES2 = `T_RAN_BATCHES2
 ) (
     input  wire                       clk,
     input  wire                       rst_n,
@@ -88,6 +91,7 @@ module t_ran_accelerator #(
     localparam [7:0] ERR_TIMEOUT       = 8'd5;
     localparam [7:0] ERR_OUTPUT        = 8'd6;
     localparam [7:0] ERR_UNSUPPORTED   = 8'd7;
+    localparam [7:0] ERR_BIAS_NOT_READY = 8'd8;
 
     reg [2:0] state;
     reg [31:0] cycle_count;
@@ -106,8 +110,20 @@ module t_ran_accelerator #(
     reg error_hold;
     reg soft_reset_pulse;
 
+    reg cfg_write_rejected;
+    reg bias_write_rejected;
+    reg [15:0] cfg_reject_count;
+    reg [15:0] bias_reject_count;
+    reg [15:0] bias1_wr_count;
+    reg [15:0] bias2_wr_count;
+    reg [7:0] first_error_code_r;
+    reg [7:0] last_error_code_r;
+    reg [15:0] error_count_r;
+
     wire start_pulse = cfg_we && (cfg_addr == 8'h04) && cfg_wdata[0];
     wire reset_pulse = cfg_we && (cfg_addr == 8'h04) && cfg_wdata[1];
+    wire error_clear_pulse =
+        cfg_we && (cfg_addr == 8'h04) && cfg_wdata[2];
 
     wire [15:0] pages1 = (in1_r + 16'd31) >> 5;
     wire [15:0] groups1 = (out1_r + 16'd7) >> 3;
@@ -115,6 +131,14 @@ module t_ran_accelerator #(
     wire [15:0] groups2 = (out2_r + 16'd7) >> 3;
     wire [15:0] batches1 = pages1 * groups1;
     wire [15:0] batches2 = pages2 * groups2;
+
+    wire bias1_ready =
+        (groups1 != 16'd0) &&
+        (bias1_wr_count >= (groups1 * GROUP_SIZE));
+    wire bias2_ready =
+        (groups2 != 16'd0) &&
+        (bias2_wr_count >= (groups2 * GROUP_SIZE));
+    wire bias_loaded = bias1_ready && bias2_ready;
 
     wire l1_done, l2_done;
     wire [31:0] l1_cycles, l2_cycles;
@@ -127,10 +151,16 @@ module t_ran_accelerator #(
     wire l2_data_valid, l2_data_ready;
     wire [7:0] l2_data_in;
 
+    wire active = (state == S_L1) || (state == S_L2) || (state == S_OUTPUT);
+    wire cfg_locked = active || error_r;
+    wire engine_rst_n = rst_n && !error_hold && !soft_reset_pulse;
+    wire timeout_now = active && (cycle_count >= TIMEOUT_CYCLES);
+
     wire [B_ADDR_W-1:0] l1_bias_addr = bias_addr;
     wire [B_ADDR_W-1:0] l2_bias_addr = bias_addr;
-    wire l1_bias_we = bias_we && (bias_sel == 1'b0);
-    wire l2_bias_we = bias_we && (bias_sel == 1'b1);
+    wire bias_allowed = !active && !error_r;
+    wire l1_bias_we = bias_allowed && bias_we && (bias_sel == 1'b0);
+    wire l2_bias_we = bias_allowed && bias_we && (bias_sel == 1'b1);
 
     wire [RAM_ADDR_W-1:0] l1_read_addr;
     wire [7:0] l1_read_raw;
@@ -149,10 +179,6 @@ module t_ran_accelerator #(
     wire wd1_timeout, wd2_timeout;
     wire [15:0] stall1_current, stall1_max;
     wire [15:0] stall2_current, stall2_max;
-
-    wire engine_rst_n = rst_n && !error_hold;
-    wire active = (state == S_L1) || (state == S_L2) || (state == S_OUTPUT);
-    wire timeout_now = active && (cycle_count >= TIMEOUT_CYCLES);
 
     assign busy = active;
     assign done = done_r;
@@ -177,6 +203,8 @@ module t_ran_accelerator #(
         input [15:0] bias_off;
         input [7:0] shift1;
         input [7:0] shift2;
+        input        bias1_ready_i;
+        input        bias2_ready_i;
         integer g1;
         integer g2;
         integer bias_end1;
@@ -201,8 +229,32 @@ module t_ran_accelerator #(
             else if ((bias_end1 > BIAS_W) || (bias_end2 > BIAS_W) ||
                      (bias_off >= BIAS_W))
                 validate_config = ERR_BIAS_RANGE;
+            else if (!bias1_ready_i || !bias2_ready_i)
+                validate_config = ERR_BIAS_NOT_READY;
         end
     endfunction
+
+    wire [7:0] start_error_code = validate_config(
+        in1_r, out1_r, in2_r, out2_r,
+        bias_offset_r, shift1_r, shift2_r,
+        bias1_ready, bias2_ready
+    );
+
+    task automatic report_error;
+        input [7:0] code;
+        begin
+            if (first_error_code_r == ERR_NONE)
+                first_error_code_r <= code;
+            if (!error_r)
+                error_count_r <= error_count_r + 16'd1;
+            last_error_code_r <= code;
+            error_code_r <= code;
+            error_r <= 1'b1;
+            error_hold <= 1'b1;
+            done_r <= 1'b1;
+            state <= S_ERROR;
+        end
+    endtask
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -211,17 +263,17 @@ module t_ran_accelerator #(
             bytes_in_r <= 16'd0;
             bytes_out_r <= 16'd0;
             out_start_r <= 1'b0;
-            in1_r <= 16'd40;
-            out1_r <= 16'd40;
-            in2_r <= 16'd40;
-            out2_r <= 16'd16;
-            scale1_r <= 32'sd128;
-            scale2_r <= 32'sd8;
-            shift1_r <= 8'd8;
-            zp1_r <= 8'd0;
-            shift2_r <= 8'd8;
-            zp2_r <= 8'd0;
-            bias_offset_r <= 16'd64;
+            in1_r <= `T_RAN_IN1;
+            out1_r <= `T_RAN_OUT1;
+            in2_r <= `T_RAN_IN2;
+            out2_r <= `T_RAN_OUT2;
+            scale1_r <= `T_RAN_SCALE1;
+            scale2_r <= `T_RAN_SCALE2;
+            shift1_r <= `T_RAN_SHIFT1;
+            zp1_r <= `T_RAN_ZP1;
+            shift2_r <= `T_RAN_SHIFT2;
+            zp2_r <= `T_RAN_ZP2;
+            bias_offset_r <= `T_RAN_BIAS_OFFSET;
             start1_r <= 1'b0;
             start2_r <= 1'b0;
             bridge_start_r <= 1'b0;
@@ -230,6 +282,15 @@ module t_ran_accelerator #(
             error_code_r <= ERR_NONE;
             error_hold <= 1'b0;
             soft_reset_pulse <= 1'b0;
+            cfg_write_rejected <= 1'b0;
+            bias_write_rejected <= 1'b0;
+            cfg_reject_count <= 16'd0;
+            bias_reject_count <= 16'd0;
+            bias1_wr_count <= 16'd0;
+            bias2_wr_count <= 16'd0;
+            first_error_code_r <= ERR_NONE;
+            last_error_code_r <= ERR_NONE;
+            error_count_r <= 16'd0;
         end else begin
             start1_r <= 1'b0;
             start2_r <= 1'b0;
@@ -237,30 +298,56 @@ module t_ran_accelerator #(
             out_start_r <= 1'b0;
             soft_reset_pulse <= reset_pulse;
 
-            // Configuration writes.
-            if (cfg_we) begin
-                case (cfg_addr)
-                    8'h10: in1_r <= cfg_wdata[15:0];
-                    8'h14: out1_r <= cfg_wdata[15:0];
-                    8'h18: in2_r <= cfg_wdata[15:0];
-                    8'h1C: out2_r <= cfg_wdata[15:0];
-                    8'h20: scale1_r <= cfg_wdata;
-                    8'h24: begin
-                        shift1_r <= cfg_wdata[7:0];
-                        zp1_r <= cfg_wdata[15:8];
-                    end
-                    8'h28: scale2_r <= cfg_wdata;
-                    8'h2C: begin
-                        shift2_r <= cfg_wdata[7:0];
-                        zp2_r <= cfg_wdata[15:8];
-                    end
-                    8'h30: bias_offset_r <= cfg_wdata[15:0];
-                    default: begin
-                    end
-                endcase
+            // Configuration writes are locked during a run or error hold.
+            if (cfg_we && (cfg_addr >= 8'h10) && (cfg_addr <= 8'h30) &&
+                !reset_pulse) begin
+                if (cfg_locked) begin
+                    cfg_write_rejected <= 1'b1;
+                    cfg_reject_count <= cfg_reject_count + 16'd1;
+                end else begin
+                    case (cfg_addr)
+                        8'h10: in1_r <= cfg_wdata[15:0];
+                        8'h14: out1_r <= cfg_wdata[15:0];
+                        8'h18: in2_r <= cfg_wdata[15:0];
+                        8'h1C: out2_r <= cfg_wdata[15:0];
+                        8'h20: scale1_r <= cfg_wdata;
+                        8'h24: begin
+                            shift1_r <= cfg_wdata[7:0];
+                            zp1_r <= cfg_wdata[15:8];
+                        end
+                        8'h28: scale2_r <= cfg_wdata;
+                        8'h2C: begin
+                            shift2_r <= cfg_wdata[7:0];
+                            zp2_r <= cfg_wdata[15:8];
+                        end
+                        8'h30: bias_offset_r <= cfg_wdata[15:0];
+                        default: begin
+                        end
+                    endcase
+                end
             end
 
             if (reset_pulse) begin
+                state <= S_IDLE;
+                cycle_count <= 32'd0;
+                bytes_in_r <= 16'd0;
+                bytes_out_r <= 16'd0;
+                out_start_r <= 1'b0;
+                done_r <= 1'b0;
+                error_r <= 1'b0;
+                error_code_r <= ERR_NONE;
+                error_hold <= 1'b0;
+                cfg_write_rejected <= 1'b0;
+                bias_write_rejected <= 1'b0;
+                cfg_reject_count <= 16'd0;
+                bias_reject_count <= 16'd0;
+                bias1_wr_count <= 16'd0;
+                bias2_wr_count <= 16'd0;
+                first_error_code_r <= ERR_NONE;
+                last_error_code_r <= ERR_NONE;
+                error_count_r <= 16'd0;
+            end else if (error_clear_pulse) begin
+                // Clear the current error/hold state but retain history.
                 state <= S_IDLE;
                 cycle_count <= 32'd0;
                 bytes_in_r <= 16'd0;
@@ -279,16 +366,8 @@ module t_ran_accelerator #(
                 error_r <= 1'b0;
                 error_code_r <= ERR_NONE;
 
-                if (validate_config(in1_r, out1_r, in2_r, out2_r,
-                                    bias_offset_r, shift1_r, shift2_r)
-                    != ERR_NONE) begin
-                    error_r <= 1'b1;
-                    error_code_r <= validate_config(
-                        in1_r, out1_r, in2_r, out2_r,
-                        bias_offset_r, shift1_r, shift2_r);
-                    error_hold <= 1'b1;
-                    done_r <= 1'b1;
-                    state <= S_ERROR;
+                if (start_error_code != ERR_NONE) begin
+                    report_error(start_error_code);
                 end else begin
                     start1_r <= 1'b1;
                     state <= S_L1;
@@ -300,17 +379,9 @@ module t_ran_accelerator #(
                     bytes_in_r <= bytes_in_r + 16'd1;
 
                 if (wd1_timeout || wd2_timeout) begin
-                    error_r <= 1'b1;
-                    error_code_r <= ERR_STALL;
-                    error_hold <= 1'b1;
-                    done_r <= 1'b1;
-                    state <= S_ERROR;
+                    report_error(ERR_STALL);
                 end else if (timeout_now) begin
-                    error_r <= 1'b1;
-                    error_code_r <= ERR_TIMEOUT;
-                    error_hold <= 1'b1;
-                    done_r <= 1'b1;
-                    state <= S_ERROR;
+                    report_error(ERR_TIMEOUT);
                 end else begin
                     case (state)
                         S_L1: begin
@@ -344,11 +415,38 @@ module t_ran_accelerator #(
         end
     end
 
+    // Bias writes are allowed only when the compute pipeline is idle and
+    // not in an error-hold state.  Counts are write-count coverage, not a
+    // full address bitmap; a missing address is not detected by count alone.
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            bias1_wr_count <= 16'd0;
+            bias2_wr_count <= 16'd0;
+            bias_write_rejected <= 1'b0;
+            bias_reject_count <= 16'd0;
+        end else if (reset_pulse) begin
+            bias1_wr_count <= 16'd0;
+            bias2_wr_count <= 16'd0;
+            bias_write_rejected <= 1'b0;
+            bias_reject_count <= 16'd0;
+        end else if (bias_we) begin
+            if (bias_allowed) begin
+                if (bias_sel == 1'b0)
+                    bias1_wr_count <= bias1_wr_count + 16'd1;
+                else
+                    bias2_wr_count <= bias2_wr_count + 16'd1;
+            end else begin
+                bias_write_rejected <= 1'b1;
+                bias_reject_count <= bias_reject_count + 16'd1;
+            end
+        end
+    end
+
     // Register read map.
     always @* begin
         cfg_rdata = 32'd0;
         case (cfg_addr)
-            8'h00: cfg_rdata = 32'h00010000;
+            8'h00: cfg_rdata = `T_RAN_CONFIG_VERSION;
             8'h04: cfg_rdata = {29'd0, error_r, done_r, busy};
             8'h08: cfg_rdata = {29'd0, error_r, done_r, busy};
             8'h0C: cfg_rdata = {24'd0, error_code_r};
@@ -372,6 +470,24 @@ module t_ran_accelerator #(
                 groups2[7:0], pages2[7:0],
                 groups1[7:0], pages1[7:0]
             };
+            8'h50: cfg_rdata = {
+                20'd0,
+                bias2_ready,       // bit 5
+                bias1_ready,       // bit 4
+                cfg_locked,        // bit 3
+                bias_write_rejected, // bit 2
+                cfg_write_rejected,  // bit 1
+                bias_loaded        // bit 0
+            };
+            8'h54: cfg_rdata = {
+                error_count_r,
+                last_error_code_r,
+                first_error_code_r
+            };
+            8'h58: cfg_rdata = {bias_reject_count, cfg_reject_count};
+            8'h5C: cfg_rdata = {16'd0, bias1_wr_count};
+            8'h60: cfg_rdata = {16'd0, bias2_wr_count};
+            8'h64: cfg_rdata = 32'h54524E44; // "TRND"
             default: cfg_rdata = 32'd0;
         endcase
     end

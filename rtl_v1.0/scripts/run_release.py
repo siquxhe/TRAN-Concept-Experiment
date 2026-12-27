@@ -41,8 +41,14 @@ def main() -> int:
         print(gen.stderr)
         return gen.returncode
 
+    desc = run([sys.executable, str(ROOT / "scripts" / "generate_layer_descriptor.py")])
+    if desc.returncode != 0:
+        print(desc.stdout)
+        print(desc.stderr)
+        return desc.returncode
+
     cp = run([
-        "iverilog", "-g2012", "-Wall", "-o", str(SIM),
+        "iverilog", "-g2012", "-Wall", "-I", str(RTL), "-o", str(SIM),
         *(str(p) for p in SOURCES),
     ])
     if cp.returncode != 0:

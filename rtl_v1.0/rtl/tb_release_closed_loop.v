@@ -205,7 +205,7 @@ module tb_release_closed_loop;
 
         // Version register.
         read_reg(8'h00, version_data);
-        if (version_data !== 32'h00010000) begin
+        if (version_data !== 32'h00010100) begin
             $display("FAIL version got=%08x", version_data);
             errors = errors + 1;
         end
@@ -244,8 +244,11 @@ module tb_release_closed_loop;
         end
         soft_reset;
 
-        // Error injection 4: no input bytes -> global timeout.
+        // Error injection 4: no input bytes -> global timeout.  Bias must be
+        // loaded because v1.1 rejects a start with incomplete bias counts.
         configure_normal;
+        load_bias(1'b0, BIAS_OFFSET, BIAS1_LEN);
+        load_bias(1'b1, BIAS_OFFSET, BIAS2_LEN);
         write_reg(8'h04, 32'h1);
         wait_done(25000);
         if (!error || error_code != 8'd5) begin
@@ -255,7 +258,8 @@ module tb_release_closed_loop;
         end
         soft_reset;
 
-        // Normal closed-loop run.
+        // Normal closed-loop run.  Soft reset clears the write counters, so
+        // the bias images are loaded again for the successful run.
         configure_normal;
         load_bias(1'b0, BIAS_OFFSET, BIAS1_LEN);
         load_bias(1'b1, BIAS_OFFSET, BIAS2_LEN);

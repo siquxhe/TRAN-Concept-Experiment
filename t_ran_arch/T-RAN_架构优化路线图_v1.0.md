@@ -6,6 +6,13 @@
 
 > 本路线图只规划功能仿真、可集成 IP、性能优化、算子扩展和目标器件实现。当前结果不代表 FPGA 上板、ASIC 流片、真实红石 tick、硅验证或 PRAC 相对 CORDIC 的性能优势已经成立。
 
+## 执行状态（2026-12-27）
+
+- **v1.1 已完成第一阶段加固**：配置/bias 写保护、bias 写入计数与启动就绪检查、first/last/count 错误历史、错误清除、运行中软复位恢复、LFSR 随机反压/间隙测试、中途复位重启，以及版本化层描述符雏形。
+- v1.1 未完成项：完整 bias 地址位图/CRC/加载完成中断、AXI/AXI-Stream/DMA、正式覆盖率收集、随机跨时钟域和外部存储延迟模型。这些进入 v1.2。
+- 回归证据：`rtl_v1.0/results/release_closed_loop_results.json`、`rtl_v1.0/results/v11_hardening_results.json`；报告见 `rtl_v1.0/T-RAN_RTL实验报告_v1.1.md`。
+- 下一入口：按本图 v1.2 建立统一存储接口、加载会话/完成状态、中断与最小主机驱动。
+
 ---
 
 ## 1. 规划原则

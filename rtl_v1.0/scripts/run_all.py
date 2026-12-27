@@ -21,6 +21,7 @@ STEPS = [
     "run_stream_network.py",
     "run_stream_multipage.py",
     "run_release.py",
+    "run_v11_hardening.py",
     "prefetch_model.py",
     "run_yosys.py",
 ]
@@ -34,6 +35,7 @@ def main() -> int:
             print(f"FAILED: {name}")
             return cp.returncode
     print("\nALL_V10_CHECKS_PASS")
+    print("ALL_V11_HARDENING_CHECKS_PASS")
     return 0
 
 

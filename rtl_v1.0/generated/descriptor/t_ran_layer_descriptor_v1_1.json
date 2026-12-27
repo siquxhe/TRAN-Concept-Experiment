@@ -1,0 +1,52 @@
+{
+  "magic": "TRND",
+  "version": 1,
+  "header_size": 64,
+  "layer_size": 128,
+  "layer_count": 2,
+  "total_size": 320,
+  "body_crc32": "0x4196033c",
+  "generated_at_utc": "2026-12-27T00:38:09.656472+00:00",
+  "source_manifest": "generated/stream_multipage/manifest.json",
+  "note": "v1.1 descriptor is a frozen-layout and validation artifact. The RTL still instantiates the fixed 40->40->16 network; runtime parsing and arbitrary shapes are v1.5 work.",
+  "layers": [
+    {
+      "index": 0,
+      "name": "layer1",
+      "in_dim": 40,
+      "out_dim": 40,
+      "page_size": 32,
+      "group_size": 8,
+      "page_count": 2,
+      "group_count": 5,
+      "bias_offset": 64,
+      "bias_bytes": 40,
+      "scale": 128,
+      "shift": 8,
+      "zero_point": 0,
+      "activation": "relu",
+      "weight_layout": "x_then_weight_per_group_page",
+      "prac_offset": 0,
+      "prac_bytes": 0
+    },
+    {
+      "index": 1,
+      "name": "layer2",
+      "in_dim": 40,
+      "out_dim": 16,
+      "page_size": 32,
+      "group_size": 8,
+      "page_count": 2,
+      "group_count": 2,
+      "bias_offset": 64,
+      "bias_bytes": 16,
+      "scale": 8,
+      "shift": 8,
+      "zero_point": 0,
+      "activation": "relu",
+      "weight_layout": "flat_weight_pages",
+      "prac_offset": 0,
+      "prac_bytes": 0
+    }
+  ]
+}
