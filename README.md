@@ -16,7 +16,7 @@
 
 - `t_ran_arch/`：Python 功能级仿真、模块规格书、架构路线图和示例输出。
 - `verification/`：独立数值审计脚本、评审结果和审计报告。
-- `rtl_v1.0/`：Icarus Verilog 功能仿真工程、C 主机驱动与输出字节环、测试平台、生成向量、回归结果、综合日志和 v0.1–v1.2.2 报告。
+- `rtl_v1.0/`：Icarus Verilog 功能仿真工程、C 主机驱动与输出字节环、测试平台、生成向量、回归结果、综合日志和 v0.1–v1.2.3 报告。
 
 ## 运行仿真
 
@@ -63,16 +63,17 @@ RESULT V12_HOST_PASS
 ALL_V12_HOST_CHECKS_PASS
 ```
 
-C 驱动与输出字节环 mock 测试通过：
+C 驱动、输出字节环与模拟 DMA 描述符测试通过：
 
 ```text
 C_DRIVER vectors bias1=56 bias2=32 w2=1024 out=16
 C_RING_TEST_PASS capacity=4 slow_consumer_chunk=2
 C_DRIVER_TEST_PASS
+C_DMA_TEST_PASS capacity=4 chunk=4 descriptors=4
 ALL_C_DRIVER_CHECKS_PASS
 ```
 
-当前 RTL 是编译期固定的 `40→40→16` 两层流式量化 MLP 功能验证工程；v1.2/v1.2.1/v1.2.2 实现最小主机事务、加载会话、简单中断、外部存储延迟模型、传输无关 C 驱动和主机输出字节环，不代表真实 AXI/DMA、Linux 驱动、FPGA 上板、ASIC 流片、真实红石时序或 PRAC 性能结论。
+当前 RTL 是编译期固定的 `40→40→16` 两层流式量化 MLP 功能验证工程；v1.2/v1.2.1/v1.2.2/v1.2.3 实现最小主机事务、加载会话、简单中断、外部存储延迟模型、传输无关 C 驱动、主机输出字节环和模拟 DMA 描述符状态机，不代表真实 AXI/DMA、Linux 驱动、FPGA 上板、ASIC 流片、真实红石时序或 PRAC 性能结论。
 
 `*.vvp` 等 Icarus 编译产物和波形文件不纳入版本库；运行回归会重新生成。`results/` 下的 JSON、CSV、日志和综合记录仍作为证据保留。
 
@@ -86,6 +87,7 @@ ALL_C_DRIVER_CHECKS_PASS
 - [`rtl_v1.0/T-RAN_RTL实验报告_v1.2.md`](rtl_v1.0/T-RAN_RTL实验报告_v1.2.md)
 - [`rtl_v1.0/T-RAN_C驱动与传输抽象_v1.2.1.md`](rtl_v1.0/T-RAN_C驱动与传输抽象_v1.2.1.md)
 - [`rtl_v1.0/T-RAN_主机输出环形缓冲_v1.2.2.md`](rtl_v1.0/T-RAN_主机输出环形缓冲_v1.2.2.md)
+- [`rtl_v1.0/T-RAN_DMA描述符模型_v1.2.3.md`](rtl_v1.0/T-RAN_DMA描述符模型_v1.2.3.md)
 - [`rtl_v1.0/T-RAN_层描述符格式_v1.1.md`](rtl_v1.0/T-RAN_层描述符格式_v1.1.md)
 - [`ATTRIBUTION.md`](ATTRIBUTION.md)
 
@@ -94,3 +96,4 @@ ALL_C_DRIVER_CHECKS_PASS
 - 不证明 PRAC 相对 CORDIC 的性能优势；
 - 不代表真实 FPGA、ASIC、红石 tick 或硅验证结果；
 - `rtl_v1.0/` 是推断式功能仿真和自检闭环，不是作者原始红石工程、MCHPRS 存档或真实 FPGA/ASIC 验证结果。
+- v1.2.3 的 DMA 描述符环是主机软件状态机模型，不是真实 DMA 控制器、scatter-gather、cache 一致性或 Linux DMA 驱动验证。

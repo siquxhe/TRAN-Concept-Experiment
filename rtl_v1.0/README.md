@@ -1,6 +1,8 @@
-# T-RAN RTL 实验 v1.2.2
+# T-RAN RTL 实验 v1.2.3
 
 这是根据论文、作者视频和可运行数值模型整理的**推断式功能仿真 IP / 自检闭环**，不是作者原始红石工程、MCHPRS 存档、真实权重导出，也不是 FPGA/ASIC 上板验证。
+
+v1.2.3 在 v1.2.2 主机字节环之外增加模拟 DMA 描述符环、描述符所有权/完成回收、环满背压和源超时续传测试。它仍是主机软件模型，不是真实 DMA 控制器或 Linux DMA 驱动。
 
 v1.2.2 在 v1.2.1 的传输无关 C99 主机驱动上增加固定容量 SPSC 输出字节环、环满续传和慢消费者恢复测试。v1.2.1 已提供 CRC/错误恢复 API、输出排空接口和 mock 单元测试。
 
@@ -253,18 +255,19 @@ ALL_V12_HOST_CHECKS_PASS
 
 Python 侧 [`scripts/t_ran_host.py`](scripts/t_ran_host.py) 生成主机寄存器事务和 JSON 计划；它目前是事务模型，不是 VPI/UART/AXI 实时后端。完整说明见 [`T-RAN_RTL实验报告_v1.2.md`](T-RAN_RTL实验报告_v1.2.md)。
 
-## v1.2.2 C 主机驱动与输出字节环
+## v1.2.2/v1.2.3 C 主机驱动、字节环与 DMA 描述符模型
 
-[`drivers/c/`](drivers/c/) 提供传输无关 C99 驱动，覆盖加载会话、CRC、错误恢复、配置、启动、输出排空、poll/IRQ 等待和主机字节环续传。测试使用实际生成向量、进程内 mock 后端和慢消费者场景：
+[`drivers/c/`](drivers/c/) 提供传输无关 C99 驱动，覆盖加载会话、CRC、错误恢复、配置、启动、输出排空、poll/IRQ 等待、主机字节环续传和模拟 DMA 描述符回收。测试使用实际生成向量、进程内 mock 后端、慢消费者场景和描述符背压场景：
 
 ```text
 C_DRIVER vectors bias1=56 bias2=32 w2=1024 out=16
 C_RING_TEST_PASS capacity=4 slow_consumer_chunk=2
 C_DRIVER_TEST_PASS
+C_DMA_TEST_PASS capacity=4 chunk=4 descriptors=4
 ALL_C_DRIVER_CHECKS_PASS
 ```
 
-`t_ran_ring_t` 是软件 SPSC 字节队列，不是 DMA 描述符环。C 驱动仍不是 Linux 字符设备、AXI/DMA 或 VPI 实时后端；真实总线、DMA 描述符/scatter-gather、IRQ fd 和板级传输仍需接入。完整说明见 [`T-RAN_C驱动与传输抽象_v1.2.1.md`](T-RAN_C驱动与传输抽象_v1.2.1.md) 和 [`T-RAN_主机输出环形缓冲_v1.2.2.md`](T-RAN_主机输出环形缓冲_v1.2.2.md)。
+`t_ran_ring_t` 是软件 SPSC 字节队列；`t_ran_dma_ring_t` 是模拟 DMA 描述符状态机。二者都不是真实硬件 DMA 或 Linux DMA 驱动，也不包含真实 scatter-gather、cache 维护、IOMMU/地址翻译、AXI-Stream 后端或 IRQ fd。完整说明见 [`T-RAN_C驱动与传输抽象_v1.2.1.md`](T-RAN_C驱动与传输抽象_v1.2.1.md)、[`T-RAN_主机输出环形缓冲_v1.2.2.md`](T-RAN_主机输出环形缓冲_v1.2.2.md) 和 [`T-RAN_DMA描述符模型_v1.2.3.md`](T-RAN_DMA描述符模型_v1.2.3.md)。
 
 ## 输出采集约定
 
@@ -300,7 +303,7 @@ v0.9 的同步 reader、同步 ROM、watchdog、bridge 等仍保持通过。`t_r
 - v1.2 已提供顺序地址、长度、CRC32、加载完成/错误状态和简单 IRQ 使能/W1C，但不是完整地址位图、ECC、安全启动、DMA scatter-gather、AXI/AXI-Stream 或真实中断控制器。
 - W2 可在启动前加载并要求 ready；W1 仍随 X 批次流式输入，尚未支持运行时热更新或多网络上下文切换。
 - 外部字节源只建模首字节延迟、valid/ready 反压和越界错误，不代表 DDR、真实 DMA、burst、缓存一致性或跨时钟域。
-- Python 主机库目前生成事务计划；C 驱动已提供传输抽象和 mock 单测，但真实在线 VPI/UART/AXI-Lite、Linux IRQ、DMA 输出环形缓冲和板级驱动仍待接入。
+- Python 主机库目前生成事务计划；C 驱动已提供传输抽象、mock 单测、软件字节环和模拟 DMA 描述符状态机，但真实在线 VPI/UART/AXI-Lite、Linux IRQ、硬件 DMA/scatter-gather、cache 一致性和板级驱动仍待接入。
 - 超时和 watchdog 阈值是仿真参数，不代表真实系统超时策略。
 - 没有进行 FPGA 上板、ASIC 流片、时序收敛、功耗分析或真实红石 tick 验证。
 - PRAC 仍缺少作者系数、分段边界、定点格式、误差目标和完整 golden reference，因此本工程不宣称 PRAC 已被复现或性能优于 CORDIC。
@@ -320,4 +323,5 @@ v0.9 的同步 reader、同步 ROM、watchdog、bridge 等仍保持通过。`t_r
 - v1.1：配置/bias 写保护、bias 加载计数与就绪检查、错误历史/清除、运行中软复位恢复、LFSR 随机反压与中途复位测试、版本化层描述符雏形。
 - v1.2：bias1/bias2/W2 加载会话、长度/地址/CRC32 校验、加载与全局中断、W2 可写 RAM、外部存储首字节延迟模型、Python 主机事务计划和 poll/IRQ 闭环测试。
 - v1.2.1：传输无关 C99 主机驱动、CRC/错误恢复 API、输出排空、poll/IRQ 等待和 mock 单元测试。
-- v1.2.2：固定容量 SPSC 输出字节环、批量弹出、环满返回与消费者弹出后续传测试。
+- v1.2.2：固定容量 SPSC 输出字节环、批量弹出、环满返回和消费者弹出后续传测试。
+- v1.2.3：模拟 DMA 描述符环、所有权/完成回收、环满背压、回绕和源超时续传测试。
