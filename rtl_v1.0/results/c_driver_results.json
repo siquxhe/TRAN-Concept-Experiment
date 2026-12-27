@@ -1,9 +1,9 @@
 {
-  "version": "v1.2.1",
+  "version": "v1.2.2",
   "passed": true,
-  "compiler": "gcc.EXE (GCC) 16.2.0",
+  "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
   "compile_command": [
-    "C:\\w64devkit\\bin\\gcc.EXE",
+    "gcc",
     "-std=c11",
     "-Wall",
     "-Wextra",
@@ -11,23 +11,26 @@
     "-I",
     "drivers/c",
     "drivers/c/t_ran_driver.c",
+    "drivers/c/t_ran_ring.c",
     "drivers/c/test_t_ran_driver.c",
     "-o",
-    "results/c_driver_test.exe"
+    "results/c_driver_test"
   ],
   "run_command": [
-    "results/c_driver_test.exe",
+    "results/c_driver_test",
     "generated/stream_multipage"
   ],
   "return_code": 0,
-  "output": "C_DRIVER vectors bias1=56 bias2=32 w2=1024 out=16\nC_DRIVER_TEST_PASS\n",
+  "output": "C_DRIVER vectors bias1=56 bias2=32 w2=1024 out=16\nC_RING_TEST_PASS capacity=4 slow_consumer_chunk=2\nC_DRIVER_TEST_PASS\n",
   "mem_dir": "generated/stream_multipage",
   "coverage": [
     "wrong CRC recovery",
     "bias1/bias2/W2 session load",
     "poll completion",
     "IRQ completion",
-    "16-byte output comparison"
+    "16-byte output comparison",
+    "byte-ring wrap and bulk consume",
+    "slow-consumer ring full and resume"
   ],
-  "boundary": "Host-side mock backend only; not a VPI, AXI-Lite, AXI-Stream, DMA, UART, or Linux IRQ backend test."
+  "boundary": "Host-side mock backend and software byte ring only; not a VPI, AXI-Lite, AXI-Stream, DMA descriptor/scatter-gather, UART, or Linux IRQ backend test."
 }
