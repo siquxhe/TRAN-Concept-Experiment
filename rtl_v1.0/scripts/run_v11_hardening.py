@@ -23,6 +23,8 @@ SOURCES = [
     RTL / "t_ran_stream_layer_engine.v",
     RTL / "t_ran_sync_byte_reader.v",
     RTL / "t_ran_sync_byte_rom.v",
+    RTL / "t_ran_sync_weight_ram.v",
+    RTL / "t_ran_load_session.v",
     RTL / "t_ran_output_to_x_bridge.v",
     RTL / "t_ran_valid_ready_watchdog.v",
     RTL / "t_ran_output_streamer.v",

@@ -110,6 +110,39 @@
       "public_wire_bits": 83,
       "memories": null,
       "memory_bits": null
+    },
+    {
+      "name": "load_session",
+      "top": "t_ran_load_session",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\load_session.log",
+      "cells": 185,
+      "wire_bits": 3921,
+      "public_wire_bits": 188,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "external_byte_source",
+      "top": "t_ran_external_byte_source",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\external_byte_source.log",
+      "cells": 83,
+      "wire_bits": 652,
+      "public_wire_bits": 125,
+      "memories": null,
+      "memory_bits": null
+    },
+    {
+      "name": "sync_weight_ram",
+      "top": "t_ran_sync_weight_ram",
+      "status": "pass",
+      "log": "C:\\Users\\siquxhe\\Doubao\\chats\\2026-12-26\\new-chat-16\\TRAN-Concept-Experiment\\rtl_v1.0\\results\\synthesis\\sync_weight_ram.log",
+      "cells": 4,
+      "wire_bits": 64,
+      "public_wire_bits": 38,
+      "memories": null,
+      "memory_bits": null
     }
   ]
 }

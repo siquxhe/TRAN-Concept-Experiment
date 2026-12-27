@@ -1,0 +1,725 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\results\synthesis\load_session.ys' --
+
+1. Executing Verilog-2005 frontend: C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v
+Parsing SystemVerilog input from `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v' to AST representation.
+Generating RTLIL representation for module `\t_ran_load_session'.
+Successfully finished Verilog frontend.
+Parameter \COUNT_W = 16
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_load_session'.
+Parameter \COUNT_W = 16
+Generating RTLIL representation for module `$paramod\t_ran_load_session\COUNT_W=s32'00000000000000000000000000010000'.
+Parameter \ADDR_W = 16
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_load_session'.
+Parameter \ADDR_W = 16
+Generating RTLIL representation for module `$paramod\t_ran_load_session\ADDR_W=s32'00000000000000000000000000010000'.
+Parameter \CRC_W = 32
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_load_session'.
+Parameter \CRC_W = 32
+Generating RTLIL representation for module `$paramod\t_ran_load_session\CRC_W=s32'00000000000000000000000000100000'.
+
+5. Executing SYNTH pass.
+
+5.1. Executing PROC pass (convert processes to netlists).
+
+5.1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 31 switch rules as full_case in process $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665 in module t_ran_load_session.
+Removed a total of 0 dead cases.
+
+5.1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 15 assignments to connections.
+
+5.1.4. Executing PROC_INIT pass (extract init attributes).
+
+5.1.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+
+5.1.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~31 debug messages>
+
+5.1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+     1/120: $14\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$875
+     2/120: $13\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$871
+     3/120: $12\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$867
+     4/120: $11\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$863
+     5/120: $10\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$859
+     6/120: $9\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$855
+     7/120: $8\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$851
+     8/120: $7\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$847
+     9/120: $14\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$841
+    10/120: $13\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$837
+    11/120: $12\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$833
+    12/120: $11\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$829
+    13/120: $10\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$825
+    14/120: $9\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$821
+    15/120: $8\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$817
+    16/120: $7\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$813
+    17/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.$result[31:0]$807
+    18/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.i[31:0]$810
+    19/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$811
+    20/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.data_in[7:0]$809
+    21/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.crc_in[31:0]$808
+    22/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.$result[31:0]$802
+    23/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.i[31:0]$805
+    24/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$806
+    25/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.data_in[7:0]$804
+    26/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.crc_in[31:0]$803
+    27/120: $13\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$794
+    28/120: $12\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$790
+    29/120: $11\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$786
+    30/120: $10\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$782
+    31/120: $9\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$778
+    32/120: $8\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$774
+    33/120: $7\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$770
+    34/120: $6\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$766
+    35/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$764
+    36/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.i[31:0]$763
+    37/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.data_in[7:0]$762
+    38/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.crc_in[31:0]$761
+    39/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.$result[31:0]$760
+    40/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$759
+    41/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.i[31:0]$758
+    42/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.data_in[7:0]$757
+    43/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.crc_in[31:0]$756
+    44/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.$result[31:0]$755
+    45/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$754
+    46/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.i[31:0]$753
+    47/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.data_in[7:0]$752
+    48/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.crc_in[31:0]$751
+    49/120: $5\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.$result[31:0]$750
+    50/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$748
+    51/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.i[31:0]$747
+    52/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.data_in[7:0]$746
+    53/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.crc_in[31:0]$745
+    54/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.$result[31:0]$744
+    55/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$743
+    56/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.i[31:0]$742
+    57/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.data_in[7:0]$741
+    58/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.crc_in[31:0]$740
+    59/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.$result[31:0]$739
+    60/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$738
+    61/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.i[31:0]$737
+    62/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.data_in[7:0]$736
+    63/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.crc_in[31:0]$735
+    64/120: $4\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.$result[31:0]$734
+    65/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$732
+    66/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.i[31:0]$731
+    67/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.data_in[7:0]$730
+    68/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.crc_in[31:0]$729
+    69/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.$result[31:0]$728
+    70/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$727
+    71/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.i[31:0]$726
+    72/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.data_in[7:0]$725
+    73/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.crc_in[31:0]$724
+    74/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.$result[31:0]$723
+    75/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$722
+    76/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.i[31:0]$721
+    77/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.data_in[7:0]$720
+    78/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.crc_in[31:0]$719
+    79/120: $3\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.$result[31:0]$718
+    80/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$711
+    81/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.i[31:0]$710
+    82/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.data_in[7:0]$709
+    83/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.crc_in[31:0]$708
+    84/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.$result[31:0]$707
+    85/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$706
+    86/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.i[31:0]$705
+    87/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.data_in[7:0]$704
+    88/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.crc_in[31:0]$703
+    89/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.$result[31:0]$702
+    90/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$701
+    91/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.i[31:0]$700
+    92/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.data_in[7:0]$699
+    93/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.crc_in[31:0]$698
+    94/120: $2\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.$result[31:0]$697
+    95/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c[31:0]$696
+    96/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.i[31:0]$695
+    97/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.data_in[7:0]$694
+    98/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.crc_in[31:0]$693
+    99/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.$result[31:0]$692
+   100/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c[31:0]$691
+   101/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.i[31:0]$690
+   102/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.data_in[7:0]$689
+   103/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.crc_in[31:0]$688
+   104/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.$result[31:0]$687
+   105/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c[31:0]$686
+   106/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.i[31:0]$685
+   107/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.data_in[7:0]$684
+   108/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.crc_in[31:0]$683
+   109/120: $1\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.$result[31:0]$682
+   110/120: $0\error_pulse[0:0]
+   111/120: $0\done_pulse[0:0]
+   112/120: $0\last_addr[15:0]
+   113/120: $0\expected_addr[15:0]
+   114/120: $0\crc_current[31:0]
+   115/120: $0\count[15:0]
+   116/120: $0\error_code[7:0]
+   117/120: $0\ready[0:0]
+   118/120: $0\error[0:0]
+   119/120: $0\done[0:0]
+   120/120: $0\active[0:0]
+
+5.1.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.1.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\t_ran_load_session.\active' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2065' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\done' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2070' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\done_pulse' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2075' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\error' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2080' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\error_pulse' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2085' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\ready' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2090' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\error_code' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2095' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\count' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2100' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc_current' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2105' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\expected_addr' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+Warning: Async reset value `\base_addr' is not constant!
+  created $aldff cell `$procdff$2110' with positive edge clock and positive level non-const reset.
+Creating register for signal `\t_ran_load_session.\last_addr' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2115' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.$result' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2120' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.crc_in' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2125' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.data_in' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2130' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.i' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2135' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:122$662.c' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2140' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.$result' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2145' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.crc_in' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2150' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.data_in' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2155' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.i' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2160' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:131$663.c' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2165' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.$result' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2170' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.crc_in' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2175' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.data_in' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2180' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.i' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2185' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_load_session.\crc32_byte$func$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:133$664.c' using process `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+  created $adff cell `$procdff$2190' with positive edge clock and positive level reset.
+
+5.1.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.1.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 31 empty switches in `\t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+Removing empty process `t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:70$proc$665'.
+Cleaned up 31 empty switches.
+
+5.1.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+<suppressed ~130 debug messages>
+
+5.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+
+5.3. Executing CHECK pass (checking for obvious problems).
+Checking module t_ran_load_session...
+Found and reported 0 problems.
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+Removed 242 unused cells and 871 unused wires.
+<suppressed ~255 debug messages>
+
+5.5. Executing OPT pass (performing simple optimizations).
+
+5.5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+
+5.5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_load_session'.
+Computing hashes of 248 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 243 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 241 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+5.5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_load_session..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1327.
+    dead port 1/2 on $mux $procmux$1325.
+    dead port 1/2 on $mux $procmux$1333.
+    dead port 1/2 on $mux $procmux$1330.
+Removed 4 multiplexer ports.
+<suppressed ~229 debug messages>
+
+5.5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_load_session.
+Performed a total of 0 changes.
+
+5.5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_load_session'.
+Computing hashes of 237 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 232 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 231 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 230 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 229 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 228 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 227 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 226 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 225 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 224 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 223 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 222 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 221 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 220 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 219 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 218 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 217 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 216 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 215 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 214 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 213 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 212 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 211 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 210 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 209 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 208 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 207 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 206 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 205 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 204 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 203 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 202 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 201 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 200 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 199 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 198 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 197 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 196 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 195 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 194 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 193 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 192 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 191 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 190 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 189 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 188 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 187 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 186 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 185 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 184 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 183 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 182 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 181 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 180 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 179 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 178 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 177 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+<suppressed ~180 debug messages>
+Removed a total of 60 cells.
+
+5.5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+Removed 0 unused cells and 71 unused wires.
+<suppressed ~1 debug messages>
+
+5.5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+
+5.5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_load_session..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~175 debug messages>
+
+5.5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_load_session.
+Performed a total of 0 changes.
+
+5.5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_load_session'.
+Computing hashes of 177 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Removed a total of 0 cells.
+
+5.5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+
+5.5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+
+5.5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.6. Executing FSM pass (extract and optimize FSM).
+
+5.6.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking t_ran_load_session.error_code as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+5.6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+
+5.6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+5.7. Executing OPT pass (performing simple optimizations).
+
+5.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+
+5.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_load_session'.
+Computing hashes of 177 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Removed a total of 0 cells.
+
+5.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_load_session..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~175 debug messages>
+
+5.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_load_session.
+Performed a total of 0 changes.
+
+5.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_load_session'.
+Computing hashes of 177 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Removed a total of 0 cells.
+
+5.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$2095 ($adff) from module t_ran_load_session (D = $0\error_code[7:0], Q = \error_code).
+Adding EN signal on $procdff$2070 ($adff) from module t_ran_load_session (D = $0\done[0:0], Q = \done).
+Adding EN signal on $procdff$2105 ($adff) from module t_ran_load_session (D = $0\crc_current[31:0], Q = \crc_current).
+Adding EN signal on $procdff$2080 ($adff) from module t_ran_load_session (D = $0\error[0:0], Q = \error).
+Adding EN signal on $procdff$2090 ($adff) from module t_ran_load_session (D = $0\ready[0:0], Q = \ready).
+Adding EN signal on $procdff$2115 ($adff) from module t_ran_load_session (D = $0\last_addr[15:0], Q = \last_addr).
+Adding EN signal on $procdff$2100 ($adff) from module t_ran_load_session (D = $0\count[15:0], Q = \count).
+Adding EN signal on $procdff$2110 ($aldff) from module t_ran_load_session (D = $0\expected_addr[15:0], Q = \expected_addr).
+Adding EN signal on $procdff$2065 ($adff) from module t_ran_load_session (D = $0\active[0:0], Q = \active).
+
+5.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+
+5.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+<suppressed ~14 debug messages>
+
+5.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_load_session..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~175 debug messages>
+
+5.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_load_session.
+Performed a total of 0 changes.
+
+5.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_load_session'.
+Computing hashes of 207 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 191 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Computing hashes of 185 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+<suppressed ~66 debug messages>
+Removed a total of 22 cells.
+
+5.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+Removed 0 unused cells and 22 unused wires.
+<suppressed ~1 debug messages>
+
+5.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+
+5.7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_load_session..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~175 debug messages>
+
+5.7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_load_session.
+Performed a total of 0 changes.
+
+5.7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_load_session'.
+Computing hashes of 185 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Removed a total of 0 cells.
+
+5.7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+
+5.7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+
+5.7.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 4 bits (of 8) from mux cell t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:92$ternary$715 ($mux).
+Removed top 15 bits (of 16) from port B of cell t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:123$add$798 ($add).
+Removed top 15 bits (of 16) from port B of cell t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:126$add$800 ($add).
+Removed top 24 bits (of 32) from port B of cell t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:59$xor$846 ($xor).
+Removed top 4 bits (of 8) from mux cell t_ran_load_session.$procmux$1978 ($mux).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2193 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2195 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2197 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2199 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2201 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2203 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2205 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2225 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2227 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2229 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2231 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2233 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2235 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2237 ($not).
+Removed top 1 bits (of 14) from port A of cell t_ran_load_session.$auto$opt_expr.cc:728:replace_const_cells$2239 ($not).
+Removed top 4 bits (of 8) from wire t_ran_load_session.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:92$ternary$715_Y.
+Removed top 4 bits (of 8) from wire t_ran_load_session.$procmux$1978_Y.
+
+5.9. Executing PEEPOPT pass (run peephole optimizers).
+
+5.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+5.11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module t_ran_load_session:
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:126$add$800 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:123$add$798 ($add).
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:123$add$798.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:126$add$800.
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:126$add$800: $auto$alumacc.cc:578:replace_alu$2314
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v:123$add$798: $auto$alumacc.cc:578:replace_alu$2317
+  created 2 $alu and 0 $macc cells.
+
+5.12. Executing SHARE pass (SAT-based resource sharing).
+
+5.13. Executing OPT pass (performing simple optimizations).
+
+5.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+
+5.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_load_session'.
+Computing hashes of 185 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Removed a total of 0 cells.
+
+5.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_load_session..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~175 debug messages>
+
+5.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_load_session.
+Performed a total of 0 changes.
+
+5.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_load_session'.
+Computing hashes of 185 cells of `\t_ran_load_session'.
+Finding duplicate cells in `\t_ran_load_session'.
+Removed a total of 0 cells.
+
+5.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+
+5.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_load_session.
+
+5.13.9. Finished fast OPT passes. (There is nothing left to do.)
+
+5.14. Executing MEMORY pass.
+
+5.14.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.14.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.14.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.14.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+
+5.14.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.14.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+
+5.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_load_session..
+
+6. Printing statistics.
+
+=== t_ran_load_session ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      200 wires
+     3921 wire bits
+       22 public wires
+      188 public wire bits
+       22 ports
+      188 port bits
+      185 cells
+        2   $adff
+        8   $adffe
+        1   $aldffe
+        2   $alu
+        1   $eq
+        3   $logic_and
+        1   $logic_not
+      139   $mux
+        4   $ne
+       16   $not
+        3   $reduce_and
+        4   $reduce_bool
+        1   $xor
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 496dea476d
+Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 2% 12x opt_clean (0 sec), 2% 11x opt_expr (0 sec), ...

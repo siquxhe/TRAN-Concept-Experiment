@@ -90,6 +90,24 @@ JOBS = [
         "files": ["t_ran_output_streamer.v"],
         "params": {"ADDR_W": 10, "COUNT_W": 16},
     },
+    {
+        "name": "load_session",
+        "top": "t_ran_load_session",
+        "files": ["t_ran_load_session.v"],
+        "params": {"COUNT_W": 16, "ADDR_W": 16, "CRC_W": 32},
+    },
+    {
+        "name": "external_byte_source",
+        "top": "t_ran_external_byte_source",
+        "files": ["t_ran_external_byte_source.v"],
+        "params": {"WIDTH": 2880, "ADDR_W": 12, "COUNT_W": 16},
+    },
+    {
+        "name": "sync_weight_ram",
+        "top": "t_ran_sync_weight_ram",
+        "files": ["t_ran_sync_weight_ram.v"],
+        "params": {"WIDTH": 1024, "ADDR_W": 10},
+    },
     # t_ran_stream_page_engine is intentionally excluded from this bounded
     # generic run: its two asynchronous byte arrays are expanded into large
     # register/read-mux networks and the 180s coarse run did not finish.

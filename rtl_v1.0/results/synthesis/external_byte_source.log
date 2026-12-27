@@ -1,0 +1,619 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\results\synthesis\external_byte_source.ys' --
+
+1. Executing Verilog-2005 frontend: C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v
+Parsing SystemVerilog input from `C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v' to AST representation.
+Generating RTLIL representation for module `\t_ran_external_byte_source'.
+Successfully finished Verilog frontend.
+Parameter \WIDTH = 2880
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_external_byte_source'.
+Parameter \WIDTH = 2880
+Generating RTLIL representation for module `$paramod\t_ran_external_byte_source\WIDTH=s32'00000000000000000000101101000000'.
+Parameter \ADDR_W = 12
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_external_byte_source'.
+Parameter \ADDR_W = 12
+Generating RTLIL representation for module `$paramod\t_ran_external_byte_source\ADDR_W=s32'00000000000000000000000000001100'.
+Parameter \COUNT_W = 16
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\t_ran_external_byte_source'.
+Parameter \COUNT_W = 16
+Generating RTLIL representation for module `$paramod\t_ran_external_byte_source\COUNT_W=s32'00000000000000000000000000010000'.
+
+5. Executing SYNTH pass.
+
+5.1. Executing PROC pass (convert processes to netlists).
+
+5.1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119 in module t_ran_external_byte_source.
+Marked 2 switch rules as full_case in process $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:53$proc$108 in module t_ran_external_byte_source.
+Removed a total of 0 dead cases.
+
+5.1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 3 assignments to connections.
+
+5.1.4. Executing PROC_INIT pass (extract init attributes).
+
+5.1.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+
+5.1.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+5.1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+     1/8: $0\done[0:0]
+     2/8: $0\data_q[7:0]
+     3/8: $0\delay_count[7:0]
+     4/8: $0\remain[15:0]
+     5/8: $0\read_addr[11:0]
+     6/8: $0\state[1:0]
+     7/8: $0\bytes_sent[15:0]
+     8/8: $0\busy[0:0]
+Creating decoders for process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:53$proc$108'.
+     1/7: $2$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$118
+     2/7: $2$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_DATA[7:0]$117
+     3/7: $2$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_ADDR[11:0]$116
+     4/7: $1$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$114
+     5/7: $1$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_DATA[7:0]$113
+     6/7: $1$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_ADDR[11:0]$112
+     7/7: $0\address_error[0:0]
+
+5.1.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.1.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\t_ran_external_byte_source.\busy' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+  created $adff cell `$procdff$263' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_external_byte_source.\done' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+  created $adff cell `$procdff$268' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_external_byte_source.\bytes_sent' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+  created $adff cell `$procdff$273' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_external_byte_source.\state' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+  created $adff cell `$procdff$278' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_external_byte_source.\read_addr' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+  created $adff cell `$procdff$283' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_external_byte_source.\remain' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+  created $adff cell `$procdff$288' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_external_byte_source.\delay_count' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+  created $adff cell `$procdff$293' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_external_byte_source.\data_q' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+  created $adff cell `$procdff$298' with positive edge clock and positive level reset.
+Creating register for signal `\t_ran_external_byte_source.\address_error' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:53$proc$108'.
+  created $dff cell `$procdff$299' with positive edge clock.
+Creating register for signal `\t_ran_external_byte_source.$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_ADDR' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:53$proc$108'.
+  created $dff cell `$procdff$300' with positive edge clock.
+Creating register for signal `\t_ran_external_byte_source.$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_DATA' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:53$proc$108'.
+  created $dff cell `$procdff$301' with positive edge clock.
+Creating register for signal `\t_ran_external_byte_source.$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN' using process `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:53$proc$108'.
+  created $dff cell `$procdff$302' with positive edge clock.
+
+5.1.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.1.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+Removing empty process `t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:62$proc$119'.
+Found and cleaned up 2 empty switches in `\t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:53$proc$108'.
+Removing empty process `t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:53$proc$108'.
+Cleaned up 7 empty switches.
+
+5.1.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+<suppressed ~19 debug messages>
+
+5.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+
+5.3. Executing CHECK pass (checking for obvious problems).
+Checking module t_ran_external_byte_source...
+Found and reported 0 problems.
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+Removed 12 unused cells and 83 unused wires.
+<suppressed ~13 debug messages>
+
+5.5. Executing OPT pass (performing simple optimizations).
+
+5.5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+
+5.5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_external_byte_source'.
+Computing hashes of 74 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Computing hashes of 70 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+5.5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_external_byte_source..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$242.
+    dead port 2/2 on $mux $procmux$236.
+    dead port 2/2 on $mux $procmux$230.
+Removed 3 multiplexer ports.
+<suppressed ~55 debug messages>
+
+5.5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_external_byte_source.
+    Consolidated identical input bits for $mux cell $procmux$228:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$228_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$228_Y [0]
+      New connections: $procmux$228_Y [7:1] = { $procmux$228_Y [0] $procmux$228_Y [0] $procmux$228_Y [0] $procmux$228_Y [0] $procmux$228_Y [0] $procmux$228_Y [0] $procmux$228_Y [0] }
+  Optimizing cells in module \t_ran_external_byte_source.
+    Consolidated identical input bits for $mux cell $procmux$245:
+      Old ports: A=8'00000000, B=$2$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$118, Y=$0$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$111
+      New ports: A=1'0, B=$procmux$228_Y [0], Y=$0$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$111 [0]
+      New connections: $0$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$111 [7:1] = { $0$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$111 [0] $0$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$111 [0] $0$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$111 [0] $0$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$111 [0] $0$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$111 [0] $0$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$111 [0] $0$memwr$\mem$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:56$103_EN[7:0]$111 [0] }
+  Optimizing cells in module \t_ran_external_byte_source.
+Performed a total of 2 changes.
+
+5.5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_external_byte_source'.
+Computing hashes of 67 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Removed a total of 0 cells.
+
+5.5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+5.5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+
+5.5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_external_byte_source..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+5.5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_external_byte_source.
+Performed a total of 0 changes.
+
+5.5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_external_byte_source'.
+Computing hashes of 67 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Removed a total of 0 cells.
+
+5.5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+
+5.5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+
+5.5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.6. Executing FSM pass (extract and optimize FSM).
+
+5.6.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register t_ran_external_byte_source.state.
+
+5.6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\t_ran_external_byte_source'.
+  found $adff cell for state register: $procdff$278
+  root of input selection tree: $0\state[1:0]
+  found reset state: 2'00 (from async reset)
+  found ctrl input: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:75$logic_and$124_Y
+  found ctrl input: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:82$eq$125_Y
+  found ctrl input: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:89$logic_and$130_Y
+  found ctrl input: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:50$eq$106_Y
+  found ctrl input: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:83$eq$126_Y
+  found state code: 2'10
+  found state code: 2'01
+  found ctrl output: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:75$eq$121_Y
+  found ctrl output: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:82$eq$125_Y
+  found ctrl output: \m_valid
+  ctrl inputs: { $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:89$logic_and$130_Y $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:83$eq$126_Y $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:75$logic_and$124_Y $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:50$eq$106_Y }
+  ctrl outputs: { $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:82$eq$125_Y $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:75$eq$121_Y $0\state[1:0] \m_valid }
+  transition:       2'00 4'0-0- ->       2'00 5'01000
+  transition:       2'00 4'1-00 ->       2'00 5'01000
+  transition:       2'00 4'1-01 ->       2'00 5'01000
+  transition:       2'00 4'--1- ->       2'01 5'01010
+  transition:       2'10 4'0-0- ->       2'10 5'00101
+  transition:       2'10 4'1-00 ->       2'10 5'00101
+  transition:       2'10 4'1-01 ->       2'00 5'00001
+  transition:       2'10 4'--1- ->       2'01 5'00011
+  transition:       2'01 4'-00- ->       2'01 5'10010
+  transition:       2'01 4'-10- ->       2'10 5'10100
+  transition:       2'01 4'--1- ->       2'01 5'10010
+
+5.6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$304' from module `\t_ran_external_byte_source'.
+  Merging pattern 4'1-00 and 4'1-01 from group (0 0 5'01000).
+  Merging pattern 4'1-01 and 4'1-00 from group (0 0 5'01000).
+  Merging pattern 4'0-0- and 4'1-0- from group (0 0 5'01000).
+  Merging pattern 4'1-0- and 4'0-0- from group (0 0 5'01000).
+
+5.6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+Removed 9 unused cells and 9 unused wires.
+<suppressed ~10 debug messages>
+
+5.6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$304' from module `\t_ran_external_byte_source'.
+  Removing unused output signal $0\state[1:0] [0].
+  Removing unused output signal $0\state[1:0] [1].
+
+5.6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$304' from module `\t_ran_external_byte_source' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+
+5.6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$304' from module `t_ran_external_byte_source':
+-------------------------------------
+
+  Information on FSM $fsm$\state$304 (\state):
+
+  Number of input signals:    4
+  Number of output signals:   3
+  Number of state bits:       3
+
+  Input signals:
+    0: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:50$eq$106_Y
+    1: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:75$logic_and$124_Y
+    2: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:83$eq$126_Y
+    3: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:89$logic_and$130_Y
+
+  Output signals:
+    0: \m_valid
+    1: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:75$eq$121_Y
+    2: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:82$eq$125_Y
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'--0-   ->     0 3'010
+      1:     0 4'--1-   ->     2 3'010
+      2:     1 4'1-01   ->     0 3'001
+      3:     1 4'1-00   ->     1 3'001
+      4:     1 4'0-0-   ->     1 3'001
+      5:     1 4'--1-   ->     2 3'001
+      6:     2 4'-10-   ->     1 3'100
+      7:     2 4'-00-   ->     2 3'100
+      8:     2 4'--1-   ->     2 3'100
+
+-------------------------------------
+
+5.6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$304' from module `\t_ran_external_byte_source'.
+
+5.7. Executing OPT pass (performing simple optimizations).
+
+5.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+<suppressed ~4 debug messages>
+
+5.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_external_byte_source'.
+Computing hashes of 74 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Removed a total of 0 cells.
+
+5.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_external_byte_source..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+5.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_external_byte_source.
+Performed a total of 0 changes.
+
+5.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_external_byte_source'.
+Computing hashes of 74 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Removed a total of 0 cells.
+
+5.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$288 ($adff) from module t_ran_external_byte_source (D = $0\remain[15:0], Q = \remain).
+Adding EN signal on $procdff$298 ($adff) from module t_ran_external_byte_source (D = $procmux$157_Y, Q = \data_q).
+Adding EN signal on $procdff$293 ($adff) from module t_ran_external_byte_source (D = $0\delay_count[7:0], Q = \delay_count).
+Adding EN signal on $procdff$283 ($adff) from module t_ran_external_byte_source (D = $0\read_addr[11:0], Q = \read_addr).
+Adding EN signal on $procdff$273 ($adff) from module t_ran_external_byte_source (D = $0\bytes_sent[15:0], Q = \bytes_sent).
+Adding EN signal on $procdff$263 ($adff) from module t_ran_external_byte_source (D = $0\busy[0:0], Q = \busy).
+Adding EN signal on $procdff$299 ($dff) from module t_ran_external_byte_source (D = 1'1, Q = \address_error).
+Setting constant 1-bit at position 0 on $auto$ff.cc:337:slice$394 ($dffe) from module t_ran_external_byte_source.
+
+5.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+Removed 5 unused cells and 11 unused wires.
+<suppressed ~6 debug messages>
+
+5.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+<suppressed ~7 debug messages>
+
+5.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_external_byte_source..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+5.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_external_byte_source.
+Performed a total of 0 changes.
+
+5.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_external_byte_source'.
+Computing hashes of 93 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Computing hashes of 85 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Computing hashes of 84 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+5.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+5.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+
+5.7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_external_byte_source..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+5.7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_external_byte_source.
+Performed a total of 0 changes.
+
+5.7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_external_byte_source'.
+Computing hashes of 84 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Removed a total of 0 cells.
+
+5.7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+
+5.7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+
+5.7.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell t_ran_external_byte_source.$auto$simple.cc:214:make_patterns_logic$357 ($ne).
+Removed top 1 bits (of 2) from port B of cell t_ran_external_byte_source.$auto$simple.cc:214:make_patterns_logic$373 ($ne).
+Removed top 1 bits (of 2) from port B of cell t_ran_external_byte_source.$auto$simple.cc:214:make_patterns_logic$380 ($ne).
+Removed top 20 bits (of 32) from port B of cell t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:55$lt$115 ($lt).
+Removed top 7 bits (of 8) from port B of cell t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:87$sub$128 ($sub).
+Removed top 15 bits (of 16) from port B of cell t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:90$add$131 ($add).
+Removed top 15 bits (of 16) from port B of cell t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:91$eq$132 ($eq).
+Removed top 15 bits (of 16) from port B of cell t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:97$sub$134 ($sub).
+Removed top 11 bits (of 12) from port B of cell t_ran_external_byte_source.$C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:98$add$136 ($add).
+
+5.9. Executing PEEPOPT pass (run peephole optimizers).
+
+5.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+
+5.11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module t_ran_external_byte_source:
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:98$add$136 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:97$sub$134 ($sub).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:90$add$131 ($add).
+  creating $macc model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:87$sub$128 ($sub).
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:87$sub$128.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:90$add$131.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:97$sub$134.
+  creating $alu model for $macc $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:98$add$136.
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:55$lt$115 ($lt): new $alu
+  creating $alu model for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:91$eq$132 ($eq): merged with $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:97$sub$134.
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:55$lt$115: $auto$alumacc.cc:578:replace_alu$401
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:98$add$136: $auto$alumacc.cc:578:replace_alu$406
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:97$sub$134, $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:91$eq$132: $auto$alumacc.cc:578:replace_alu$409
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:90$add$131: $auto$alumacc.cc:578:replace_alu$414
+  creating $alu cell for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:87$sub$128: $auto$alumacc.cc:578:replace_alu$417
+  created 5 $alu and 0 $macc cells.
+
+5.12. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module t_ran_external_byte_source that may be considered for resource sharing.
+  Analyzing resource sharing options for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:84$memrd$127$\mem ($memrd):
+    Found 1 activation_patterns using ctrl signal { $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:83$eq$126_Y \state [2] }.
+    Found 1 candidates: $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:98$memrd$135$\mem
+    Analyzing resource sharing with $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:98$memrd$135$\mem ($memrd):
+      Found 1 activation_patterns using ctrl signal { $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:89$logic_and$130_Y $auto$rtlil.cc:3200:ReduceAnd$413 \state [2] }.
+      Activation pattern for cell $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:84$memrd$127$\mem: { $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:83$eq$126_Y \state [2] } = 2'11
+      Activation pattern for cell $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:98$memrd$135$\mem: { $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:89$logic_and$130_Y $auto$rtlil.cc:3200:ReduceAnd$413 \state [2] } = 3'100
+      According to the SAT solver this pair of cells can be shared. (Pattern only case)
+      Simplified activation pattern for cell $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:84$memrd$127$\mem: \state [2] = 1'1
+      Simplified activation pattern for cell $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:98$memrd$135$\mem: \state [2] = 1'0
+      Activation signal for $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:84$memrd$127$\mem: $auto$share.cc:1072:make_cell_activation_logic$420
+      New cell: $auto$share.cc:717:make_supercell$422 ($memrd)
+  Analyzing resource sharing options for $auto$share.cc:717:make_supercell$422 ($memrd):
+    Found 2 activation_patterns using ctrl signal { $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:89$logic_and$130_Y $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:83$eq$126_Y $auto$rtlil.cc:3200:ReduceAnd$413 \state [2] }.
+    No candidates found.
+Removing 2 cells in module t_ran_external_byte_source:
+  Removing cell $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:98$memrd$135$\mem ($memrd).
+  Removing cell $C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_external_byte_source.v:84$memrd$127$\mem ($memrd).
+
+5.13. Executing OPT pass (performing simple optimizations).
+
+5.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+<suppressed ~4 debug messages>
+
+5.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_external_byte_source'.
+Computing hashes of 86 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Removed a total of 0 cells.
+
+5.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_external_byte_source..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+5.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_external_byte_source.
+Performed a total of 0 changes.
+
+5.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_external_byte_source'.
+Computing hashes of 86 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Removed a total of 0 cells.
+
+5.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+Removed 1 unused cells and 5 unused wires.
+<suppressed ~3 debug messages>
+
+5.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+
+5.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \t_ran_external_byte_source..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+5.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \t_ran_external_byte_source.
+Performed a total of 0 changes.
+
+5.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\t_ran_external_byte_source'.
+Computing hashes of 84 cells of `\t_ran_external_byte_source'.
+Finding duplicate cells in `\t_ran_external_byte_source'.
+Removed a total of 0 cells.
+
+5.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+
+5.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module t_ran_external_byte_source.
+
+5.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.14. Executing MEMORY pass.
+
+5.14.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.14.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing t_ran_external_byte_source.mem write port 0.
+
+5.14.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.14.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem'[0] in module `\t_ran_external_byte_source':
+    no output FF found.
+Checking read port address `\mem'[0] in module `\t_ran_external_byte_source':
+    no address FF found.
+
+5.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+
+5.14.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.14.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+
+5.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \t_ran_external_byte_source..
+
+6. Printing statistics.
+
+=== t_ran_external_byte_source ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      103 wires
+      652 wire bits
+       21 public wires
+      125 public wire bits
+       16 ports
+       78 port bits
+       83 cells
+        2   $adff
+        6   $adffe
+        5   $alu
+        6   $and
+        3   $eq
+        4   $logic_and
+        3   $logic_not
+        1   $mem_v2
+       33   $mux
+        5   $ne
+        1   $not
+        6   $reduce_and
+        5   $reduce_bool
+        3   $reduce_or
+
+End of script. Logfile hash: 67b8f0403a
+Yosys 0.70+309 (git sha1 bd3168b1a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 2% 13x opt_clean (0 sec), 2% 12x opt_expr (0 sec), ...

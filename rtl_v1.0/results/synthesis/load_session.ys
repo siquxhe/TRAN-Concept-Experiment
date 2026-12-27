@@ -1,0 +1,7 @@
+# Auto-generated bounded generic synthesis script
+read_verilog -sv C:\Users\siquxhe\Doubao\chats\2026-12-26\new-chat-16\TRAN-Concept-Experiment\rtl_v1.0\rtl\t_ran_load_session.v
+chparam -set COUNT_W 16 t_ran_load_session
+chparam -set ADDR_W 16 t_ran_load_session
+chparam -set CRC_W 32 t_ran_load_session
+synth -top t_ran_load_session -run coarse
+stat

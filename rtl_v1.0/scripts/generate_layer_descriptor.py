@@ -177,7 +177,7 @@ def write_rtl_header(manifest: dict) -> None:
 `ifndef T_RAN_GENERATED_CONFIG_VH
 `define T_RAN_GENERATED_CONFIG_VH
 
-`define T_RAN_CONFIG_VERSION 32'h00010100
+`define T_RAN_CONFIG_VERSION 32'h00010200
 `define T_RAN_PAGE_SIZE {int(l1['page_size'])}
 `define T_RAN_GROUP_SIZE {int(l1['group_size'])}
 `define T_RAN_DATA_W 8

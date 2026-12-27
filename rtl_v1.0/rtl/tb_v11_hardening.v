@@ -49,6 +49,9 @@ module tb_v11_hardening;
     reg bias_sel = 1'b0;
     reg [11:0] bias_addr = 12'd0;
     reg [7:0] bias_data = 8'd0;
+    reg w_we = 1'b0;
+    reg [9:0] w_addr = 10'd0;
+    reg [7:0] w_data = 8'd0;
 
     wire busy, done, error, irq;
     wire [7:0] error_code;
@@ -58,6 +61,7 @@ module tb_v11_hardening;
     wire [15:0] comp1, comp2;
 
     reg [7:0] stream1_mem [0:TOTAL_BYTES1-1];
+    reg [7:0] w2_mem [0:W2_BYTES-1];
     reg [7:0] bias1_mem [0:BIAS1_LEN-1];
     reg [7:0] bias2_mem [0:BIAS2_LEN-1];
     reg [7:0] expected_y [0:H2-1];
@@ -149,6 +153,7 @@ module tb_v11_hardening;
         .cfg_wdata(cfg_wdata), .cfg_rdata(cfg_rdata),
         .bias_we(bias_we), .bias_sel(bias_sel),
         .bias_addr(bias_addr), .bias_data(bias_data),
+        .w_we(w_we), .w_addr(w_addr), .w_data(w_data),
         .busy(busy), .done(done), .error(error),
         .error_code(error_code), .irq(irq),
         .cycles(cycles), .bytes_in(bytes_in), .bytes_out(bytes_out),
@@ -180,9 +185,71 @@ module tb_v11_hardening;
         end
     endtask
 
+    function [31:0] crc32_step;
+        input [31:0] crc_in;
+        input [7:0] data_in;
+        integer bit_i;
+        reg [31:0] c;
+        begin
+            c = crc_in ^ {24'd0, data_in};
+            for (bit_i = 0; bit_i < 8; bit_i = bit_i + 1) begin
+                if (c[0])
+                    c = (c >> 1) ^ 32'hEDB88320;
+                else
+                    c = c >> 1;
+            end
+            crc32_step = c;
+        end
+    endfunction
+
+    function [31:0] crc32_bias1;
+        integer j;
+        reg [31:0] c;
+        begin
+            c = 32'hFFFFFFFF;
+            for (j = 0; j < BIAS1_LEN; j = j + 1)
+                c = crc32_step(c, bias1_mem[j]);
+            crc32_bias1 = c ^ 32'hFFFFFFFF;
+        end
+    endfunction
+
+    function [31:0] crc32_bias2;
+        integer j;
+        reg [31:0] c;
+        begin
+            c = 32'hFFFFFFFF;
+            for (j = 0; j < BIAS2_LEN; j = j + 1)
+                c = crc32_step(c, bias2_mem[j]);
+            crc32_bias2 = c ^ 32'hFFFFFFFF;
+        end
+    endfunction
+
+    function [31:0] crc32_w2;
+        integer j;
+        reg [31:0] c;
+        begin
+            c = 32'hFFFFFFFF;
+            for (j = 0; j < W2_BYTES; j = j + 1)
+                c = crc32_step(c, w2_mem[j]);
+            crc32_w2 = c ^ 32'hFFFFFFFF;
+        end
+    endfunction
+
+    task arm_load(input [1:0] target, input integer len,
+                  input [31:0] expected_crc);
+        begin
+            write_reg(8'h6C, len[31:0]);
+            write_reg(8'h70, expected_crc);
+            write_reg(8'h68, {23'd0, 1'b1, 5'd0, target, 1'b1});
+        end
+    endtask
+
     task load_bias(input sel, input [11:0] base, input integer len);
         integer j;
+        reg [31:0] expected_crc;
         begin
+            expected_crc = (sel == 1'b0) ? crc32_bias1() : crc32_bias2();
+            arm_load(sel ? 2'd1 : 2'd0, len, expected_crc);
             for (j = 0; j < len; j = j + 1) begin
                 @(negedge clk);
                 bias_sel = sel;
@@ -195,6 +262,23 @@ module tb_v11_hardening;
                 @(posedge clk);
                 #1;
                 bias_we = 1'b0;
+            end
+            @(negedge clk);
+        end
+    endtask
+
+    task load_w2;
+        integer j;
+        begin
+            arm_load(2'd2, W2_BYTES, crc32_w2());
+            for (j = 0; j < W2_BYTES; j = j + 1) begin
+                @(negedge clk);
+                w_addr = j[9:0];
+                w_data = w2_mem[j];
+                w_we = 1'b1;
+                @(posedge clk);
+                #1;
+                w_we = 1'b0;
             end
             @(negedge clk);
         end
@@ -264,7 +348,7 @@ module tb_v11_hardening;
         end
 
         $readmemh({mem_dir, "/stream1.hex"}, stream1_mem, 0, TOTAL_BYTES1-1);
-        $readmemh({mem_dir, "/w2.hex"}, u_accel.u_w2_rom.mem, 0, W2_BYTES-1);
+        $readmemh({mem_dir, "/w2.hex"}, w2_mem, 0, W2_BYTES-1);
         $readmemh({mem_dir, "/bias1.hex"}, bias1_mem, 0, BIAS1_LEN-1);
         $readmemh({mem_dir, "/bias2.hex"}, bias2_mem, 0, BIAS2_LEN-1);
         $readmemh({mem_dir, "/expected.hex"}, expected_y, 0, H2-1);
@@ -332,6 +416,7 @@ module tb_v11_hardening;
         configure_normal;
         load_bias(1'b0, BIAS_OFFSET, BIAS1_LEN);
         load_bias(1'b1, BIAS_OFFSET, BIAS2_LEN);
+        load_w2;
 
         read_reg(8'h50, status_data);
         if (!status_data[0] || !status_data[4] || !status_data[5]) begin
@@ -404,6 +489,7 @@ module tb_v11_hardening;
 
         load_bias(1'b0, BIAS_OFFSET, BIAS1_LEN);
         load_bias(1'b1, BIAS_OFFSET, BIAS2_LEN);
+        load_w2;
         start_stream;
         wait_done(100000);
 

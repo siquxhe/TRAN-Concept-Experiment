@@ -1,16 +1,18 @@
-// T-RAN v1.1 hardened two-layer accelerator top.
+// T-RAN v1.2 host-integration two-layer accelerator top.
 //
 // This is a functional-simulation integration for the fixed 40->40->16
-// streamed MLP.  v1.1 adds:
-//   - configuration write lock while a run is active or in error hold;
-//   - blocked config/bias write counters and sticky status;
-//   - per-layer bias write counts and explicit ready status;
-//   - first/last error code history and error-count register;
-//   - error-clear recovery without losing history;
-//   - soft-reset engine reset and full software-state cleanup.
+// streamed MLP.  v1.2 adds:
+//   - explicit bias1/bias2/W2 load sessions with length, sequential address
+//     and optional CRC32 checks;
+//   - load completion/error interrupt status and enable/clear registers;
+//   - writable W2 model RAM and W2-ready startup gating;
+//   - host-visible load counters/CRC and reject counters;
+//   - retained v1.1 configuration/bias protection, error history and reset
+//     recovery semantics.
 //
-// It is not an AXI/AXI-Lite implementation and is not a target-FPGA timing
-// closure.  All memory models are behavioral synchronous/asynchronous RAMs.
+// It is not an AXI/AXI-Lite/DMA implementation and is not a target-FPGA
+// timing closure.  All memory models are behavioral synchronous/asynchronous
+// RAMs; the external byte-source model is a separate simulation module.
 
 `timescale 1ns/1ps
 
@@ -61,6 +63,11 @@ module t_ran_accelerator #(
     input  wire [B_ADDR_W-1:0]        bias_addr,
     input  wire [7:0]                 bias_data,
 
+    // W2 model-weight loading.  W1 is streamed per batch with X.
+    input  wire                       w_we = 1'b0,
+    input  wire [RAM_ADDR_W-1:0]      w_addr = {RAM_ADDR_W{1'b0}},
+    input  wire [7:0]                w_data = 8'd0,
+
     output wire                       busy,
     output wire                       done,
     output wire                       error,
@@ -92,6 +99,11 @@ module t_ran_accelerator #(
     localparam [7:0] ERR_OUTPUT        = 8'd6;
     localparam [7:0] ERR_UNSUPPORTED   = 8'd7;
     localparam [7:0] ERR_BIAS_NOT_READY = 8'd8;
+    localparam [7:0] ERR_LOAD_CRC      = 8'd9;
+    localparam [7:0] ERR_LOAD_ADDR     = 8'd10;
+    localparam [7:0] ERR_LOAD_LEN      = 8'd11;
+    localparam [7:0] ERR_LOAD_ABORT    = 8'd12;
+    localparam [7:0] ERR_W_NOT_READY   = 8'd13;
 
     reg [2:0] state;
     reg [31:0] cycle_count;
@@ -112,13 +124,39 @@ module t_ran_accelerator #(
 
     reg cfg_write_rejected;
     reg bias_write_rejected;
+    reg w_write_rejected;
     reg [15:0] cfg_reject_count;
     reg [15:0] bias_reject_count;
-    reg [15:0] bias1_wr_count;
-    reg [15:0] bias2_wr_count;
+    reg [15:0] w_reject_count;
+    reg [15:0] load_ctrl_reject_count;
     reg [7:0] first_error_code_r;
     reg [7:0] last_error_code_r;
     reg [15:0] error_count_r;
+
+    reg [15:0] load_expected_len_r;
+    reg [31:0] load_expected_crc_r;
+    reg [1:0] load_target_r;
+    reg load_crc_en_r;
+    reg [31:0] irq_enable_r;
+    reg [31:0] irq_status_r;
+    reg done_d;
+    reg error_d;
+
+    wire b1_active, b1_done, b1_done_pulse, b1_error, b1_error_pulse;
+    wire b1_ready;
+    wire [7:0] b1_error_code;
+    wire [15:0] b1_count;
+    wire [31:0] b1_crc;
+    wire b2_active, b2_done, b2_done_pulse, b2_error, b2_error_pulse;
+    wire b2_ready;
+    wire [7:0] b2_error_code;
+    wire [15:0] b2_count;
+    wire [31:0] b2_crc;
+    wire w2_active, w2_done, w2_done_pulse, w2_error, w2_error_pulse;
+    wire w2_ready;
+    wire [7:0] w2_error_code;
+    wire [15:0] w2_count;
+    wire [31:0] w2_crc;
 
     wire start_pulse = cfg_we && (cfg_addr == 8'h04) && cfg_wdata[0];
     wire reset_pulse = cfg_we && (cfg_addr == 8'h04) && cfg_wdata[1];
@@ -132,13 +170,7 @@ module t_ran_accelerator #(
     wire [15:0] batches1 = pages1 * groups1;
     wire [15:0] batches2 = pages2 * groups2;
 
-    wire bias1_ready =
-        (groups1 != 16'd0) &&
-        (bias1_wr_count >= (groups1 * GROUP_SIZE));
-    wire bias2_ready =
-        (groups2 != 16'd0) &&
-        (bias2_wr_count >= (groups2 * GROUP_SIZE));
-    wire bias_loaded = bias1_ready && bias2_ready;
+    wire bias_loaded = b1_ready && b2_ready && w2_ready;
 
     wire l1_done, l2_done;
     wire [31:0] l1_cycles, l2_cycles;
@@ -154,13 +186,46 @@ module t_ran_accelerator #(
     wire active = (state == S_L1) || (state == S_L2) || (state == S_OUTPUT);
     wire cfg_locked = active || error_r;
     wire engine_rst_n = rst_n && !error_hold && !soft_reset_pulse;
+    wire load_rst_n = rst_n && !soft_reset_pulse;
     wire timeout_now = active && (cycle_count >= TIMEOUT_CYCLES);
+
+    wire load_arm_pulse =
+        cfg_we && (cfg_addr == 8'h68) && cfg_wdata[0];
+    wire load_abort_pulse =
+        cfg_we && (cfg_addr == 8'h68) && cfg_wdata[1];
+    wire [1:0] load_arm_target = cfg_wdata[2:1];
+    wire load_arm_crc_en = cfg_wdata[8];
+    wire load_ctrl_allowed = !active && !error_r;
+    wire b1_arm = load_arm_pulse && load_ctrl_allowed &&
+                  (load_arm_target == 2'd0);
+    wire b2_arm = load_arm_pulse && load_ctrl_allowed &&
+                  (load_arm_target == 2'd1);
+    wire w2_arm = load_arm_pulse && load_ctrl_allowed &&
+                  (load_arm_target == 2'd2);
+    wire b1_abort = load_abort_pulse && (load_target_r == 2'd0);
+    wire b2_abort = load_abort_pulse && (load_target_r == 2'd1);
+    wire w2_abort = load_abort_pulse && (load_target_r == 2'd2);
+
+    wire b1_write_accept = bias_we && (bias_sel == 1'b0) &&
+                           b1_active && !error_r;
+    wire b2_write_accept = bias_we && (bias_sel == 1'b1) &&
+                           b2_active && !error_r;
+    wire w2_write_accept = w_we && w2_active && !error_r;
+
+    wire load_done_any = b1_done_pulse || b2_done_pulse || w2_done_pulse;
+    wire load_error_any = b1_error_pulse || b2_error_pulse || w2_error_pulse;
+    wire [31:0] irq_set = {
+        28'd0,
+        load_error_any,
+        load_done_any,
+        error_r && !error_d,
+        done_r && !done_d
+    };
 
     wire [B_ADDR_W-1:0] l1_bias_addr = bias_addr;
     wire [B_ADDR_W-1:0] l2_bias_addr = bias_addr;
-    wire bias_allowed = !active && !error_r;
-    wire l1_bias_we = bias_allowed && bias_we && (bias_sel == 1'b0);
-    wire l2_bias_we = bias_allowed && bias_we && (bias_sel == 1'b1);
+    wire l1_bias_we = b1_write_accept;
+    wire l2_bias_we = b2_write_accept;
 
     wire [RAM_ADDR_W-1:0] l1_read_addr;
     wire [7:0] l1_read_raw;
@@ -184,7 +249,7 @@ module t_ran_accelerator #(
     assign done = done_r;
     assign error = error_r;
     assign error_code = error_code_r;
-    assign irq = done_r || error_r;
+    assign irq = |(irq_status_r & irq_enable_r);
     assign cycles = cycle_count;
     assign bytes_in = bytes_in_r;
     assign bytes_out = bytes_out_r;
@@ -205,6 +270,7 @@ module t_ran_accelerator #(
         input [7:0] shift2;
         input        bias1_ready_i;
         input        bias2_ready_i;
+        input        w2_ready_i;
         integer g1;
         integer g2;
         integer bias_end1;
@@ -231,13 +297,15 @@ module t_ran_accelerator #(
                 validate_config = ERR_BIAS_RANGE;
             else if (!bias1_ready_i || !bias2_ready_i)
                 validate_config = ERR_BIAS_NOT_READY;
+            else if (!w2_ready_i)
+                validate_config = ERR_W_NOT_READY;
         end
     endfunction
 
     wire [7:0] start_error_code = validate_config(
         in1_r, out1_r, in2_r, out2_r,
         bias_offset_r, shift1_r, shift2_r,
-        bias1_ready, bias2_ready
+        b1_ready, b2_ready, w2_ready
     );
 
     task automatic report_error;
@@ -284,10 +352,15 @@ module t_ran_accelerator #(
             soft_reset_pulse <= 1'b0;
             cfg_write_rejected <= 1'b0;
             bias_write_rejected <= 1'b0;
+            w_write_rejected <= 1'b0;
             cfg_reject_count <= 16'd0;
             bias_reject_count <= 16'd0;
-            bias1_wr_count <= 16'd0;
-            bias2_wr_count <= 16'd0;
+            w_reject_count <= 16'd0;
+            load_ctrl_reject_count <= 16'd0;
+            load_expected_len_r <= 16'd0;
+            load_expected_crc_r <= 32'd0;
+            load_target_r <= 2'd0;
+            load_crc_en_r <= 1'b0;
             first_error_code_r <= ERR_NONE;
             last_error_code_r <= ERR_NONE;
             error_count_r <= 16'd0;
@@ -339,10 +412,15 @@ module t_ran_accelerator #(
                 error_hold <= 1'b0;
                 cfg_write_rejected <= 1'b0;
                 bias_write_rejected <= 1'b0;
+                w_write_rejected <= 1'b0;
                 cfg_reject_count <= 16'd0;
                 bias_reject_count <= 16'd0;
-                bias1_wr_count <= 16'd0;
-                bias2_wr_count <= 16'd0;
+                w_reject_count <= 16'd0;
+                load_ctrl_reject_count <= 16'd0;
+                load_expected_len_r <= 16'd0;
+                load_expected_crc_r <= 32'd0;
+                load_target_r <= 2'd0;
+                load_crc_en_r <= 1'b0;
                 first_error_code_r <= ERR_NONE;
                 last_error_code_r <= ERR_NONE;
                 error_count_r <= 16'd0;
@@ -357,6 +435,12 @@ module t_ran_accelerator #(
                 error_r <= 1'b0;
                 error_code_r <= ERR_NONE;
                 error_hold <= 1'b0;
+            end else if (b1_error_pulse) begin
+                report_error(b1_error_code);
+            end else if (b2_error_pulse) begin
+                report_error(b2_error_code);
+            end else if (w2_error_pulse) begin
+                report_error(w2_error_code);
             end else if (start_pulse && (state == S_IDLE)) begin
                 cycle_count <= 32'd0;
                 bytes_in_r <= 16'd0;
@@ -415,30 +499,78 @@ module t_ran_accelerator #(
         end
     end
 
-    // Bias writes are allowed only when the compute pipeline is idle and
-    // not in an error-hold state.  Counts are write-count coverage, not a
-    // full address bitmap; a missing address is not detected by count alone.
+    // Accepted writes are counted by the load-session monitors.  Rejected
+    // writes are sticky and counted here.  A session must be armed and the
+    // target must be idle/not in error hold for a write to be accepted.
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            bias1_wr_count <= 16'd0;
-            bias2_wr_count <= 16'd0;
             bias_write_rejected <= 1'b0;
+            w_write_rejected <= 1'b0;
             bias_reject_count <= 16'd0;
+            w_reject_count <= 16'd0;
+            load_ctrl_reject_count <= 16'd0;
+            load_expected_len_r <= 16'd0;
+            load_expected_crc_r <= 32'd0;
+            load_target_r <= 2'd0;
+            load_crc_en_r <= 1'b0;
         end else if (reset_pulse) begin
-            bias1_wr_count <= 16'd0;
-            bias2_wr_count <= 16'd0;
             bias_write_rejected <= 1'b0;
+            w_write_rejected <= 1'b0;
             bias_reject_count <= 16'd0;
-        end else if (bias_we) begin
-            if (bias_allowed) begin
-                if (bias_sel == 1'b0)
-                    bias1_wr_count <= bias1_wr_count + 16'd1;
-                else
-                    bias2_wr_count <= bias2_wr_count + 16'd1;
-            end else begin
+            w_reject_count <= 16'd0;
+            load_ctrl_reject_count <= 16'd0;
+            load_expected_len_r <= 16'd0;
+            load_expected_crc_r <= 32'd0;
+            load_target_r <= 2'd0;
+            load_crc_en_r <= 1'b0;
+        end else begin
+            if (cfg_we && (cfg_addr == 8'h6C))
+                load_expected_len_r <= cfg_wdata[15:0];
+            if (cfg_we && (cfg_addr == 8'h70))
+                load_expected_crc_r <= cfg_wdata;
+
+            if (load_arm_pulse) begin
+                if (load_ctrl_allowed) begin
+                    load_target_r <= load_arm_target;
+                    load_crc_en_r <= load_arm_crc_en;
+                end else begin
+                    load_ctrl_reject_count <= load_ctrl_reject_count + 16'd1;
+                end
+            end
+
+            if (bias_we && !b1_write_accept && !b2_write_accept) begin
                 bias_write_rejected <= 1'b1;
                 bias_reject_count <= bias_reject_count + 16'd1;
             end
+
+            if (w_we && !w2_write_accept) begin
+                w_write_rejected <= 1'b1;
+                w_reject_count <= w_reject_count + 16'd1;
+            end
+        end
+    end
+
+    // Interrupt status is sticky and W1C.  The enable register defaults to
+    // all four v1.2 event sources enabled for backward-compatible polling.
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            irq_enable_r <= 32'h0000000F;
+            irq_status_r <= 32'd0;
+            done_d <= 1'b0;
+            error_d <= 1'b0;
+        end else begin
+            done_d <= done_r;
+            error_d <= error_r;
+
+            if (cfg_we && (cfg_addr == 8'h84))
+                irq_enable_r <= cfg_wdata;
+
+            if (error_clear_pulse)
+                irq_status_r <= irq_status_r & ~32'h00000003;
+            else if (cfg_we && (cfg_addr == 8'h88))
+                irq_status_r <= (irq_status_r & ~cfg_wdata) | irq_set;
+            else
+                irq_status_r <= irq_status_r | irq_set;
         end
     end
 
@@ -471,13 +603,15 @@ module t_ran_accelerator #(
                 groups1[7:0], pages1[7:0]
             };
             8'h50: cfg_rdata = {
-                20'd0,
-                bias2_ready,       // bit 5
-                bias1_ready,       // bit 4
-                cfg_locked,        // bit 3
-                bias_write_rejected, // bit 2
-                cfg_write_rejected,  // bit 1
-                bias_loaded        // bit 0
+                24'd0,
+                b1_active || b2_active || w2_active, // bit 7
+                w2_ready,                            // bit 6
+                b2_ready,                            // bit 5
+                b1_ready,                            // bit 4
+                cfg_locked,                          // bit 3
+                bias_write_rejected,                 // bit 2
+                cfg_write_rejected,                  // bit 1
+                bias_loaded                          // bit 0
             };
             8'h54: cfg_rdata = {
                 error_count_r,
@@ -485,9 +619,34 @@ module t_ran_accelerator #(
                 first_error_code_r
             };
             8'h58: cfg_rdata = {bias_reject_count, cfg_reject_count};
-            8'h5C: cfg_rdata = {16'd0, bias1_wr_count};
-            8'h60: cfg_rdata = {16'd0, bias2_wr_count};
+            8'h5C: cfg_rdata = {16'd0, b1_count};
+            8'h60: cfg_rdata = {16'd0, b2_count};
             8'h64: cfg_rdata = 32'h54524E44; // "TRND"
+            8'h68: cfg_rdata = {
+                23'd0,
+                load_crc_en_r,       // bit 8
+                5'd0,
+                load_target_r,       // bits [2:1]
+                1'b0                 // bit 0 is arm pulse
+            };
+            8'h6C: cfg_rdata = {16'd0, load_expected_len_r};
+            8'h70: cfg_rdata = load_expected_crc_r;
+            8'h74: cfg_rdata = {
+                20'd0,
+                w2_error, w2_done, w2_active, w2_ready,
+                b2_error, b2_done, b2_active, b2_ready,
+                b1_error, b1_done, b1_active, b1_ready
+            };
+            8'h78: cfg_rdata = {16'd0, b1_count};
+            8'h7C: cfg_rdata = {16'd0, b2_count};
+            8'h80: cfg_rdata = {16'd0, w2_count};
+            8'h84: cfg_rdata = irq_enable_r;
+            8'h88: cfg_rdata = irq_status_r;
+            8'h90: cfg_rdata = b1_crc;
+            8'h94: cfg_rdata = b2_crc;
+            8'h98: cfg_rdata = w2_crc;
+            8'h9C: cfg_rdata = {16'd0, load_ctrl_reject_count};
+            8'hA0: cfg_rdata = {w_reject_count, 16'd0};
             default: cfg_rdata = 32'd0;
         endcase
     end
@@ -526,13 +685,79 @@ module t_ran_accelerator #(
         .read_data(l1_read_sync)
     );
 
-    t_ran_sync_byte_rom #(
+    t_ran_sync_weight_ram #(
         .WIDTH(W_ROM_WORDS),
         .ADDR_W(RAM_ADDR_W)
-    ) u_w2_rom (
+    ) u_w2_ram (
         .clk(clk),
+        .we(w2_write_accept),
+        .waddr(w_addr),
+        .wdata(w_data),
         .addr(bridge_w_addr),
         .rdata(bridge_w_data)
+    );
+
+    t_ran_load_session #(
+        .ADDR_W(B_ADDR_W),
+        .COUNT_W(16),
+        .CRC_W(32)
+    ) u_load_bias1 (
+        .clk(clk), .rst_n(load_rst_n),
+        .base_addr(bias_offset_r),
+        .arm(b1_arm), .abort(b1_abort),
+        .crc_enable(load_arm_crc_en),
+        .expected_len(load_expected_len_r),
+        .expected_crc(load_expected_crc_r),
+        .write_en(l1_bias_we),
+        .write_addr(bias_addr),
+        .write_data(bias_data),
+        .active(b1_active), .done(b1_done),
+        .done_pulse(b1_done_pulse), .error(b1_error),
+        .error_pulse(b1_error_pulse), .ready(b1_ready),
+        .error_code(b1_error_code), .count(b1_count),
+        .crc_current(b1_crc), .expected_addr(), .last_addr()
+    );
+
+    t_ran_load_session #(
+        .ADDR_W(B_ADDR_W),
+        .COUNT_W(16),
+        .CRC_W(32)
+    ) u_load_bias2 (
+        .clk(clk), .rst_n(load_rst_n),
+        .base_addr(bias_offset_r),
+        .arm(b2_arm), .abort(b2_abort),
+        .crc_enable(load_arm_crc_en),
+        .expected_len(load_expected_len_r),
+        .expected_crc(load_expected_crc_r),
+        .write_en(l2_bias_we),
+        .write_addr(bias_addr),
+        .write_data(bias_data),
+        .active(b2_active), .done(b2_done),
+        .done_pulse(b2_done_pulse), .error(b2_error),
+        .error_pulse(b2_error_pulse), .ready(b2_ready),
+        .error_code(b2_error_code), .count(b2_count),
+        .crc_current(b2_crc), .expected_addr(), .last_addr()
+    );
+
+    t_ran_load_session #(
+        .ADDR_W(RAM_ADDR_W),
+        .COUNT_W(16),
+        .CRC_W(32)
+    ) u_load_w2 (
+        .clk(clk), .rst_n(load_rst_n),
+        .base_addr({RAM_ADDR_W{1'b0}}),
+        .arm(w2_arm), .abort(w2_abort),
+        .crc_enable(load_arm_crc_en),
+        .expected_len(load_expected_len_r),
+        .expected_crc(load_expected_crc_r),
+        .write_en(w2_write_accept),
+        .write_addr(w_addr),
+        .write_data(w_data),
+        .active(w2_active), .done(w2_done),
+        .done_pulse(w2_done_pulse), .error(w2_error),
+        .error_pulse(w2_error_pulse), .ready(w2_ready),
+        .error_code(w2_error_code), .count(w2_count),
+        .crc_current(w2_crc), .expected_addr(), .last_addr()
     );
 
     t_ran_output_to_x_bridge #(
