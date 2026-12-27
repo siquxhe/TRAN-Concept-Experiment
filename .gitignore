@@ -22,3 +22,11 @@ Thumbs.db
 *.lxt
 *.lxt2
 *.gtkw
+
+# C driver local build artifacts.
+*.exe
+*.o
+*.obj
+*.so
+*.dll
+*.dylib

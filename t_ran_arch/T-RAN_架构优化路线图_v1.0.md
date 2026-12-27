@@ -9,9 +9,10 @@
 ## 执行状态（2026-12-27）
 
 - **v1.2 最小主机闭环已完成**：bias1/bias2/W2 显式加载会话、长度/连续地址/CRC32、加载完成与错误状态、简单 IRQ 使能/W1C、W2 可写行为 RAM、首字节延迟和 valid/ready 外部 X 源、Python 主机事务计划，以及 poll/IRQ 回归。
-- v1.2 未完成项：真实 AXI/AXI-Stream/DMA 与 scatter-gather、burst/真实 DDR 时序、中断控制器、在线 VPI/UART/AXI-Lite 后端、最小 C 驱动、完整地址位图/ECC/安全启动、W1 预加载与运行时热更新。这些应进入 v1.2.1/v1.3 或板级集成阶段，不能把当前 JSON 事务模型表述为真实主机驱动。
-- 回归证据：`rtl_v1.0/results/release_closed_loop_results.json`、`rtl_v1.0/results/v11_hardening_results.json`、`rtl_v1.0/results/v12_host_results.json`；报告见 `rtl_v1.0/T-RAN_RTL实验报告_v1.1.md` 和 `rtl_v1.0/T-RAN_RTL实验报告_v1.2.md`。
-- 下一入口：优先补真实传输后端或 C 驱动，并把外部存储模型扩展为 burst/带宽/延迟参数；随后进入 v1.3 性能与存储层次分析。
+- **v1.2.1 C 驱动抽象已完成**：新增传输无关 C99 驱动、CRC/错误恢复 API、输出排空、poll/IRQ 等待和使用真实生成向量的 mock 单元测试；`python scripts/run_c_driver.py` 通过。
+- v1.2/v1.2.1 未完成项：真实 AXI/AXI-Stream/DMA 与 scatter-gather、burst/真实 DDR 时序、中断控制器、在线 VPI/UART/AXI-Lite 后端、Linux/UIO/IRQ fd 驱动、DMA 输出环形缓冲、完整地址位图/ECC/安全启动、W1 预加载与运行时热更新。这些应进入 v1.2.2/v1.3 或板级集成阶段，不能把 JSON 事务模型或 C mock 测试表述为真实板级驱动。
+- 回归证据：`rtl_v1.0/results/release_closed_loop_results.json`、`rtl_v1.0/results/v11_hardening_results.json`、`rtl_v1.0/results/v12_host_results.json`、`rtl_v1.0/results/c_driver_results.json`；报告见 `rtl_v1.0/T-RAN_RTL实验报告_v1.1.md`、`rtl_v1.0/T-RAN_RTL实验报告_v1.2.md` 和 `rtl_v1.0/T-RAN_C驱动与传输抽象_v1.2.1.md`。
+- 下一入口：优先实现真实传输后端（AXI-Lite/VPI/UART 之一）或 Linux/UIO 最小驱动，并补 DMA 输出环形缓冲；随后把外部存储模型扩展为 burst/带宽/延迟参数，进入 v1.3 性能与存储层次分析。
 
 ---
 
@@ -142,7 +143,9 @@ v2.0 目标器件实现：FPGA/ASIC 综合、时序、板级或物理验证
 
 **目标：**从独立仿真 IP 变成可由主机软件配置、加载、启动、中断和读取结果的加速器。
 
-> **2026-12-27 最小闭环状态：**已完成加载会话、CRC/地址/长度检查、加载与全局中断、W2 加载 RAM、外部 X 字节源首字节延迟模型、Python 事务计划，以及 poll/IRQ 测试。真实总线、DMA 描述符、scatter-gather、burst/DDR、C 驱动和在线传输后端未完成；当前退出标准应解释为“功能仿真中的主机事务闭环”，不是板级主机驱动完成。
+> **2026-12-27 最小闭环状态：**已完成加载会话、CRC/地址/长度检查、加载与全局中断、W2 加载 RAM、外部 X 字节源首字节延迟模型、Python 事务计划，以及 poll/IRQ 测试。
+>
+> **v1.2.1 软件驱动状态：**已增加传输无关 C99 驱动和 mock 单元测试，覆盖错误 CRC 恢复、模型加载、配置、启动、输出排空、poll/IRQ 完成与 Golden 比较。真实总线、DMA 描述符、scatter-gather、burst/DDR、Linux/UIO/IRQ fd 和在线传输后端仍未完成；当前退出标准应解释为“功能仿真中的主机事务闭环和 C 状态机测试”，不是板级主机驱动完成。
 
 ### 主要工作
 

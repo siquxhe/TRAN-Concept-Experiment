@@ -23,6 +23,7 @@ STEPS = [
     "run_release.py",
     "run_v11_hardening.py",
     "run_v12_host.py",
+    "run_c_driver.py",
     "prefetch_model.py",
     "run_yosys.py",
 ]
@@ -38,6 +39,7 @@ def main() -> int:
     print("\nALL_V10_CHECKS_PASS")
     print("ALL_V11_HARDENING_CHECKS_PASS")
     print("ALL_V12_HOST_CHECKS_PASS")
+    print("ALL_C_DRIVER_CHECKS_PASS")
     return 0
 
 
