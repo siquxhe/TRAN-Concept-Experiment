@@ -1,5 +1,5 @@
 /*
- * T-RAN v1.2.1 minimal host driver.
+ * T-RAN v1.2.2 minimal host driver.
  *
  * This is a transport-independent C99 driver for the functional RTL
  * register/load/output contract.  It does not contain a real AXI-Lite,

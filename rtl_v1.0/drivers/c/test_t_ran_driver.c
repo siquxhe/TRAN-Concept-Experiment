@@ -435,6 +435,152 @@ static int run_case(int use_irq, const uint8_t *bias1, size_t bias1_len,
     return failures;
 }
 
+typedef struct {
+    const uint8_t *data;
+    size_t len;
+    size_t idx;
+} ring_stream_t;
+
+static int ring_read32(void *ctx, uint32_t addr, uint32_t *value)
+{
+    (void)ctx;
+    (void)addr;
+    if (value == NULL) {
+        return T_RAN_E_PARAM;
+    }
+    *value = T_RAN_VERSION;
+    return T_RAN_OK;
+}
+
+static int ring_write32(void *ctx, uint32_t addr, uint32_t value)
+{
+    (void)ctx;
+    (void)addr;
+    (void)value;
+    return T_RAN_OK;
+}
+
+static int ring_write_load_byte(void *ctx, uint8_t target,
+                                uint32_t offset, uint8_t data)
+{
+    (void)ctx;
+    (void)target;
+    (void)offset;
+    (void)data;
+    return T_RAN_OK;
+}
+
+static int ring_recv_output(void *ctx, uint8_t *data, uint32_t timeout_ms)
+{
+    ring_stream_t *stream = (ring_stream_t *)ctx;
+    (void)timeout_ms;
+
+    if (data == NULL || stream == NULL) {
+        return T_RAN_E_PARAM;
+    }
+    if (stream->idx >= stream->len) {
+        return T_RAN_E_TIMEOUT;
+    }
+    *data = stream->data[stream->idx++];
+    return T_RAN_OK;
+}
+
+static void test_ring_primitives(void)
+{
+    enum { CAP = 4 };
+    uint8_t storage[CAP];
+    uint8_t out[CAP];
+    t_ran_ring_t ring;
+
+    CHECK(t_ran_ring_init(&ring, storage, CAP) == T_RAN_RING_OK);
+    CHECK(t_ran_ring_capacity(&ring) == CAP);
+    CHECK(t_ran_ring_used(&ring) == 0u);
+    CHECK(t_ran_ring_free(&ring) == CAP);
+
+    CHECK(t_ran_ring_push(&ring, 0x11) == T_RAN_RING_OK);
+    CHECK(t_ran_ring_push(&ring, 0x22) == T_RAN_RING_OK);
+    CHECK(t_ran_ring_push(&ring, 0x33) == T_RAN_RING_OK);
+    CHECK(t_ran_ring_used(&ring) == 3u);
+    CHECK(t_ran_ring_free(&ring) == 1u);
+
+    CHECK(t_ran_ring_pop(&ring, &out[0]) == T_RAN_RING_OK);
+    CHECK(out[0] == 0x11);
+    CHECK(t_ran_ring_push(&ring, 0x44) == T_RAN_RING_OK);
+    CHECK(t_ran_ring_push(&ring, 0x55) == T_RAN_RING_OK);
+    CHECK(t_ran_ring_used(&ring) == CAP);
+    CHECK(t_ran_ring_push(&ring, 0x66) == T_RAN_RING_FULL);
+
+    /* Force head/tail wrap and bulk-consume all logical bytes. */
+    CHECK(t_ran_ring_pop_buf(&ring, out, CAP) == CAP);
+    CHECK(out[0] == 0x22);
+    CHECK(out[1] == 0x33);
+    CHECK(out[2] == 0x44);
+    CHECK(out[3] == 0x55);
+    CHECK(t_ran_ring_used(&ring) == 0u);
+    CHECK(t_ran_ring_pop(&ring, &out[0]) == T_RAN_RING_EMPTY);
+
+    t_ran_ring_clear(&ring);
+    CHECK(t_ran_ring_used(&ring) == 0u);
+}
+
+static int run_output_ring_case(const uint8_t *expected, size_t expected_len)
+{
+    enum { RING_CAP = 4, CHUNK = 2 };
+    uint8_t storage[RING_CAP];
+    uint8_t assembled[64];
+    t_ran_ring_t ring;
+    ring_stream_t stream = { expected, expected_len, 0 };
+    t_ran_ops_t ops = {
+        .ctx = &stream,
+        .read32 = ring_read32,
+        .write32 = ring_write32,
+        .write_load_byte = ring_write_load_byte,
+        .recv_output = ring_recv_output,
+        .wait_irq = NULL
+    };
+    t_ran_t dev;
+    size_t received = 0u;
+    size_t consumed = 0u;
+    size_t drained;
+    int rc;
+
+    CHECK(expected_len <= sizeof(assembled));
+    CHECK(t_ran_ring_init(&ring, storage, RING_CAP) == T_RAN_RING_OK);
+    CHECK(t_ran_init(&dev, &ops) == T_RAN_OK);
+
+    while (received < expected_len) {
+        rc = t_ran_drain_output_to_ring(&dev, &ring, expected_len,
+                                       &received, 1000u);
+        if (rc == T_RAN_E_OVERFLOW) {
+            uint8_t chunk[CHUNK];
+            size_t n = t_ran_ring_pop_buf(&ring, chunk, CHUNK);
+            CHECK(n == CHUNK);
+            CHECK(consumed + n <= expected_len);
+            memcpy(assembled + consumed, chunk, n);
+            consumed += n;
+            continue;
+        }
+        CHECK(rc == T_RAN_OK);
+        break;
+    }
+
+    CHECK(received == expected_len);
+    CHECK(consumed + t_ran_ring_used(&ring) == expected_len);
+    {
+        size_t remaining = t_ran_ring_used(&ring);
+        drained = t_ran_ring_pop_buf(
+            &ring, assembled + consumed, remaining);
+        CHECK(drained == remaining);
+    }
+
+    if (memcmp(assembled, expected, expected_len) != 0) {
+        printf("FAIL ring assembled output mismatch\n");
+        ++failures;
+    }
+
+    return failures;
+}
+
 int main(int argc, char **argv)
 {
     const char *mem_dir = argc > 1 ? argv[1] : "generated/stream_multipage";
@@ -472,7 +618,11 @@ int main(int argc, char **argv)
     run_case(1, bias1, bias1_len, bias2, bias2_len,
              w2, w2_len, expected, expected_len);
 
+    test_ring_primitives();
+    run_output_ring_case(expected, expected_len);
+
     if (failures == 0) {
+        printf("C_RING_TEST_PASS capacity=4 slow_consumer_chunk=2\n");
         printf("C_DRIVER_TEST_PASS\n");
         return 0;
     }

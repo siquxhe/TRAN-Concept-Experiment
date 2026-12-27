@@ -1,57 +1,79 @@
-# T-RAN 主机输出环形缓冲 v1.2.2 实验报告
+# T-RAN 主机输出环形缓冲与慢消费者恢复 v1.2.2
 
-## 1. 目标
+## 1. 本版范围
 
-v1.2.1 已验证同步排空、CRC 恢复、轮询和中断等待，但真实主机集成还需要处理“硬件持续输出、消费者暂时来不及取走”的情况。v1.2.2 先实现一个可独立测试的主机软件字节环，以及“环满后暂停读取、消费者取出后从同一累计位置续传”的状态机。
+v1.2.2 是 v1.2.1 传输无关 C99 驱动的**主机软件队列扩展**，不修改 RTL，也不声称完成真实 DMA、Linux 驱动或板级验证。
 
-这一版本不声称已经实现 DMA、硬件 FIFO、scatter-gather 或 Linux 驱动。
+新增内容：
 
-## 2. 实现内容
+- `t_ran_ring_t`：固定容量、单生产者/单消费者的字节环；
+- `t_ran_ring_push()` / `t_ran_ring_pop()`：单字节入队、出队；
+- `t_ran_ring_pop_buf()`：批量弹出，并处理环回绕；
+- `t_ran_drain_output_to_ring()`：把 `recv_output()` 输出字节写入环；
+- 环满时返回 `T_RAN_E_OVERFLOW`，保留已接收计数，消费者弹出后可从同一位置续传；
+- 单元测试覆盖环回绕、批量消费、满环拒绝、空环拒绝和 4 字节环/2 字节慢消费者分块。
 
-新增：
+## 2. 为什么需要这一层
 
-- `drivers/c/t_ran_ring.h`
-- `drivers/c/t_ran_ring.c`
+当前功能 RTL 的输出侧是 valid/ready 字节流，没有内部 FIFO。若主机同步调用 `t_ran_drain_output()`，它必须持续接收直到预期长度；真实系统中输出可能由 DMA、中断线程或独立消费者处理，单线程同步排空不足以表达“生产者先入队、消费者稍后取走”的状态。
 
-字节环支持：
+v1.2.2 把这个软件边界显式化：
 
-- 初始化、清空、容量/已用/空闲查询；
-- 单字节 push/pop；
-- 批量 pop；
-- head/tail 回绕；
-- 空环、满环和非法参数返回码。
+```text
+T-RAN output stream
+        │ recv_output()
+        ▼
+t_ran_drain_output_to_ring()
+        │ push
+        ▼
+t_ran_ring_t（固定容量 SPSC 字节队列）
+        │ pop_buf()
+        ▼
+应用缓冲区 / DMA 完成回调 / 网络或文件写入
+```
 
-`t_ran_drain_output_to_ring()` 接收调用方维护的 `received` 累计值：
+当环满时，驱动不会在没有保存位置的情况下继续读取硬件字节。它返回：
 
-1. 若环已满，在调用后端 `recv_output()` 前返回 `T_RAN_E_OVERFLOW`，避免读取一个无处保存的字节；
-2. 后端返回一个输出字节后写入环；
-3. 每成功接收一个字节，`received` 加一；
-4. 消费者弹出并处理数据后，再次调用同一函数，从原累计位置继续。
+```c
+T_RAN_E_OVERFLOW
+```
 
-## 3. 测试向量
+并通过 `received` 累计值说明已经从输出流接收了多少字节。消费者弹出数据后，再次调用同一个函数即可继续；这避免了“环满后从当前字节重新开始”导致的重复或丢失。
 
-测试分为两部分。
+## 3. 典型用法
 
-### 3.1 环原语
+```c
+uint8_t ring_storage[256];
+uint8_t output[16];
+t_ran_ring_t ring;
+size_t received = 0;
+size_t consumed = 0;
 
-- 容量为 4 的环连续写入 4 字节；
-- 满环写入返回 `T_RAN_RING_FULL`；
-- 逐字节弹出顺序为 `1,2,3,4`；
-- 清空后可重新写入；
-- head/tail 回绕后批量弹出；
-- 空环 pop 和非法参数检查。
+t_ran_ring_init(&ring, ring_storage, sizeof(ring_storage));
 
-### 3.2 慢消费者恢复
+while (received < expected_len) {
+    int rc = t_ran_drain_output_to_ring(
+        &dev, &ring, expected_len, &received, 1000);
 
-使用真实生成的 16 字节输出：
+    if (rc == T_RAN_E_OVERFLOW) {
+        consumed += t_ran_ring_pop_buf(
+            &ring, output + consumed, t_ran_ring_used(&ring));
+        continue;
+    }
+    if (rc != T_RAN_OK) {
+        return rc;
+    }
+}
 
-- 环容量为 4；
-- 消费者每次只取 2 字节；
-- 环满时 drain 返回 `T_RAN_E_OVERFLOW`；
-- 每次消费者弹出 2 字节后继续 drain；
-- 最终重组出的 16 字节与 golden 完全一致。
+consumed += t_ran_ring_pop_buf(
+    &ring, output + consumed, t_ran_ring_used(&ring));
+```
 
-关键输出为：
+`received` 是跨多次调用的输入/输出累计值；首次调用前必须初始化为 0。`consumed` 由应用维护，用于把弹出的字节放到最终连续输出缓冲区。
+
+## 4. 测试结果
+
+在 Linux 云主机使用 GCC 11.4.0、C11、`-Wall -Wextra -Werror` 编译并运行：
 
 ```text
 C_DRIVER vectors bias1=56 bias2=32 w2=1024 out=16
@@ -60,41 +82,36 @@ C_DRIVER_TEST_PASS
 ALL_C_DRIVER_CHECKS_PASS
 ```
 
-结果已写入 `results/c_driver_results.json`。
+机器可读证据：`results/c_driver_results.json`。
 
-## 4. 与硬件 DMA 的区别
+测试包含：
 
-当前环是主机内存中的 SPSC 字节队列。它能验证应用层的慢消费者、背压和断点续传逻辑，但不包含：
+1. 真实生成向量 `bias1=56`、`bias2=32`、`w2=1024`、输出 `16` 字节；
+2. 错误 CRC 恢复、模型加载、poll/IRQ 完成路径；
+3. 字节环 push/pop、满环、空环、head/tail 回绕和批量弹出；
+4. 容量 4 的环在消费者每次只取 2 字节时反复进入 `T_RAN_E_OVERFLOW`，最终重组出完整 16 字节。
 
-- 硬件 DMA 描述符；
-- 描述符所有权和完成位；
-- scatter-gather 链表；
-- cache clean/invalidate；
-- 中断聚合和完成队列；
-- 真实 AXI-Stream 背压；
-- 多生产者/多消费者并发；
-- 锁或无锁内存屏障。
+本次只修改 C 驱动、测试、runner 和文档；未修改 Verilog，因此 RTL 功能结果仍沿用 v1.2/v1.2.1 的回归证据。云主机当前没有 Icarus Verilog，未在该环境重跑 RTL 全量回归。
 
-RTL 当前也没有内部输出 FIFO。因此，如果硬件输出在主机环满时仍持续有效，需要真实 AXI-Stream 反压、内部 FIFO、DMA 或中断节流来保证不丢字节；这些属于下一阶段的硬件/传输集成。
+## 5. 明确边界
 
-## 5. 环境与复现
+`t_ran_ring_t` 是**主机软件字节队列**，不是硬件 DMA 描述符环。它不包含：
 
-本版本在 Linux 云环境使用 GCC 11.4.0、Python 3.12 运行：
+- DMA 描述符所有权、完成位、中断聚合或描述符链式/scatter-gather；
+- 物理地址映射、cache clean/invalidate/flush；
+- 缓冲区对齐、内存屏障或 DMA 一致性；
+- AXI-Stream 到内存的硬件流式传输；
+- Linux 字符设备、UIO、IRQ fd、epoll 或真实板级中断；
+- 真实输出反压时序、总线延迟、带宽或 DDR 行为。
 
-```bash
-cd rtl_v1.0
-python3 scripts/run_c_driver.py
-```
+因此，`C_RING_TEST_PASS` 只证明 C 队列和慢消费者恢复状态机在进程内 mock 下通过。它不能表述为 DMA 驱动、FPGA 上板、AXI-Stream 后端或真实硬件输出缓冲已完成。
 
-该环境没有 Icarus Verilog/Yosys，因此本轮没有重跑 RTL 全量回归。本轮只修改 C 驱动、测试、runner、结果 JSON 和文档；RTL 功能证据仍沿用 v1.2/v1.2.1 已通过的结果。
+## 6. 下一阶段入口
 
-## 6. 边界与下一步
+v1.2.3 建议做以下之一：
 
-v1.2.2 的结论是：**主机软件环和慢消费者续传状态机在 mock 后端上通过。** 它不是真实 DMA 或 Linux 驱动验收。
+1. **VPI/进程传输后端**：让 C 驱动通过 VPI、socket 或文件管道连接 Icarus 仿真器，验证真实 `valid/ready` 输出字节流与主机环的协同；
+2. **DMA 描述符模型**：在主机侧增加描述符环、buffer ownership、完成索引和 scatter-gather 数据结构，并用模拟 DMA 生产者/消费者验证；
+3. **Linux/UIO 最小后端**：在有对应板级或虚拟设备环境时实现寄存器映射、IRQ fd 和输出接收线程。
 
-下一入口可以是：
-
-1. 增加 VPI 或进程间传输后端，让同一 C 驱动连接真实仿真器；
-2. 设计最小 DMA 描述符模型和硬件完成状态；
-3. 若有目标板，再实现 UIO/字符设备、IRQ fd、cache 维护和长时间压力测试；
-4. 为 RTL 增加可配置输出 FIFO 和反压计数，与主机环共同构成端到端流控模型。
+在没有真实总线和硬件 DMA 模型前，不建议把软件环直接命名为“DMA ring”或宣称已完成 DMA 闭环。
