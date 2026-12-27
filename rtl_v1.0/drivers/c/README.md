@@ -1,15 +1,19 @@
-# T-RAN C 主机驱动 v1.2.2
+# T-RAN C 主机驱动 v1.2.3
 
 这是与 T-RAN RTL v1.2 寄存器/加载/输出契约对应的**传输无关 C99 驱动**。它只依赖一组后端函数，不绑定具体总线、操作系统、VPI 或 DMA。
 
 v1.2.2 增加主机侧单生产者/单消费者字节环，以及“输出流排空到环、环满后由消费者弹出并续传”的慢消费者恢复测试。
+
+v1.2.3 增加主机侧 DMA 描述符环模型、描述符所有权/完成回收、环满背压和模拟字节源超时恢复测试。它不是真实 DMA 控制器或 Linux DMA 驱动。
 
 ## 文件
 
 - `t_ran_driver.h`：寄存器、错误码、配置结构、后端接口和驱动 API。
 - `t_ran_driver.c`：CRC32、加载会话、配置、启动、输出排空、轮询、IRQ 等待和输出到字节环。
 - `t_ran_ring.h` / `t_ran_ring.c`：固定容量 SPSC 字节环、回绕和批量弹出。
+- `t_ran_dma.h` / `t_ran_dma.c`：DMA 描述符环、所有权、完成回收和模拟 DMA 引擎。
 - `test_t_ran_driver.c`：使用确定性内存模型、模拟输出流、字节环和慢消费者场景的主机侧单元测试。
+- `test_t_ran_dma.c`：描述符回绕、满环、回收、背压和超时续传测试。
 
 ## 编译测试
 
@@ -28,6 +32,13 @@ gcc -std=c11 -Wall -Wextra -Werror -Idrivers/c `
   -o results/c_driver_test.exe
 
 .\results\c_driver_test.exe generated/stream_multipage
+
+gcc -std=c11 -Wall -Wextra -Werror -Idrivers/c `
+  drivers/c/t_ran_dma.c `
+  drivers/c/test_t_ran_dma.c `
+  -o results/c_dma_test.exe
+
+.\results\c_dma_test.exe
 ```
 
 预期输出：
@@ -36,6 +47,7 @@ gcc -std=c11 -Wall -Wextra -Werror -Idrivers/c `
 C_DRIVER vectors bias1=56 bias2=32 w2=1024 out=16
 C_RING_TEST_PASS capacity=4 slow_consumer_chunk=2
 C_DRIVER_TEST_PASS
+C_DMA_TEST_PASS capacity=4 chunk=4 descriptors=4
 ALL_C_DRIVER_CHECKS_PASS
 ```
 
@@ -120,6 +132,39 @@ consumed += t_ran_ring_pop_buf(
 
 这里的环是**主机软件队列模型**，不是硬件 DMA 描述符环：它没有描述符所有权、cache flush/invalidate、scatter-gather、传输完成中断或 DMA 地址翻译。真实 DMA 后端仍需单独实现并验证。
 
+## DMA 描述符模型
+
+v1.2.3 另提供 `t_ran_dma_ring_t` 和模拟 DMA 引擎。主机提交的每个描述符包含缓冲区、容量、请求长度、已传输长度、状态、控制位、所有权和仿真地址；DMA 完成后，主机必须按完成顺序 peek 并 reclaim。
+
+```c
+t_ran_dma_desc_t descriptors[4];
+uint8_t buffers[4][4];
+t_ran_dma_ring_t ring;
+t_ran_dma_engine_t engine;
+
+t_ran_dma_ring_init(&ring, descriptors, 4);
+t_ran_dma_engine_init(&engine, &ring, byte_source, &source);
+
+for (int i = 0; i < 4; ++i) {
+    t_ran_dma_ring_submit(
+        &ring, buffers[i], sizeof(buffers[i]), 4,
+        T_RAN_DMA_CTRL_IRQ);
+}
+
+size_t copied = 0;
+t_ran_dma_engine_run(&engine, 16, &copied);
+
+t_ran_dma_desc_t *desc = NULL;
+while (t_ran_dma_ring_peek_completed(&ring, &desc) == T_RAN_DMA_OK) {
+    /* 检查 desc->transferred 和缓冲区；随后回收描述符。 */
+    t_ran_dma_ring_reclaim(&ring);
+}
+```
+
+描述符环满时提交返回 `T_RAN_DMA_E_FULL`；主机回收已完成描述符后才能继续提交。字节源超时时，引擎保留当前描述符的 `transferred` 偏移，源恢复后继续传输。
+
+该模型仍不是真实 DMA：没有硬件描述符格式、scatter-gather 链表、IOMMU/地址翻译、cache 维护、DMA 一致性、真实中断聚合或 Linux DMA API。
+
 ## 错误恢复
 
 CRC、地址、长度或 abort 错误会进入会话错误和全局错误保持。主机需要：
@@ -137,7 +182,7 @@ CRC、地址、长度或 abort 错误会进入会话错误和全局错误保持�
 
 - AXI-Lite/APB/UBB 等寄存器传输；
 - bias/W 加载窗口或独立字节端口；
-- AXI-Stream/DMA 输出接收、硬件描述符环和 scatter-gather；当前 `t_ran_ring_t` 只覆盖主机软件字节队列；
+- AXI-Stream/DMA 输出接收、真实硬件描述符格式和 scatter-gather；v1.2.2 的 `t_ran_ring_t` 是软件字节队列，v1.2.3 的 `t_ran_dma_ring_t` 是模拟描述符状态机，均不是真实 DMA 控制器；
 - IRQ fd/epoll、中断控制器或 UIO 映射；
 - 超时、总线错误、复位和电源管理；
 - 针对真实传输的 VPI、FPGA 或板级测试。
