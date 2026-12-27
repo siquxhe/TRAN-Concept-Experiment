@@ -196,7 +196,7 @@ module t_ran_accelerator (
 1. 版本寄存器；
 2. `in1=0` 返回 `ERR_INVALID_DIM`；
 3. `in2=16` 与 `out1=40` 不匹配，返回 `ERR_DIM_MISMATCH`；
-4. 合法配置但 bias 越界，返回 `ERR_BIAS_RANGE`；
+4. 合法维度但 bias 越界，返回 `ERR_BIAS_RANGE`；
 5. 合法配置但不送输入，全局超时返回 `ERR_TIMEOUT`；
 6. 软复位恢复错误状态和计数器；
 7. 重新加载 bias/W，输入完整字节流；
