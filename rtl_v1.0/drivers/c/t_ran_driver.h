@@ -17,11 +17,14 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "t_ran_ring.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 #define T_RAN_VERSION 0x00010200u
+#define T_RAN_DRIVER_VERSION "v1.2.2"
 
 #define T_RAN_REG_VERSION       0x00u
 #define T_RAN_REG_CONTROL       0x04u
@@ -107,7 +110,8 @@ typedef enum {
     T_RAN_E_ABORT = -8,
     T_RAN_E_NOT_READY = -9,
     T_RAN_E_UNSUPPORTED = -10,
-    T_RAN_E_PROTOCOL = -11
+    T_RAN_E_PROTOCOL = -11,
+    T_RAN_E_OVERFLOW = -12
 } t_ran_status_t;
 
 typedef enum {
@@ -195,6 +199,19 @@ int t_ran_load_model(t_ran_t *dev,
 int t_ran_start(t_ran_t *dev);
 int t_ran_drain_output(t_ran_t *dev, uint8_t *out, size_t expected_len,
                        uint32_t timeout_ms);
+
+/*
+ * Drain stream bytes into a caller-owned byte ring.
+ *
+ * *received is an in/out accumulator and must be initialized to 0 on the
+ * first call.  If the ring becomes full, the function returns
+ * T_RAN_E_OVERFLOW without consuming another stream byte; the application
+ * must consume the ring and call again with the same accumulated value.
+ */
+int t_ran_drain_output_to_ring(t_ran_t *dev, t_ran_ring_t *ring,
+                               size_t expected_len, size_t *received,
+                               uint32_t timeout_ms);
+
 int t_ran_wait_done_poll(t_ran_t *dev, uint32_t max_polls);
 int t_ran_wait_done_irq(t_ran_t *dev, uint32_t timeout_ms);
 

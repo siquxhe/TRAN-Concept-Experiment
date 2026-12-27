@@ -313,6 +313,47 @@ int t_ran_drain_output(t_ran_t *dev, uint8_t *out, size_t expected_len,
     return T_RAN_OK;
 }
 
+int t_ran_drain_output_to_ring(t_ran_t *dev, t_ran_ring_t *ring,
+                               size_t expected_len, size_t *received,
+                               uint32_t timeout_ms)
+{
+    int rc;
+
+    if (dev == NULL || ring == NULL || received == NULL ||
+        expected_len == 0u) {
+        return T_RAN_E_PARAM;
+    }
+    if (dev->ops == NULL || dev->ops->recv_output == NULL) {
+        return T_RAN_E_UNSUPPORTED;
+    }
+    if (*received > expected_len) {
+        return T_RAN_E_PARAM;
+    }
+
+    while (*received < expected_len) {
+        uint8_t byte;
+
+        if (t_ran_ring_free(ring) == 0u) {
+            return T_RAN_E_OVERFLOW;
+        }
+
+        rc = dev->ops->recv_output(dev->ctx, &byte, timeout_ms);
+        if (rc != T_RAN_OK) {
+            return rc;
+        }
+
+        rc = t_ran_ring_push(ring, byte);
+        if (rc != T_RAN_RING_OK) {
+            /* The free-space check above makes this unreachable for a
+             * single producer, but keep the contract explicit. */
+            return T_RAN_E_OVERFLOW;
+        }
+        (*received)++;
+    }
+
+    return T_RAN_OK;
+}
+
 static int completion_from_status(t_ran_t *dev, uint32_t status)
 {
     if ((status & T_RAN_STATUS_ERROR) != 0u) {
@@ -384,6 +425,7 @@ const char *t_ran_strerror(int status)
     case T_RAN_E_NOT_READY: return "model not ready";
     case T_RAN_E_UNSUPPORTED: return "unsupported operation";
     case T_RAN_E_PROTOCOL: return "protocol error";
+    case T_RAN_E_OVERFLOW: return "output ring full";
     default: return "unknown T-RAN driver error";
     }
 }
