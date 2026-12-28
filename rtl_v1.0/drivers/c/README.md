@@ -1,4 +1,4 @@
-# T-RAN C 主机驱动 v1.2.4
+# T-RAN C 主机驱动 v1.2.5
 
 这是与 T-RAN RTL v1.2 寄存器/加载/输出契约对应的**传输无关 C99 驱动**。它只依赖一组后端函数，不绑定具体总线、操作系统、VPI 或 DMA。
 
@@ -7,6 +7,8 @@ v1.2.2 增加主机侧单生产者/单消费者字节环，以及“输出流排
 v1.2.3 增加主机侧 DMA 描述符环模型、描述符所有权/完成回收、环满背压和模拟字节源超时恢复测试。
 
 v1.2.4 增加软件 scatter-gather 描述符链、非连续缓冲区、链回绕、提交前校验、跨段超时续传和段错误停止测试。它不是真实硬件 SG DMA 控制器或 Linux DMA 驱动。
+
+v1.2.5 增加源错误或主机 abort 后的软件链恢复流程：按序回收完成/错误段、取消未启动段、根据失败段已传输前缀构造剩余重试链，并验证非法恢复状态不会产生半恢复。它不是真实硬件 DMA abort/reset 或 Linux DMA 错误恢复驱动。
 
 ## 文件
 
@@ -17,6 +19,7 @@ v1.2.4 增加软件 scatter-gather 描述符链、非连续缓冲区、链回绕
 - `test_t_ran_driver.c`：使用确定性内存模型、模拟输出流、字节环和慢消费者场景的主机侧单元测试。
 - `test_t_ran_dma.c`：描述符回绕、满环、回收、背压和超时续传测试。
 - `test_t_ran_sg.c`：非连续缓冲区、链回绕、提交校验、跨段超时和段错误停止测试。
+- `test_t_ran_recovery.c`：源错误、部分传输 abort、剩余段重试和非法恢复状态测试。
 
 ## 编译测试
 
@@ -49,6 +52,13 @@ gcc -std=c11 -Wall -Wextra -Werror -Idrivers/c `
   -o results/c_sg_test.exe
 
 .\results\c_sg_test.exe
+
+gcc -std=c11 -Wall -Wextra -Werror -Idrivers/c `
+  drivers/c/t_ran_dma.c `
+  drivers/c/test_t_ran_recovery.c `
+  -o results/c_recovery_test.exe
+
+.\results\c_recovery_test.exe
 ```
 
 预期输出：
@@ -59,6 +69,7 @@ C_RING_TEST_PASS capacity=4 slow_consumer_chunk=2
 C_DRIVER_TEST_PASS
 C_DMA_TEST_PASS capacity=4 chunk=4 descriptors=4
 C_SG_TEST_PASS segments=3 bytes=9
+C_RECOVERY_TEST_PASS source_error=1 partial_abort=1 remainder=1
 ALL_C_DRIVER_CHECKS_PASS
 ```
 
@@ -196,9 +207,38 @@ t_ran_dma_ring_submit_chain(
 
 提交前会校验所有段和环容量，失败时不修改描述符。当前模型把 `T_RAN_DMA_CTRL_IRQ` 只放在最后一段；这是简化的链完成策略，不代表真实硬件的中断合并或每段中断行为。
 
-源超时会保留当前段的 `transferred`；源错误会把当前段标记为 `ERROR` 并停止模拟引擎，后续段保持未传输。错误后的 abort/reset/重提交策略仍需在真实驱动或专门的恢复状态机中实现。
+源超时会保留当前段的 `transferred`；源错误会把当前段标记为 `ERROR` 并停止模拟引擎，后续段保持未传输。错误后的 abort/reset/重提交策略由 v1.2.5 的软件恢复协调器处理。
 
 该 SG 链不是硬件 scatter-gather：`next` 是软件环索引而非硬件链表地址，也没有 IOMMU、物理地址映射、cache 维护、`dma_map_sg()`、硬件描述符预取或真实 DMA 中断。
+
+## 链错误后的软件恢复
+
+v1.2.5 提供 `t_ran_dma_recover_failed_chain()`。它要求模拟引擎已经进入错误状态，并按以下顺序工作：
+
+1. 扫描已完成描述符，定位唯一错误段及其 `transferred`；
+2. 按完成顺序回收所有 `DONE/ERROR` 描述符；
+3. 取消尚未启动的后续段；
+4. 从失败段的已传输偏移构造剩余 SG 数组；
+5. 清除模拟引擎错误状态，由上层提交重试链。
+
+```c
+t_ran_dma_sg_entry_t retry[3];
+t_ran_dma_recovery_info_t info;
+
+int rc = t_ran_dma_recover_failed_chain(
+    &ring, &engine, entries, 3,
+    retry, 3, &info);
+
+if (rc == T_RAN_DMA_OK) {
+    t_ran_dma_ring_submit_chain(
+        &ring, retry, info.retry_segments,
+        T_RAN_DMA_CTRL_IRQ);
+}
+```
+
+如果失败段是在部分传输后由主机中止，应先调用 `t_ran_dma_engine_abort_current()`，再执行恢复。若失败段的 `transferred` 已等于请求长度，重试构造会跳过该段。
+
+该流程只演示主机软件的重试策略。真实硬件仍需处理在途 DMA burst、总线错误、不可恢复错误、硬件 reset、cache 一致性、描述符所有权、重试次数上限和中断聚合；不能把它视为真实 DMA abort/reset 驱动。
 
 ## 错误恢复
 
@@ -217,9 +257,9 @@ CRC、地址、长度或 abort 错误会进入会话错误和全局错误保持�
 
 - AXI-Lite/APB/UBB 等寄存器传输；
 - bias/W 加载窗口或独立字节端口；
-- AXI-Stream/DMA 输出接收、真实硬件描述符格式和硬件 scatter-gather；v1.2.2 的 `t_ran_ring_t` 是软件字节队列，v1.2.3 的 `t_ran_dma_ring_t` 是模拟描述符状态机，v1.2.4 的链是软件 SG 索引模型，均不是真实 DMA 控制器或硬件 SG 引擎；
+- AXI-Stream/DMA 输出接收、真实硬件描述符格式和硬件 scatter-gather；v1.2.2 的 `t_ran_ring_t` 是软件字节队列，v1.2.3 的 `t_ran_dma_ring_t` 是模拟描述符状态机，v1.2.4 的链是软件 SG 索引模型，v1.2.5 的恢复是软件重试策略，均不是真实 DMA 控制器、硬件 SG 引擎或硬件 abort/reset；
 - IRQ fd/epoll、中断控制器或 UIO 映射；
-- 超时、总线错误、DMA abort/reset、链错误恢复和电源管理；
+- 超时、总线错误、硬件 DMA abort/reset、不可恢复错误分类、重试预算和电源管理；
 - 针对真实传输的 VPI、FPGA 或板级测试。
 
-因此，`C_DRIVER_TEST_PASS`、`C_DMA_TEST_PASS` 和 `C_SG_TEST_PASS` 只证明 C 状态机、事务序列和软件链模型在主机 mock 下通过，不代表已经完成 Linux 驱动、AXI/硬件 DMA/SG 或上板验证。
+因此，`C_DRIVER_TEST_PASS`、`C_DMA_TEST_PASS`、`C_SG_TEST_PASS` 和 `C_RECOVERY_TEST_PASS` 只证明 C 状态机、事务序列、软件链模型和软件恢复策略在主机 mock 下通过，不代表已经完成 Linux 驱动、AXI/硬件 DMA/SG、硬件错误恢复或上板验证。
