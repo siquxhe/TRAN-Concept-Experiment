@@ -56,6 +56,17 @@ TARGETS = [
         "pass_markers": ["C_SG_TEST_PASS"],
         "fail_markers": ["C_SG_TEST_FAIL"],
     },
+    {
+        "name": "recovery",
+        "exe": f"c_recovery_test{EXE_SUFFIX}",
+        "sources": [
+            DRIVER_DIR / "t_ran_dma.c",
+            DRIVER_DIR / "test_t_ran_recovery.c",
+        ],
+        "args": [],
+        "pass_markers": ["C_RECOVERY_TEST_PASS"],
+        "fail_markers": ["C_RECOVERY_TEST_FAIL"],
+    },
 ]
 
 
@@ -152,13 +163,14 @@ def main() -> int:
         all_passed = all_passed and result["passed"]
 
     payload = {
-        "version": "v1.2.4",
+        "version": "v1.2.5",
         "passed": all_passed,
         "compiler": compiler_version,
         "output": "\n".join(combined_output),
         "driver": target_results[0],
         "dma": target_results[1],
         "sg": target_results[2],
+        "recovery": target_results[3],
         "coverage": [
             "wrong CRC recovery",
             "bias1/bias2/W2 session load",
@@ -169,14 +181,15 @@ def main() -> int:
             "slow-consumer ring full and resume",
             "DMA descriptor ownership and completion ordering",
             "DMA ring wrap, reclaim, backpressure, and source timeout resume",
-            "scatter-gather chain linkage, noncontiguous buffers, wrap, "
-            "validation, timeout resume, and segment error stop",
+            "scatter-gather chain linkage, noncontiguous buffers, wrap, validation, timeout resume, and segment error stop",
+            "software chain recovery after source error or host abort, partial-segment remainder retry, canceled unstarted segments, and invalid recovery state rejection",
         ],
         "boundary": (
             "Host-side mock backend, software byte ring, simulated DMA "
-            "descriptor ring, and software scatter-gather chain model only; "
-            "not a VPI, AXI-Lite, AXI-Stream, real DMA controller, hardware "
-            "scatter-gather engine, cache-coherent Linux DMA, UART, or Linux "
+            "descriptor ring, software scatter-gather chain model, and "
+            "software recovery policy only; not a VPI, AXI-Lite, "
+            "AXI-Stream, real DMA controller, hardware scatter-gather engine, "
+            "hardware abort/reset, cache-coherent Linux DMA, UART, or Linux "
             "IRQ backend test."
         ),
     }
