@@ -30,6 +30,8 @@ int t_ran_dma_ring_init(t_ran_dma_ring_t *ring,
         descriptors[i].status = 0u;
         descriptors[i].control = 0u;
         descriptors[i].owner = T_RAN_DMA_OWNER_HOST;
+        descriptors[i].next = T_RAN_DMA_CHAIN_END;
+        descriptors[i].segment_index = 0u;
     }
 
     return T_RAN_DMA_OK;
@@ -50,6 +52,8 @@ void t_ran_dma_ring_clear(t_ran_dma_ring_t *ring)
         ring->descriptors[i].status = 0u;
         ring->descriptors[i].control = 0u;
         ring->descriptors[i].owner = T_RAN_DMA_OWNER_HOST;
+        ring->descriptors[i].next = T_RAN_DMA_CHAIN_END;
+        ring->descriptors[i].segment_index = 0u;
     }
 
     ring->head = 0u;
@@ -114,12 +118,101 @@ int t_ran_dma_ring_submit(t_ran_dma_ring_t *ring,
     desc->status = 0u;
     desc->control = control;
     desc->owner = T_RAN_DMA_OWNER_HW;
+    desc->next = T_RAN_DMA_CHAIN_END;
+    desc->segment_index = 0u;
 
     ring->tail++;
     if (ring->tail == ring->capacity) {
         ring->tail = 0u;
     }
     ring->pending++;
+
+    return T_RAN_DMA_OK;
+}
+
+size_t t_ran_dma_sg_total_length(const t_ran_dma_sg_entry_t *entries,
+                                 size_t count)
+{
+    size_t total = 0u;
+
+    if (entries == NULL || count == 0u) {
+        return 0u;
+    }
+
+    for (size_t i = 0; i < count; ++i) {
+        total += entries[i].length;
+    }
+    return total;
+}
+
+int t_ran_dma_ring_submit_chain(t_ran_dma_ring_t *ring,
+                                const t_ran_dma_sg_entry_t *entries,
+                                size_t count,
+                                uint32_t control)
+{
+    size_t first;
+    size_t i;
+
+    if (ring == NULL || ring->descriptors == NULL || entries == NULL ||
+        count == 0u || count > UINT32_MAX) {
+        return T_RAN_DMA_E_PARAM;
+    }
+    if (ring->pending > ring->capacity ||
+        ring->capacity - ring->pending < count) {
+        return T_RAN_DMA_E_FULL;
+    }
+
+    first = ring->tail;
+
+    /* Validate the complete chain before mutating any descriptor. */
+    for (i = 0; i < count; ++i) {
+        size_t index = (first + i) % ring->capacity;
+        t_ran_dma_desc_t *desc = &ring->descriptors[index];
+
+        if (entries[i].buffer == NULL || entries[i].capacity == 0u ||
+            entries[i].length == 0u ||
+            entries[i].length > entries[i].capacity) {
+            return T_RAN_DMA_E_PARAM;
+        }
+        if (desc->owner != T_RAN_DMA_OWNER_HOST ||
+            (desc->status &
+             (T_RAN_DMA_DESC_DONE | T_RAN_DMA_DESC_ERROR)) != 0u) {
+            return T_RAN_DMA_E_NOT_READY;
+        }
+    }
+
+    for (i = 0; i < count; ++i) {
+        size_t index = (first + i) % ring->capacity;
+        t_ran_dma_desc_t *desc = &ring->descriptors[index];
+        uint32_t segment_control = T_RAN_DMA_CTRL_SG;
+
+        desc->dma_address = (uintptr_t)entries[i].buffer;
+        desc->host_buffer = entries[i].buffer;
+        desc->capacity = entries[i].capacity;
+        desc->length = entries[i].length;
+        desc->transferred = 0u;
+        desc->status = 0u;
+        desc->owner = T_RAN_DMA_OWNER_HW;
+        desc->segment_index = (uint32_t)i;
+
+        if (i + 1u < count) {
+            desc->next = (first + i + 1u) % ring->capacity;
+        } else {
+            desc->next = T_RAN_DMA_CHAIN_END;
+            /*
+             * The simulated chain reports completion on the final segment.
+             * Real hardware may instead produce per-descriptor interrupts or
+             * coalesce interrupts according to its own descriptor format.
+             */
+            if ((control & T_RAN_DMA_CTRL_IRQ) != 0u) {
+                segment_control |= T_RAN_DMA_CTRL_IRQ;
+            }
+        }
+        desc->control = segment_control;
+    }
+
+    ring->tail = (ring->tail + count) % ring->capacity;
+    ring->pending += count;
 
     return T_RAN_DMA_OK;
 }
@@ -312,6 +405,7 @@ const char *t_ran_dma_strerror(int status)
     case T_RAN_DMA_E_NOT_READY: return "DMA descriptor not ready";
     case T_RAN_DMA_E_SOURCE: return "DMA source error";
     case T_RAN_DMA_E_TIMEOUT: return "DMA source timeout";
+    case T_RAN_DMA_E_CHAIN: return "invalid scatter-gather descriptor chain";
     default: return "unknown DMA error";
     }
 }

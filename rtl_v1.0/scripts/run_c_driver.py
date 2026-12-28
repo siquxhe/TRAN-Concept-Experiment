@@ -45,6 +45,17 @@ TARGETS = [
         "pass_markers": ["C_DMA_TEST_PASS"],
         "fail_markers": ["C_DMA_TEST_FAIL"],
     },
+    {
+        "name": "sg",
+        "exe": f"c_sg_test{EXE_SUFFIX}",
+        "sources": [
+            DRIVER_DIR / "t_ran_dma.c",
+            DRIVER_DIR / "test_t_ran_sg.c",
+        ],
+        "args": [],
+        "pass_markers": ["C_SG_TEST_PASS"],
+        "fail_markers": ["C_SG_TEST_FAIL"],
+    },
 ]
 
 
@@ -141,12 +152,13 @@ def main() -> int:
         all_passed = all_passed and result["passed"]
 
     payload = {
-        "version": "v1.2.3",
+        "version": "v1.2.4",
         "passed": all_passed,
         "compiler": compiler_version,
         "output": "\n".join(combined_output),
         "driver": target_results[0],
         "dma": target_results[1],
+        "sg": target_results[2],
         "coverage": [
             "wrong CRC recovery",
             "bias1/bias2/W2 session load",
@@ -157,12 +169,15 @@ def main() -> int:
             "slow-consumer ring full and resume",
             "DMA descriptor ownership and completion ordering",
             "DMA ring wrap, reclaim, backpressure, and source timeout resume",
+            "scatter-gather chain linkage, noncontiguous buffers, wrap, "
+            "validation, timeout resume, and segment error stop",
         ],
         "boundary": (
-            "Host-side mock backend, software byte ring, and simulated DMA "
-            "descriptor model only; not a VPI, AXI-Lite, AXI-Stream, real DMA "
-            "controller, scatter-gather, cache-coherent Linux DMA, UART, or "
-            "Linux IRQ backend test."
+            "Host-side mock backend, software byte ring, simulated DMA "
+            "descriptor ring, and software scatter-gather chain model only; "
+            "not a VPI, AXI-Lite, AXI-Stream, real DMA controller, hardware "
+            "scatter-gather engine, cache-coherent Linux DMA, UART, or Linux "
+            "IRQ backend test."
         ),
     }
 

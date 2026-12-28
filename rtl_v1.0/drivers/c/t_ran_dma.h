@@ -1,11 +1,11 @@
 /*
- * T-RAN v1.2.3 host-side DMA descriptor-ring model.
+ * T-RAN v1.2.4 host-side DMA descriptor-ring and scatter-gather chain model.
  *
  * This is a functional software model of a descriptor-based output DMA path.
  * It validates descriptor ownership, completion/reclaim ordering, ring wrap,
- * backpressure, and byte-source resume semantics.  It is not a real DMA engine,
- * hardware descriptor format, scatter-gather implementation, cache-maintenance
- * layer, or Linux DMA driver.
+ * backpressure, byte-source resume, chained buffers, and segment errors.
+ * It is not a real DMA engine, hardware descriptor format, hardware
+ * scatter-gather implementation, cache-maintenance layer, or Linux DMA driver.
  */
 #ifndef T_RAN_DMA_H
 #define T_RAN_DMA_H
@@ -23,9 +23,12 @@ extern "C" {
 #define T_RAN_DMA_DESC_DONE   0x00000001u
 #define T_RAN_DMA_DESC_ERROR  0x00000002u
 #define T_RAN_DMA_CTRL_IRQ    0x00000001u
+#define T_RAN_DMA_CTRL_SG     0x00000002u
 
 #define T_RAN_DMA_IRQ_COMPLETE 0x00000001u
 #define T_RAN_DMA_IRQ_ERROR    0x00000002u
+
+#define T_RAN_DMA_CHAIN_END ((size_t)-1)
 
 typedef enum {
     T_RAN_DMA_OK = 0,
@@ -34,7 +37,8 @@ typedef enum {
     T_RAN_DMA_E_EMPTY = -3,
     T_RAN_DMA_E_NOT_READY = -4,
     T_RAN_DMA_E_SOURCE = -5,
-    T_RAN_DMA_E_TIMEOUT = -6
+    T_RAN_DMA_E_TIMEOUT = -6,
+    T_RAN_DMA_E_CHAIN = -7
 } t_ran_dma_status_t;
 
 typedef struct {
@@ -50,7 +54,21 @@ typedef struct {
     uint32_t status;
     uint32_t control;
     uint32_t owner;
+
+    /*
+     * Software chain linkage.  T_RAN_DMA_CHAIN_END marks the final segment.
+     * Real hardware may use a different physical descriptor layout and may
+     * prefetch descriptors; this field is not a register definition.
+     */
+    size_t next;
+    uint32_t segment_index;
 } t_ran_dma_desc_t;
+
+typedef struct {
+    void *buffer;
+    uint32_t capacity;
+    uint32_t length;
+} t_ran_dma_sg_entry_t;
 
 typedef struct {
     t_ran_dma_desc_t *descriptors;
@@ -90,6 +108,14 @@ int t_ran_dma_ring_submit(t_ran_dma_ring_t *ring,
                           uint32_t capacity,
                           uint32_t length,
                           uint32_t control);
+
+size_t t_ran_dma_sg_total_length(const t_ran_dma_sg_entry_t *entries,
+                                 size_t count);
+
+int t_ran_dma_ring_submit_chain(t_ran_dma_ring_t *ring,
+                                const t_ran_dma_sg_entry_t *entries,
+                                size_t count,
+                                uint32_t control);
 
 int t_ran_dma_ring_peek_completed(const t_ran_dma_ring_t *ring,
                                   t_ran_dma_desc_t **desc);

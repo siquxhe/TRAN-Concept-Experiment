@@ -1,8 +1,8 @@
 {
-  "version": "v1.2.3",
+  "version": "v1.2.4",
   "passed": true,
   "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
-  "output": "C_DRIVER vectors bias1=56 bias2=32 w2=1024 out=16\nC_RING_TEST_PASS capacity=4 slow_consumer_chunk=2\nC_DRIVER_TEST_PASS\n\nC_DMA_TEST_PASS capacity=4 chunk=4 descriptors=4\n",
+  "output": "C_DRIVER vectors bias1=56 bias2=32 w2=1024 out=16\nC_RING_TEST_PASS capacity=4 slow_consumer_chunk=2\nC_DRIVER_TEST_PASS\n\nC_DMA_TEST_PASS capacity=4 chunk=4 descriptors=4\n\nC_SG_TEST_PASS segments=3 bytes=9\n",
   "driver": {
     "target": "driver",
     "passed": true,
@@ -57,6 +57,32 @@
     "return_code": 0,
     "output": "C_DMA_TEST_PASS capacity=4 chunk=4 descriptors=4\n"
   },
+  "sg": {
+    "target": "sg",
+    "passed": true,
+    "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+    "compile_command": [
+      "gcc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "drivers/c",
+      "drivers/c/t_ran_dma.c",
+      "drivers/c/test_t_ran_sg.c",
+      "-o",
+      "results/c_sg_test"
+    ],
+    "compile_return_code": 0,
+    "compile_stdout": "",
+    "compile_stderr": "",
+    "run_command": [
+      "results/c_sg_test"
+    ],
+    "return_code": 0,
+    "output": "C_SG_TEST_PASS segments=3 bytes=9\n"
+  },
   "coverage": [
     "wrong CRC recovery",
     "bias1/bias2/W2 session load",
@@ -66,7 +92,8 @@
     "byte-ring wrap and bulk consume",
     "slow-consumer ring full and resume",
     "DMA descriptor ownership and completion ordering",
-    "DMA ring wrap, reclaim, backpressure, and source timeout resume"
+    "DMA ring wrap, reclaim, backpressure, and source timeout resume",
+    "scatter-gather chain linkage, noncontiguous buffers, wrap, validation, timeout resume, and segment error stop"
   ],
-  "boundary": "Host-side mock backend, software byte ring, and simulated DMA descriptor model only; not a VPI, AXI-Lite, AXI-Stream, real DMA controller, scatter-gather, cache-coherent Linux DMA, UART, or Linux IRQ backend test."
+  "boundary": "Host-side mock backend, software byte ring, simulated DMA descriptor ring, and software scatter-gather chain model only; not a VPI, AXI-Lite, AXI-Stream, real DMA controller, hardware scatter-gather engine, cache-coherent Linux DMA, UART, or Linux IRQ backend test."
 }

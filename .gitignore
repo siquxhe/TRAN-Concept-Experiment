@@ -33,3 +33,4 @@ Thumbs.db
 rtl_v1.0/results/c_driver_test
 rtl_v1.0/results/c_dma_test
 rtl_v1.0/results/c_dma_test_asan
+rtl_v1.0/results/c_sg_test
