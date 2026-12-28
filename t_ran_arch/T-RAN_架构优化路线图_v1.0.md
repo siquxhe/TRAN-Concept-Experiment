@@ -12,9 +12,10 @@
 - **v1.2.1 C 驱动抽象已完成**：新增传输无关 C99 驱动、CRC/错误恢复 API、输出排空、poll/IRQ 等待和使用真实生成向量的 mock 单元测试；`python scripts/run_c_driver.py` 通过。
 - **v1.2.2 主机输出字节环已完成**：新增固定容量 SPSC 字节环、批量弹出、环满错误和消费者弹出后续传测试；`run_c_driver.py` 同时验证 16 字节真实向量和 4 字节环/2 字节慢消费者分块。
 - **v1.2.3 模拟 DMA 描述符模型已完成**：新增描述符所有权、tail/head/reclaim 索引、完成状态、可选中断位、环满背压、回绕复用和源超时续传测试；`run_c_driver.py` 同时运行 C 驱动、字节环和 DMA 描述符测试。
-- v1.2/v1.2.1/v1.2.2/v1.2.3 未完成项：真实 AXI/AXI-Stream/DMA 控制器、硬件描述符格式与 scatter-gather、cache 维护/IOMMU、burst/真实 DDR 时序、中断控制器、在线 VPI/UART/AXI-Lite 后端、Linux/UIO/IRQ fd 驱动、完整地址位图/ECC/安全启动、W1 预加载与运行时热更新。当前软件字节环和模拟描述符环都不是真实 DMA 控制器或 Linux DMA 驱动；这些应进入 v1.2.4/v1.3 或板级集成阶段，不能把 JSON 事务模型、C mock、软件环或描述符状态机测试表述为真实板级驱动。
-- 回归证据：`rtl_v1.0/results/release_closed_loop_results.json`、`rtl_v1.0/results/v11_hardening_results.json`、`rtl_v1.0/results/v12_host_results.json`、`rtl_v1.0/results/c_driver_results.json`；报告见 `rtl_v1.0/T-RAN_RTL实验报告_v1.1.md`、`rtl_v1.0/T-RAN_RTL实验报告_v1.2.md`、`rtl_v1.0/T-RAN_C驱动与传输抽象_v1.2.1.md`、`rtl_v1.0/T-RAN_主机输出环形缓冲_v1.2.2.md` 和 `rtl_v1.0/T-RAN_DMA描述符模型_v1.2.3.md`。
-- 下一入口：优先实现 VPI/进程传输后端，让 C 驱动和描述符模型连接真实仿真输出流；或扩展 scatter-gather 描述符链。若有目标板，再实现 Linux/UIO、IRQ fd、DMA 映射和 cache 维护；随后把外部存储模型扩展为 burst/带宽/延迟参数，进入 v1.3 性能与存储层次分析。
+- **v1.2.4 软件 scatter-gather 链模型已完成**：新增多段缓冲区提交、软件 `next` 链索引、段索引、最终段中断策略、链回绕、提交前整体校验、跨段超时续传和段错误停止测试；`run_c_driver.py` 同时运行 C 驱动、字节环、DMA 描述符和 SG 链测试，并通过 ASan/UBSan 手动复跑。
+- v1.2/v1.2.1/v1.2.2/v1.2.3/v1.2.4 未完成项：真实 AXI/AXI-Stream/DMA 控制器、硬件描述符格式与硬件 scatter-gather、DMA 链错误后的 abort/reset/重提交、cache 维护/IOMMU、burst/真实 DDR 时序、中断控制器、在线 VPI/UART/AXI-Lite 后端、Linux/UIO/IRQ fd 驱动、完整地址位图/ECC/安全启动、W1 预加载与运行时热更新。当前软件字节环、模拟描述符环和软件 SG 链都不是真实 DMA 控制器、硬件 SG 引擎或 Linux DMA 驱动；这些应进入 v1.2.5/v1.3 或板级集成阶段，不能把 JSON 事务模型、C mock、软件环、描述符状态机或软件链表测试表述为真实板级驱动。
+- 回归证据：`rtl_v1.0/results/release_closed_loop_results.json`、`rtl_v1.0/results/v11_hardening_results.json`、`rtl_v1.0/results/v12_host_results.json`、`rtl_v1.0/results/c_driver_results.json`；报告见 `rtl_v1.0/T-RAN_RTL实验报告_v1.1.md`、`rtl_v1.0/T-RAN_RTL实验报告_v1.2.md`、`rtl_v1.0/T-RAN_C驱动与传输抽象_v1.2.1.md`、`rtl_v1.0/T-RAN_主机输出环形缓冲_v1.2.2.md`、`rtl_v1.0/T-RAN_DMA描述符模型_v1.2.3.md` 和 `rtl_v1.0/T-RAN_SG描述符链模型_v1.2.4.md`。
+- 下一入口：优先实现 VPI/进程传输后端，让 C 驱动、字节环和 SG 模型连接真实仿真输出流；或补充 DMA 链错误恢复状态机。若有目标板，再实现 Linux/UIO、IRQ fd、DMA 映射、cache 维护和硬件 SG；随后把外部存储模型扩展为 burst/带宽/延迟参数，进入 v1.3 性能与存储层次分析。
 
 ---
 
@@ -149,9 +150,11 @@ v2.0 目标器件实现：FPGA/ASIC 综合、时序、板级或物理验证
 >
 > **v1.2.1 软件驱动状态：**已增加传输无关 C99 驱动和 mock 单元测试，覆盖错误 CRC 恢复、模型加载、配置、启动、输出排空、poll/IRQ 完成与 Golden 比较。
 >
-> **v1.2.2 输出缓冲状态：**已增加主机侧 SPSC 字节环、批量弹出、环满返回和慢消费者续传测试。它只解决单线程/软件队列的反压恢复；真实 DMA 描述符、scatter-gather、cache 维护、burst/DDR、Linux/UIO/IRQ fd 和在线传输后端仍未完成。当前退出标准应解释为“功能仿真中的主机事务闭环、C 状态机和软件输出队列测试”，不是板级主机驱动或 DMA 完成。
+> **v1.2.2 输出缓冲状态：**已增加主机侧 SPSC 字节环、批量弹出、环满返回和慢消费者续传测试。它只解决单线程/软件队列的反压恢复；真实 DMA 描述符、硬件 scatter-gather、cache 维护、burst/DDR、Linux/UIO/IRQ fd 和在线传输后端仍未完成。当前退出标准应解释为“功能仿真中的主机事务闭环、C 状态机和软件输出队列测试”，不是板级主机驱动或 DMA 完成。
 >
-> **v1.2.3 DMA 描述符模型状态：**已增加主机侧描述符环、所有权/完成回收、环满背压、回绕和模拟源超时续传测试。它验证的是软件描述符状态机；真实硬件描述符格式、DMA 引擎、scatter-gather、地址映射、cache 一致性、中断聚合和 Linux DMA API 仍未实现。
+> **v1.2.3 DMA 描述符模型状态：**已增加主机侧描述符环、所有权/完成回收、环满背压、回绕和模拟源超时续传测试。它验证的是软件描述符状态机；真实硬件描述符格式、DMA 引擎、地址映射、cache 一致性、中断聚合和 Linux DMA API 仍未实现。
+>
+> **v1.2.4 软件 SG 链状态：**已增加多段缓冲区、软件 `next` 链、链回绕、提交前校验、跨段超时续传和段错误停止测试。它只验证软件链表与分段数据放置；硬件 scatter-gather、物理地址链表、IOMMU、cache 一致性、Linux scatterlist/DMA API、链错误 abort/reset 与真实中断聚合仍未实现。
 
 ### 主要工作
 
@@ -174,6 +177,7 @@ v2.0 目标器件实现：FPGA/ASIC 综合、时序、板级或物理验证
    - 输出 DMA 描述符；
    - 输入/输出缓冲区地址、长度和完成状态；
    - 支持简单的 scatter-gather 或至少连续缓冲区。
+   - v1.2.4 已在主机软件中实现连续描述符链和非连续段数据放置；真实硬件描述符格式、地址翻译、cache 一致性和错误恢复仍需在板级/虚拟设备阶段完成。
 
 4. **运行时加载**
    - W/bias 加载与计算互斥；
@@ -201,10 +205,11 @@ v2.0 目标器件实现：FPGA/ASIC 综合、时序、板级或物理验证
 - CRC/长度/地址错误、错误清除、重新 arm 和恢复路径通过；
 - 寄存器映射、JSON 事务计划和 v1.2 报告一致。
 
-**完整主机集成（后续 v1.2.4 或板级阶段，尚未完成）：**
+**完整主机集成（后续 v1.2.5 或板级阶段，尚未完成）：**
 
 - 真实 AXI-Lite/AXI-Stream 或其他物理传输后端；
-- 真实 DMA 描述符环、连续缓冲区、cache 维护和可选 scatter-gather；v1.2.2 的 `t_ran_ring_t` 是软件字节队列，v1.2.3 的 `t_ran_dma_ring_t` 是模拟描述符状态机；
+- 真实 DMA 描述符环、连续缓冲区、cache 维护和硬件 scatter-gather；v1.2.2 的 `t_ran_ring_t` 是软件字节队列，v1.2.3 的 `t_ran_dma_ring_t` 是模拟描述符状态机，v1.2.4 的链是软件 SG 索引模型；
+- DMA 链错误后的 abort、reset、剩余段重提交和恢复验证；
 - burst、DDR/外部存储带宽和真实延迟模型；
 - 最小 C 驱动或 VPI 实时后端；
 - 错误恢复后无需重新上电的板级/驱动级验证。

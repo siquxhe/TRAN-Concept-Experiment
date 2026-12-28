@@ -1,19 +1,22 @@
-# T-RAN C 主机驱动 v1.2.3
+# T-RAN C 主机驱动 v1.2.4
 
 这是与 T-RAN RTL v1.2 寄存器/加载/输出契约对应的**传输无关 C99 驱动**。它只依赖一组后端函数，不绑定具体总线、操作系统、VPI 或 DMA。
 
 v1.2.2 增加主机侧单生产者/单消费者字节环，以及“输出流排空到环、环满后由消费者弹出并续传”的慢消费者恢复测试。
 
-v1.2.3 增加主机侧 DMA 描述符环模型、描述符所有权/完成回收、环满背压和模拟字节源超时恢复测试。它不是真实 DMA 控制器或 Linux DMA 驱动。
+v1.2.3 增加主机侧 DMA 描述符环模型、描述符所有权/完成回收、环满背压和模拟字节源超时恢复测试。
+
+v1.2.4 增加软件 scatter-gather 描述符链、非连续缓冲区、链回绕、提交前校验、跨段超时续传和段错误停止测试。它不是真实硬件 SG DMA 控制器或 Linux DMA 驱动。
 
 ## 文件
 
 - `t_ran_driver.h`：寄存器、错误码、配置结构、后端接口和驱动 API。
 - `t_ran_driver.c`：CRC32、加载会话、配置、启动、输出排空、轮询、IRQ 等待和输出到字节环。
 - `t_ran_ring.h` / `t_ran_ring.c`：固定容量 SPSC 字节环、回绕和批量弹出。
-- `t_ran_dma.h` / `t_ran_dma.c`：DMA 描述符环、所有权、完成回收和模拟 DMA 引擎。
+- `t_ran_dma.h` / `t_ran_dma.c`：DMA 描述符环、所有权、完成回收、模拟 DMA 引擎和软件 SG 链。
 - `test_t_ran_driver.c`：使用确定性内存模型、模拟输出流、字节环和慢消费者场景的主机侧单元测试。
 - `test_t_ran_dma.c`：描述符回绕、满环、回收、背压和超时续传测试。
+- `test_t_ran_sg.c`：非连续缓冲区、链回绕、提交校验、跨段超时和段错误停止测试。
 
 ## 编译测试
 
@@ -39,6 +42,13 @@ gcc -std=c11 -Wall -Wextra -Werror -Idrivers/c `
   -o results/c_dma_test.exe
 
 .\results\c_dma_test.exe
+
+gcc -std=c11 -Wall -Wextra -Werror -Idrivers/c `
+  drivers/c/t_ran_dma.c `
+  drivers/c/test_t_ran_sg.c `
+  -o results/c_sg_test.exe
+
+.\results\c_sg_test.exe
 ```
 
 预期输出：
@@ -48,6 +58,7 @@ C_DRIVER vectors bias1=56 bias2=32 w2=1024 out=16
 C_RING_TEST_PASS capacity=4 slow_consumer_chunk=2
 C_DRIVER_TEST_PASS
 C_DMA_TEST_PASS capacity=4 chunk=4 descriptors=4
+C_SG_TEST_PASS segments=3 bytes=9
 ALL_C_DRIVER_CHECKS_PASS
 ```
 
@@ -163,7 +174,31 @@ while (t_ran_dma_ring_peek_completed(&ring, &desc) == T_RAN_DMA_OK) {
 
 描述符环满时提交返回 `T_RAN_DMA_E_FULL`；主机回收已完成描述符后才能继续提交。字节源超时时，引擎保留当前描述符的 `transferred` 偏移，源恢复后继续传输。
 
-该模型仍不是真实 DMA：没有硬件描述符格式、scatter-gather 链表、IOMMU/地址翻译、cache 维护、DMA 一致性、真实中断聚合或 Linux DMA API。
+该模型仍不是真实 DMA：没有硬件描述符格式、IOMMU/地址翻译、cache 维护、DMA 一致性、真实中断聚合或 Linux DMA API。
+
+## 软件 scatter-gather 链
+
+v1.2.4 提供 `t_ran_dma_sg_entry_t` 和 `t_ran_dma_ring_submit_chain()`。一次提交可以包含多个不连续缓冲区；描述符之间用软件 `next` 索引连接，最后一段为 `T_RAN_DMA_CHAIN_END`。
+
+```c
+uint8_t segment0[2];
+uint8_t segment1[4];
+uint8_t segment2[3];
+t_ran_dma_sg_entry_t entries[3] = {
+    { segment0, sizeof(segment0), sizeof(segment0) },
+    { segment1, sizeof(segment1), sizeof(segment1) },
+    { segment2, sizeof(segment2), sizeof(segment2) }
+};
+
+t_ran_dma_ring_submit_chain(
+    &ring, entries, 3, T_RAN_DMA_CTRL_IRQ);
+```
+
+提交前会校验所有段和环容量，失败时不修改描述符。当前模型把 `T_RAN_DMA_CTRL_IRQ` 只放在最后一段；这是简化的链完成策略，不代表真实硬件的中断合并或每段中断行为。
+
+源超时会保留当前段的 `transferred`；源错误会把当前段标记为 `ERROR` 并停止模拟引擎，后续段保持未传输。错误后的 abort/reset/重提交策略仍需在真实驱动或专门的恢复状态机中实现。
+
+该 SG 链不是硬件 scatter-gather：`next` 是软件环索引而非硬件链表地址，也没有 IOMMU、物理地址映射、cache 维护、`dma_map_sg()`、硬件描述符预取或真实 DMA 中断。
 
 ## 错误恢复
 
@@ -182,9 +217,9 @@ CRC、地址、长度或 abort 错误会进入会话错误和全局错误保持�
 
 - AXI-Lite/APB/UBB 等寄存器传输；
 - bias/W 加载窗口或独立字节端口；
-- AXI-Stream/DMA 输出接收、真实硬件描述符格式和 scatter-gather；v1.2.2 的 `t_ran_ring_t` 是软件字节队列，v1.2.3 的 `t_ran_dma_ring_t` 是模拟描述符状态机，均不是真实 DMA 控制器；
+- AXI-Stream/DMA 输出接收、真实硬件描述符格式和硬件 scatter-gather；v1.2.2 的 `t_ran_ring_t` 是软件字节队列，v1.2.3 的 `t_ran_dma_ring_t` 是模拟描述符状态机，v1.2.4 的链是软件 SG 索引模型，均不是真实 DMA 控制器或硬件 SG 引擎；
 - IRQ fd/epoll、中断控制器或 UIO 映射；
-- 超时、总线错误、复位和电源管理；
+- 超时、总线错误、DMA abort/reset、链错误恢复和电源管理；
 - 针对真实传输的 VPI、FPGA 或板级测试。
 
-因此，`C_DRIVER_TEST_PASS` 只证明 C 状态机和事务序列在主机 mock 下通过，不代表已经完成 Linux 驱动、AXI/DMA 或上板验证。
+因此，`C_DRIVER_TEST_PASS`、`C_DMA_TEST_PASS` 和 `C_SG_TEST_PASS` 只证明 C 状态机、事务序列和软件链模型在主机 mock 下通过，不代表已经完成 Linux 驱动、AXI/硬件 DMA/SG 或上板验证。
